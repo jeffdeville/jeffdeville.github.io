@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.agents/skills/clny-configure/scripts/trace_guidance.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

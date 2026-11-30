@@ -171,6 +171,9 @@ link-tags: true
 
 # Exclude these files from production site
 exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - _social
   - CHANGELOG.md
   - Dockerfile
   - Gemfile
