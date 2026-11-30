@@ -1,0 +1,12 @@
+{%- comment -%}
+A project's poster: self-contained art that scales with its width (container query units).
+Usage: {% include poster.html project=p ratio="16 / 8" mark=false %}
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- assign ratio = include.ratio | default: "16 / 10" -%}
+<div class="poster" style="--ratio: {{ ratio }}" role="img" aria-label="{{ p.poster_alt | escape }}">
+  {% include posters/{{ p.poster }}.html %}
+  {%- if site.show_placeholder_marks and include.mark != false and p.poster_mark %}
+  <span class="poster-mark" aria-hidden="true">{{ p.poster_mark | upcase }}</span>
+  {%- endif %}
+</div>

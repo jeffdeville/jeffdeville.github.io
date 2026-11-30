@@ -1,0 +1,26 @@
+---
+title: Arena
+layout: project-light
+order: 6
+tier: more
+filters: [dev]
+category: Developer tool · Open source · Elixir
+card_meta: Developer tool · Open source
+tagline: Keeps async Elixir tests isolated, even when your code spawns processes.
+short_tagline: Keeps async Elixir tests isolated even when your code spawns processes.
+cta: Read Arena on GitHub
+# The repository is the destination: the homepage card links straight out.
+external_url: https://github.com/jeffdeville/arena
+poster: arena
+poster_alt: Two tests running at the same time, each in its own sandbox with its own message bus, registry and database transaction
+poster_mark: Placeholder · proposed diagram
+description: Process isolation for async Elixir testing.
+problem: Fast test suites run tests in parallel and wrap each one in a database transaction. But when the code under test starts background processes, those processes can’t see the test’s data — so teams either slow everything down or live with flaky tests. Arena gives every test its own isolated world.
+facts:
+  - label: Isolates
+    value: PubSub, Registry names and database connections per test
+  - label: Works with
+    value: Ecto, Phoenix LiveView and Channels
+repo_url: https://github.com/jeffdeville/arena
+repo_label: Open Arena on GitHub
+---

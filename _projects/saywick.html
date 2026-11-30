@@ -1,0 +1,62 @@
+---
+title: Saywick
+order: 3
+tier: featured
+filters: [ios]
+category: iOS
+card_meta: iOS · Open source · In development
+tagline: A voice keyboard that transcribes on your phone, then lets you choose how much it tidies your words.
+cta: Compare raw and cleaned dictation
+poster: saywick
+poster_alt: A raw dictation and its cleaned-up version beside a phone showing the Saywick keyboard
+poster_mark: Placeholder · swap for device capture
+description: An open-source iOS voice keyboard with on-device transcription and a choice of how much cleanup your words get.
+provisional: Capabilities and release status come from the repository README and still need Jeff’s check before this page is public.
+
+stage: building
+status: In development · App Store prep underway
+status_long: Working on device; App Store release being prepared
+actions:
+  - label: See the code on GitHub ↗
+    url: https://github.com/jeffdeville/saywick
+    style: primary
+facts:
+  - label: For
+    value: iPhone users who dictate a lot and want control over how their words come out
+  - label: I built
+    value: The keyboard, the app that owns the microphone, transcription, cleanup options and history
+  - label: Stack
+    value: Swift · iOS 26 · on‑device Parakeet model
+
+demo:
+  ratio: "16 / 9"
+  clip_label: Play dictation clip
+  video_url: "" # TODO: device capture showing dictation and the cleanup choice
+  caption_lead: Raw versus Faithful cleanup.
+  caption: The same sentence, transcribed on the phone, then tidied only as much as you choose — from raw output to punctuation and capitalization to bullets.
+  meta: Placeholder until a device capture exists
+
+decision:
+  title: Your voice is transcribed on the phone, never in the cloud.
+  body: Transcription runs on device after a one‑time model download, with no cloud transcription engine at all. Cleanup can stay local too; sending text to a cloud model for heavier cleanup is opt‑in and uses your own key.
+  gave_up: A large first download, and English only for now
+  got: Dictation that keeps working privately, with the wording under your control
+
+works_today:
+  - On‑device English transcription
+  - Raw, Faithful, paragraph and bullet cleanup options
+  - Searchable local history with retained audio for re‑transcription
+  - Action Button and Shortcuts to start and stop dictation
+next_up:
+  - App Store release
+---
+<section class="two-col">
+  <div>
+    <h2>Who it’s for</h2>
+    <p>People who would rather talk than type on a phone keyboard, and who want to decide how much a machine rewrites what they said.</p>
+  </div>
+  <div>
+    <h2>What I built</h2>
+    <p>A keyboard extension and the app behind it: transcription that runs on the phone, a choice of cleanup styles, a word list for names and jargon, and a history you can replay, search and re‑transcribe.</p>
+  </div>
+</section>

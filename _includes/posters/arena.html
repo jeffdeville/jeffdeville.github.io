@@ -1,0 +1,17 @@
+<div style="position:absolute;inset:0;background:#E9ECF1;color:#111214;font-family:var(--sans);display:flex;flex-direction:column;justify-content:center;gap:2.6cqw;padding:6cqw 6cqw 5cqw;box-sizing:border-box">
+  <span style="font-family:var(--display);font-size:3.6cqw;font-weight:600;line-height:1.1">Two tests, same moment.<br>Neither sees the other.</span>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw">
+    {%- assign tests = "checkout|#1F48E0,refund|#B4430B" | split: "," -%}
+    {%- for t in tests -%}{%- assign parts = t | split: "|" -%}
+    <div style="border:0.3cqw dashed {{ parts[1] }};border-radius:1.6cqw;padding:2cqw;display:flex;flex-direction:column;gap:1cqw;background:#fff">
+      <span style="font-family:var(--mono);font-size:1.6cqw;font-weight:500;color:{{ parts[1] }}">test "{{ parts[0] }}"</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.8cqw">
+        <span style="font-family:var(--mono);font-size:1.4cqw;background:#F1F3F6;border-radius:0.8cqw;padding:0.7cqw 1cqw">PubSub</span>
+        <span style="font-family:var(--mono);font-size:1.4cqw;background:#F1F3F6;border-radius:0.8cqw;padding:0.7cqw 1cqw">Registry</span>
+        <span style="font-family:var(--mono);font-size:1.4cqw;background:#F1F3F6;border-radius:0.8cqw;padding:0.7cqw 1cqw">DB transaction</span>
+        <span style="font-family:var(--mono);font-size:1.4cqw;background:#F1F3F6;border-radius:0.8cqw;padding:0.7cqw 1cqw">GenServer ×3</span>
+      </div>
+    </div>
+    {%- endfor -%}
+  </div>
+</div>

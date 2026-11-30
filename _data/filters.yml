@@ -1,0 +1,9 @@
+# Homepage filter chips. A project lists the ids it belongs to in its `filters`.
+- id: education
+  label: Education
+- id: health
+  label: Health
+- id: ios
+  label: iOS
+- id: dev
+  label: Developer tools

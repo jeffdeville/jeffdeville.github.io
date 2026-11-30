@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- comment -%}
+The lighter treatment: for projects whose repository or demo is already the real destination.
+One poster, the problem in plain terms, a few facts, and the repo as the primary action. No build log.
+{%- endcomment -%}
+<main class="wrap project">
+  <a class="back-link" href="{{ '/#work' | relative_url }}" style="margin-top: 16px">← All work</a>
+  <div class="light-row">
+    <div class="poster-frame">{% include poster.html project=page %}</div>
+    <div class="light-text">
+      <span class="label">{{ page.category }}</span>
+      <h1>{{ page.title }}</h1>
+      <p class="tagline">{{ page.tagline }}</p>
+      {%- if page.problem %}
+      <div class="problem">
+        <span class="label">The problem, in plain terms</span>
+        <p>{{ page.problem }}</p>
+      </div>
+      {%- endif %}
+      {%- if page.facts %}
+      <dl class="facts">
+        {%- for f in page.facts %}
+        <dt>{{ f.label }}</dt><dd>{{ f.value }}</dd>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+      <div class="project-actions">
+        <a class="btn btn-primary" href="{{ page.repo_url }}">{{ page.repo_label | default: "Open on GitHub" }} ↗</a>
+        {%- if page.install %}<code class="install">{{ page.install }}</code>{% endif %}
+      </div>
+      {{ content }}
+      <p class="muted" style="font-size: 14px">No build log here — the repository and its README are the source of truth. Any story about {{ page.title }} is listed under <a href="{{ '/writing/' | relative_url }}">Writing</a>.</p>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{%- assign projects = site.projects | sort: "order" -%}
+{%- assign lead = projects | where: "tier", "lead" -%}
+{%- assign featured = projects | where: "tier", "featured" -%}
+{%- assign more = projects | where: "tier", "more" -%}
+{%- assign placement = site.about.placement | default: "sidebar" -%}
+
+<div class="wrap home-layout">
+  <main id="work" class="home-main">
+    <section class="hero">
+      {%- if site.show_placeholder_marks and page.hero_mark %}<span class="mark">{{ page.hero_mark }}</span>{% endif %}
+      <h1>{{ page.headline }}</h1>
+      <p class="lede">{{ page.lede }}</p>
+      <div class="chips" role="group" aria-label="Filter projects" data-filter-group>
+        <button type="button" class="chip" aria-pressed="true" data-filter="all">All work · {{ projects.size }}</button>
+        {%- for f in site.data.filters %}
+        <button type="button" class="chip" aria-pressed="false" data-filter="{{ f.id }}">{{ f.label }}</button>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="featured-h">
+      <h2 id="featured-h" class="visually-hidden">Featured projects</h2>
+      {%- for p in lead %}
+      {% include project-card.html project=p variant="lead" %}
+      {%- endfor %}
+      <div class="card-grid">
+        {%- for p in featured %}
+        {% include project-card.html project=p variant="grid" %}
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-h">
+      <div class="section-head">
+        <h2 id="more-h">More work</h2>
+        <span class="muted">Open source and developer tools</span>
+      </div>
+      <div class="compact-grid">
+        {%- for p in more %}
+        {% include project-card.html project=p variant="compact" %}
+        {%- endfor %}
+      </div>
+      <div class="row-list">
+        <span class="label" style="padding-bottom: 8px">Earlier open source</span>
+        {%- for r in site.data.archive %}
+        <a class="row-link archive-row" href="{{ r.url }}">
+          <span class="row-title">{{ r.name }}</span>
+          <span class="year">{{ r.year }}</span>
+          <span class="desc">{{ r.description }}</span>
+          <span class="arrow muted" aria-hidden="true">↗</span>
+        </a>
+        {%- endfor %}
+      </div>
+      <a href="https://github.com/{{ site.author.github }}?tab=repositories" style="font-weight: 600; font-size: 15px">All repositories on GitHub ↗</a>
+    </section>
+
+    <section id="writing" class="section" aria-labelledby="writing-h">
+      <div class="section-head">
+        <h2 id="writing-h">Writing</h2>
+        <span class="links"><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a href="{{ '/writing/' | relative_url }}">All posts →</a></span>
+      </div>
+      <div class="row-list">
+        {%- for post in site.posts limit: 5 %}
+        {% include post-row.html post=post %}
+        {%- endfor %}
+      </div>
+    </section>
+  </main>
+
+  {%- if placement == "sidebar" %}
+  {% include about.html variant="sidebar" %}
+  {%- endif %}
+</div>
+
+{%- if placement == "footer" %}
+{% include about.html variant="band" %}
+{%- endif %}
