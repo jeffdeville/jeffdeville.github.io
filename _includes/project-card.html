@@ -1,0 +1,53 @@
+{%- comment -%}
+A project card on the homepage.
+Usage: {% include project-card.html project=p variant="lead|grid|compact" %}
+A project with `external_url` links straight out (marked ↗); everything else opens its project page.
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- if p.external_url -%}
+  {%- assign href = p.external_url -%}{%- assign arrow = " ↗" -%}
+{%- else -%}
+  {%- assign href = p.url | relative_url -%}{%- assign arrow = " →" -%}
+{%- endif -%}
+{%- assign filters = p.filters | join: " " -%}
+
+{%- if include.variant == "lead" -%}
+<a class="card card-lead" href="{{ href }}" data-filters="{{ filters }}">
+  <div class="poster-frame">
+    {% include poster.html project=p ratio="16 / 8" %}
+    {%- if p.demo.clip_label %}
+    <span class="play-chip">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111214"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>
+      {{ p.demo.clip_label }}
+    </span>
+    {%- endif %}
+  </div>
+  <div class="card-text">
+    <div>
+      <span class="label">{{ p.card_meta }}</span>
+      <h3 class="card-title">{{ p.title }}</h3>
+      <p class="card-tagline">{{ p.tagline }}</p>
+    </div>
+    <span class="cta">{{ p.cta }}{{ arrow }}</span>
+  </div>
+</a>
+{%- elsif include.variant == "compact" -%}
+<a class="card compact-card" href="{{ href }}" data-filters="{{ filters }}">
+  <div class="poster-frame">{% include poster.html project=p mark=false %}</div>
+  <div class="card-text">
+    <h3 class="card-title">{{ p.title }}</h3>
+    <p class="card-tagline">{{ p.short_tagline | default: p.tagline }}</p>
+    <span class="cta">{{ p.cta }}{{ arrow }}</span>
+  </div>
+</a>
+{%- else -%}
+<a class="card" href="{{ href }}" data-filters="{{ filters }}">
+  <div class="poster-frame">{% include poster.html project=p %}</div>
+  <div class="card-text">
+    <span class="label">{{ p.card_meta }}</span>
+    <h3 class="card-title">{{ p.title }}</h3>
+    <p class="card-tagline">{{ p.tagline }}</p>
+    <span class="cta">{{ p.cta }}{{ arrow }}</span>
+  </div>
+</a>
+{%- endif -%}

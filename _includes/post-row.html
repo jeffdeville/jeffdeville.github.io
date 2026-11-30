@@ -1,0 +1,11 @@
+{%- assign post = include.post -%}
+{%- assign proj = nil -%}
+{%- if post.project -%}{%- assign proj = site.projects | where: "slug", post.project | first -%}{%- endif -%}
+<a class="row-link post-row" href="{{ post.url | relative_url }}">
+  <span class="date">{{ post.date | date: "%b %-d, %Y" }}</span>
+  <span class="row-title">{{ post.title }}</span>
+  <span class="meta">
+    {%- if site.show_placeholder_marks and post.draft_notice %}<span class="mark">Draft</span>{% endif -%}
+    {%- if proj %}<span class="tag-pill">{{ proj.title }}</span>{% endif -%}
+  </span>
+</a>

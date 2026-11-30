@@ -1,0 +1,53 @@
+---
+title: Personal Observatory
+order: 1
+tier: lead
+filters: [health]
+category: Health
+card_meta: Health · Building now
+tagline: A patient chooses who may read their records — and every answer points back to its source.
+cta: Follow one cited read, step by step
+poster: personal-observatory
+poster_alt: Synthetic records — Alice's credential returns two cited diagnoses, the same credential sent to Bob's reader is refused
+poster_mark: Placeholder · synthetic records
+description: A patient grants an investigator access to their medical evidence, and every answer traces back to its source.
+provisional: Uses synthetic records only. What works today and what is planned still need Jeff’s check before this page is public.
+
+stage: building
+status: Building · synthetic demo
+status_long: A working read path on synthetic records; patient app and investigator tools in progress
+actions:
+  - label: Watch the synthetic demo
+    url: "#demo"
+    style: primary
+facts:
+  - label: For
+    value: Patients managing their own health records, and the investigator they choose to help
+  - label: I built
+    value: The patient worker, the permission checks, and evidence that cites its source page
+  - label: Stack
+    value: Elixir · Swift · MCP
+    mark: Verify
+
+demo:
+  ratio: "16 / 9"
+  caption_lead: One read, on synthetic records.
+  caption: Alice’s credential returns two diagnoses, each with its source and date. Sending the same credential to Bob’s reader is refused before a single record is read.
+  meta: Synthetic data · no real patients
+
+decision:
+  title: Permission is checked on every read, not once.
+  body: Alice’s phone approves an investigator’s connection, and the worker checks that approval every time the investigator asks for records. If she replaces her phone, the old one loses its say and investigators need fresh approval.
+  gave_up: A simpler one-time grant
+  got: Access that ends the moment the patient says so
+---
+<section class="two-col">
+  <div>
+    <h2>Who it’s for</h2>
+    <p>A patient who wants help making sense of years of records, and the person they trust to investigate — without handing over everything, forever.</p>
+  </div>
+  <div>
+    <h2>What I built</h2>
+    <p>The path from a patient’s uploaded PDF to evidence an investigator can cite: durable encrypted storage, page‑level citations, and access the patient controls from their phone.</p>
+  </div>
+</section>

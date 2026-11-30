@@ -1,0 +1,193 @@
+---
+layout: default
+---
+{%- comment -%}
+A persistent project page. Everything is driven by front matter in _projects/<slug>.html;
+the document body sits between the demo and the product decision (steps, who/what, etc.).
+`stage`: evolving | building → "Works today / Next" + Build log;  finished → "What it does" + one Creation story.
+{%- endcomment -%}
+{%- assign marks = site.show_placeholder_marks -%}
+{%- assign finished = false -%}{%- if page.stage == "finished" -%}{%- assign finished = true -%}{%- endif -%}
+{%- assign project_posts = site.posts | where: "project", page.slug -%}
+
+<main class="wrap project">
+  <section class="project-hero">
+    <a class="back-link" href="{{ '/#work' | relative_url }}">← All work</a>
+    {%- if marks and page.provisional %}
+    <p class="provisional-note"><span class="mark">Provisional</span> <span>{{ page.provisional }}</span></p>
+    {%- endif %}
+    <div class="project-hero-row">
+      <div class="project-intro">
+        <span class="label">{{ page.category }} · Project</span>
+        <h1>{{ page.title }}</h1>
+        <p class="tagline">{{ page.tagline }}</p>
+        <div class="project-actions">
+          <span class="status-pill is-{{ page.stage }}">{{ page.status }}</span>
+          {%- for a in page.actions %}
+          {%- if a.url and a.url != "" %}
+          <a class="btn btn-{{ a.style | default: 'secondary' }}" href="{{ a.url }}">{{ a.label }}</a>
+          {%- elsif marks %}
+          <span class="btn btn-{{ a.style | default: 'secondary' }}" aria-disabled="true">{{ a.label }} <span class="mark">{{ a.mark | default: "Link TBD" }}</span></span>
+          {%- endif %}
+          {%- endfor %}
+        </div>
+      </div>
+      <dl class="facts">
+        {%- for f in page.facts %}
+        <dt>{{ f.label }}</dt>
+        <dd>{{ f.value }}{% if marks and f.mark %} <span class="mark">{{ f.mark }}</span>{% endif %}</dd>
+        {%- endfor %}
+        <dt>Status</dt>
+        <dd>{{ page.status_long }}</dd>
+      </dl>
+    </div>
+  </section>
+
+  {%- if page.demo %}
+  <figure class="demo" id="demo">
+    <div class="poster-frame">
+      {% include poster.html project=page ratio=page.demo.ratio %}
+      {%- if page.demo.video_url %}
+      <a class="play-button" href="{{ page.demo.video_url }}" aria-label="Play: {{ page.demo.clip_label | escape }}">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#111214"/></svg>
+      </a>
+      {%- elsif page.demo.clip_label %}
+      <span class="play-button" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="#111214"/></svg>
+      </span>
+      {%- endif %}
+    </div>
+    <figcaption>
+      <span>{% if page.demo.caption_lead %}<b>{{ page.demo.caption_lead }}</b> {% endif %}{{ page.demo.caption }}</span>
+      {%- if page.demo.meta %}<span class="label">{{ page.demo.meta }}</span>{% endif %}
+    </figcaption>
+  </figure>
+  {%- endif %}
+
+  <div class="project-body">
+    {{ content }}
+  </div>
+
+  {%- if page.decision %}
+  {%- assign d = page.decision -%}
+  {%- assign dpost = nil -%}{%- if d.post -%}{%- assign dpost = site.posts | where: "slug", d.post | first -%}{%- endif %}
+  <section class="decision" aria-labelledby="decision-h">
+    <div class="main">
+      <span class="label">A decision that shaped it</span>
+      <h2 id="decision-h">{{ d.title }}</h2>
+      <p>{{ d.body }}</p>
+      {%- if dpost %}<a href="{{ dpost.url | relative_url }}">{{ d.link_label | default: "Read the story" }} →</a>{% endif %}
+    </div>
+    {%- if d.gave_up %}
+    <dl>
+      <div><dt class="label">Gave up</dt><dd>{{ d.gave_up }}</dd></div>
+      <div><dt class="label">Got</dt><dd>{{ d.got }}</dd></div>
+    </dl>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  {%- if finished %}
+  <section class="progress">
+    {%- if page.works_today %}
+    <div class="progress-lists">
+      <div>
+        <h2>What it does</h2>
+        <ul>{% for w in page.works_today %}<li>{{ w }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {%- endif %}
+    {%- assign cs = page.creation_story -%}
+    {%- assign cpost = nil -%}{%- if cs.post -%}{%- assign cpost = site.posts | where: "slug", cs.post | first -%}{%- endif %}
+    {%- if cpost %}
+    <a class="row-link creation-story" href="{{ cpost.url | relative_url }}">
+      <div class="poster-frame">{% include poster.html project=page mark=false %}</div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span class="label">Creation story</span>
+        <span class="row-title">{{ cpost.title }}</span>
+        <span class="muted">{{ cs.meta }}</span>
+      </div>
+    </a>
+    {%- endif %}
+  </section>
+  {%- else %}
+  {%- assign rows = "" | split: "" -%}
+  {%- for post in project_posts -%}
+    {%- capture row -%}
+    <a class="row-link log-row" href="{{ post.url | relative_url }}">
+      <span class="date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <span class="kind is-story">Story{% if marks and post.draft_notice %} · draft{% endif %}</span>
+      <span class="row-text"><span class="row-title">{{ post.title }}</span>{% if post.dek %}<span class="sub">{{ post.dek }}</span>{% endif %}</span>
+    </a>
+    {%- endcapture -%}
+    {%- assign entry = post.date | date: "%Y%m%d" | append: "@@" | append: row -%}
+    {%- assign rows = rows | push: entry -%}
+  {%- endfor -%}
+  {%- for item in page.log -%}
+    {%- capture row -%}
+    {%- if item.url %}<a class="row-link log-row" href="{{ item.url }}">{% else %}<div class="log-row">{% endif %}
+      <span class="date">{{ item.date | date: "%b %-d, %Y" }}</span>
+      <span class="kind is-{{ item.kind | downcase }}">{{ item.kind }}</span>
+      <span class="row-text"><span class="row-title">{{ item.title }}</span>{% if item.sub %}<span class="sub">{{ item.sub }}</span>{% endif %}</span>
+    {%- if item.url %}</a>{% else %}</div>{% endif %}
+    {%- endcapture -%}
+    {%- assign entry = item.date | date: "%Y%m%d" | append: "@@" | append: row -%}
+    {%- assign rows = rows | push: entry -%}
+  {%- endfor -%}
+  {%- assign rows = rows | sort | reverse -%}
+
+  {%- if page.works_today or rows.size > 0 %}
+  <section class="progress" aria-label="Progress">
+    {%- if page.works_today %}
+    <div class="progress-lists">
+      <div>
+        <h2>Works today</h2>
+        <ul>{% for w in page.works_today %}<li>{{ w }}</li>{% endfor %}</ul>
+      </div>
+      {%- if page.next_up %}
+      <div>
+        <h2>Next</h2>
+        <ul>{% for n in page.next_up %}<li>{{ n }}</li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- if rows.size > 0 %}
+    <div class="build-log">
+      <div class="section-head">
+        <h2>Build log</h2>
+        {%- if project_posts.size > 0 %}
+        <span class="links"><a href="{{ '/feed/by_tag/' | append: page.feed_tag | append: '.xml' | relative_url }}">Follow this project (RSS)</a></span>
+        {%- endif %}
+      </div>
+      {%- for r in rows %}
+      {{ r | split: "@@" | last }}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </section>
+  {%- endif %}
+  {%- endif %}
+
+  {%- assign projects = site.projects | sort: "order" -%}
+  {%- assign next_project = nil -%}
+  {%- for p in projects -%}
+    {%- if p.url == page.url -%}
+      {%- assign ni = forloop.index -%}
+      {%- if ni >= projects.size -%}{%- assign ni = 0 -%}{%- endif -%}
+      {%- assign next_project = projects[ni] -%}
+    {%- endif -%}
+  {%- endfor %}
+  <nav class="next-project" aria-label="More projects">
+    <a href="{{ '/#work' | relative_url }}" style="font-weight: 600">← All work</a>
+    {%- if next_project %}
+    <a class="row-link" href="{% if next_project.external_url %}{{ next_project.external_url }}{% else %}{{ next_project.url | relative_url }}{% endif %}">
+      <span>
+        <span class="label">Next project</span>
+        <span class="row-title">{{ next_project.title }} {% if next_project.external_url %}↗{% else %}→{% endif %}</span>
+      </span>
+      <span class="poster-frame">{% include poster.html project=next_project mark=false %}</span>
+    </a>
+    {%- endif %}
+  </nav>
+</main>

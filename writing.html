@@ -1,0 +1,25 @@
+---
+title: Writing
+permalink: /writing/
+nav_section: writing
+layout: default
+---
+<main class="wrap">
+  <div class="page page-wide">
+    <div class="section-head">
+      <h1>Writing</h1>
+      <span class="links"><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
+    </div>
+    {%- assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+    {%- for year in by_year %}
+    <section class="year-group" aria-labelledby="y{{ year.name }}">
+      <h2 id="y{{ year.name }}">{{ year.name }}</h2>
+      <div class="row-list">
+        {%- for post in year.items %}
+        {% include post-row.html post=post %}
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endfor %}
+  </div>
+</main>

@@ -1,0 +1,126 @@
+---
+title: Redstone Academy
+order: 2
+tier: featured # lead | featured | more
+filters: [education]
+category: Education
+card_meta: Education · Live, still evolving
+tagline: A coding course where every lesson edits a live Minecraft world.
+cta: See a learner’s code change their world
+poster: redstone-academy
+poster_alt: A line of code on the left opens a door in a Minecraft-style world on the right
+poster_mark: Placeholder · replace with owner-cleared clip
+description: A guided Minecraft Bedrock coding course where every lesson edits a live world, and the game itself confirms each lesson.
+
+stage: evolving # evolving | building | finished
+status: Evolving · updated Nov 2, 2026
+status_long: Live with learners; new lessons and tools still landing
+actions:
+  - label: Watch a lesson · 40 s
+    url: "#demo"
+    style: primary
+  - label: Try the demo world ↗
+    url: "" # TODO: demo link
+    mark: Link TBD
+facts:
+  - label: For
+    value: Young learners writing their first real code, and the adults who set up their worlds
+    mark: Verify ages
+  - label: I built
+    value: Lessons and course engine, the in‑game grader, browser editor projects, and the deploy pipeline
+  - label: Stack
+    value: TypeScript · React · Python · Bedrock Script API
+
+demo:
+  ratio: "16 / 8"
+  clip_label: Play 40‑second clip
+  video_url: "" # TODO: owner-cleared capture
+  caption_lead: Lesson 3, in real time.
+  caption: The learner changes one line and saves. About 15 seconds later the door in their world opens — and the lesson only ticks complete once the game itself confirms it.
+  meta: 0:40 · captions on · no sound needed
+
+decision:
+  title: A lesson only counts when the running game agrees.
+  body: Marking a lesson done the moment code passed a check in the editor would be faster. Instead, the grader runs inside the live world and first confirms it is looking at the revision that was just deployed. A kid is never told “you did it” while their world says otherwise.
+  gave_up: Instant feedback — each check takes a few seconds
+  got: A result that always matches what the learner sees in their world
+  post: how-the-in-game-grader-decides-a-lesson-is-done
+  link_label: Read how the grader works
+
+works_today:
+  - A browser editor for every learner’s project
+  - Saving deploys to their world automatically
+  - An in‑game grader that confirms each lesson
+  - Project checkpoints to save and restore work
+next_up:
+  - "[NEXT MILESTONE — ask Jeff]"
+  - "[NEXT MILESTONE — ask Jeff]"
+
+# Build log entries that aren't posts. Posts with `project: redstone-academy` join this list automatically.
+log:
+  - date: 2026-11-02
+    kind: Release
+    title: First guarded production release
+    sub: Every release now ships with a backup and rollback path
+  - date: 2026-11-01
+    kind: Note
+    title: Reconciled the source before release
+    sub: Making sure what runs is what is in the repository
+  - date: 2026-09-08
+    kind: Architecture
+    title: One queue now owns every deploy, restart and check
+    sub: Fewer moving parts between a save and the world
+
+creation_story: # used when stage is finished
+  post: how-the-in-game-grader-decides-a-lesson-is-done
+  meta: The one retrospective for a finished project
+---
+<section aria-labelledby="how-h" style="display: flex; flex-direction: column; gap: 24px">
+  <h2 id="how-h">One lesson, three screens</h2>
+  <ol class="steps">
+    <li>
+      <div class="step-visual step-code">
+        <div style="display: flex; gap: 6px; padding-bottom: 14px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4D55"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4D55"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4D55"></span><span style="padding-left: 10px; color: #8A9099">main.js — Lesson 3</span></div>
+        <div style="color: #8A9099">// When the button is pressed…</div>
+        <div>world.afterEvents.buttonPush</div>
+        <div style="padding-left: 16px">.subscribe(e =&gt; {</div>
+        <div style="padding-left: 32px; background: rgba(229,72,58,0.2)">door.setOpen(true);</div>
+        <div style="padding-left: 16px">});</div>
+        {% if site.show_placeholder_marks %}<span class="mark">Placeholder</span>{% endif %}
+      </div>
+      <span class="label">01 · Edit</span>
+      <p>The learner edits their own project in VS Code, right in the browser. Nothing to install.</p>
+    </li>
+    <li>
+      <div class="step-visual step-log">
+        <div>✓ saved main.js</div>
+        <div>✓ packs validated</div>
+        <div>✓ world restarted</div>
+        <div style="color: var(--accent)">… grader checking revision 3f2a</div>
+        {% if site.show_placeholder_marks %}<span class="mark">Placeholder</span>{% endif %}
+      </div>
+      <span class="label">02 · Deploy</span>
+      <p>Saving deploys automatically. There is exactly one path from an edit to the world.</p>
+    </li>
+    <li>
+      <div class="step-visual step-world">
+        <div style="position: absolute; top: 18px; left: 18px; right: 18px; background: rgba(17,18,20,0.82); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 14px; display: flex; gap: 10px; align-items: center"><span style="color: #7BE08A; font-weight: 700">✓</span> Lesson 3 complete — the door opens!</div>
+        <div style="height: 34%; background: #5FA641; border-top: 8px solid #4C8C33"></div>
+        {% if site.show_placeholder_marks %}<span class="mark">Placeholder</span>{% endif %}
+      </div>
+      <span class="label">03 · Confirm</span>
+      <p>An in‑game grader checks the running world, then marks the lesson done.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="two-col">
+  <div>
+    <h2>Who it’s for</h2>
+    <p>Kids who already love Minecraft and are ready to write real code — not drag blocks. And the parent or teacher who wants them learning without becoming a server admin.</p>
+  </div>
+  <div>
+    <h2>What I built</h2>
+    <p>The lessons and the engine that runs them, an editor per learner, the grader that lives inside the game, and the hosting that keeps every world isolated and recoverable.</p>
+  </div>
+</section>

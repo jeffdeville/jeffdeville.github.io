@@ -1,0 +1,18 @@
+# "Earlier open source" — the third tier on the homepage: one line each, linking out.
+# Promote a project by giving it a page in _projects/ instead.
+- name: minecraft-bedrock-dev-server
+  description: Save a Minecraft add-on, see it live in the running world about 15 seconds later
+  year: 2026
+  url: https://github.com/jeffdeville/minecraft-bedrock-dev-server
+- name: workflow_ex
+  description: A workflow tool for Elixir
+  year: 2024
+  url: https://github.com/jeffdeville/workflow_ex
+- name: terraform-provider-fly
+  description: Terraform provider for the Fly.io API
+  year: 2023
+  url: https://github.com/jeffdeville/terraform-provider-fly
+- name: AWSPics
+  description: A serverless, password-protected photo gallery on AWS
+  year: 2022
+  url: https://github.com/jeffdeville/AWSPics

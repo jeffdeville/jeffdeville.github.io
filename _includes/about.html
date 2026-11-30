@@ -1,0 +1,53 @@
+{%- comment -%}
+The one shared About area: portrait, bio, hiring/collaboration language and the single contact block.
+Usage: {% include about.html variant="sidebar" %} or {% include about.html variant="band" %}
+{%- endcomment -%}
+{%- assign a = site.about -%}
+{%- capture portrait -%}
+<div class="about-portrait">
+  <img src="{{ a.portrait | relative_url }}" alt="{{ a.portrait_alt }}" width="180" height="240">
+  {%- if site.show_placeholder_marks and a.portrait_placeholder %}<span class="mark">Placeholder crop</span>{% endif %}
+</div>
+{%- endcapture -%}
+{%- capture contact -%}
+<div class="contact-box">
+  <span class="label">Get in touch</span>
+  {%- if a.email != "" %}
+  <a class="primary" href="mailto:{{ a.email }}">Email me →</a>
+  {%- else %}
+  <a class="primary" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">Message me on LinkedIn →</a>
+  {%- endif %}
+  {%- if a.booking_url != "" %}
+  <a class="secondary" href="{{ a.booking_url }}">Or book a 30‑minute call <span class="muted">(optional)</span></a>
+  {%- endif %}
+</div>
+{%- endcapture -%}
+
+{%- if include.variant == "band" -%}
+<section id="about" class="about-band" aria-labelledby="about-h">
+  <div class="wrap">
+    {{ portrait }}
+    <div class="about-text">
+      <h2 id="about-h">{{ a.greeting }}</h2>
+      <p>{{ a.bio }} {{ a.open_to }}</p>
+    </div>
+    {{ contact }}
+  </div>
+</section>
+{%- else -%}
+<aside id="about" class="about-sidebar" aria-labelledby="about-h">
+  {{ portrait }}
+  <div class="about-text">
+    <h2 id="about-h">{{ a.greeting }}</h2>
+    <p>{{ a.bio }}</p>
+    <p>{{ a.open_to }}</p>
+  </div>
+  {{ contact }}
+  <div class="about-links">
+    <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+    <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+    <a href="{{ '/aboutme' | relative_url }}">Résumé</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </div>
+</aside>
+{%- endif -%}

@@ -1,76 +1,89 @@
 ---
-layout: base
+layout: default
 ---
+{%- comment -%}
+Every blog post uses this layout. A post with `project: <slug>` becomes a project story:
+it gets a "Part of" panel and joins that project's build log. Older posts simply have no panel.
+Optional front matter: dek (or subtitle), poster_figure: true, figure_caption, draft_notice.
+{%- endcomment -%}
+{%- assign proj = nil -%}
+{%- if page.project -%}{%- assign proj = site.projects | where: "slug", page.project | first -%}{%- endif -%}
+{%- assign words = content | number_of_words -%}
+{%- assign minutes = words | divided_by: 220 | at_least: 1 -%}
+{%- assign dek = page.dek | default: page.subtitle -%}
 
-{% include header.html type="post" %}
+{%- if proj %}
+<a class="story-project-bar" href="{{ proj.url | relative_url }}">
+  <span class="poster-frame">{% include poster.html project=proj mark=false %}</span>
+  <span><span class="label" style="font-size: 10px">Part of</span><strong>{{ proj.title }} →</strong></span>
+</a>
+{%- endif %}
 
-<div class="container">
-  <div class="row">
-    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-
-      {% if page.gh-repo %}
-        {% assign gh_split =  page.gh-repo | split:'/'  %}
-        {% assign gh_user =  gh_split[0]  %}
-        {% assign gh_repo =  gh_split[1]  %}
-
-        <div id="header-gh-btns">
-          {% if page.gh-badge.size > 0 %}
-            {% for badge in page.gh-badge %}
-              {% case badge %}
-                {% when 'star'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=star&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'watch'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=watch&v=2&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'fork'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=fork&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'follow'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&type=follow&count=true" frameborder="0" scrolling="0" width="220px" height="20px"></iframe>
-              {% endcase %}
-            {% endfor %}
-          {% endif %}
-        </div>
-      {% endif %}
-
-      <article role="main" class="blog-post">
-        {{ content }}
-      </article>
-
-      {% if page.tags.size > 0 %}
-        <div class="blog-tags">
-          Tags:
-          {% if site.link-tags %}
-          {% for tag in page.tags %}
-            <a href="{{ site.baseurl }}/tags#{{- tag -}}">{{- tag -}}</a>
-          {% endfor %}
-          {% else %}
-            {{ page.tags | join: ", " }}
-          {% endif %}
-        </div>
-      {% endif %}
-
-      {% if page.social-share %}
-        {% include social-share.html %}
-      {% endif %}
-
-      <ul class="pager blog-pager">
-        {% if page.previous.url %}
-        <li class="previous">
-          <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title}}">&larr; Previous Post</a>
-        </li>
-        {% endif %}
-        {% if page.next.url %}
-        <li class="next">
-          <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title}}">Next Post &rarr;</a>
-        </li>
-        {% endif %}
-      </ul>
-
-      {% if page.comments %}
-        <div class="disqus-comments">
-          {% include disqus.html %}
-        </div>
-          {% include fb-comment.html %}
-      {% endif %}
+<div class="wrap story-layout">
+  <aside class="story-aside" aria-label="{% if proj %}Project context{% else %}About the author{% endif %}">
+    {%- if proj %}
+    <span class="label">Part of</span>
+    <a class="row-link project-link" href="{{ proj.url | relative_url }}">
+      <span class="poster-frame">{% include poster.html project=proj mark=false %}</span>
+      <span class="row-title">{{ proj.title }}</span>
+      <span style="font-size: 15px; color: var(--body)">{{ proj.tagline }}</span>
+      <span class="cta" style="font-size: 15px">See the project →</span>
+    </a>
+    {%- assign siblings = site.posts | where: "project", page.project -%}
+    {%- if siblings.size > 1 or proj.log %}
+    <div class="aside-block">
+      <span class="label">In the build log</span>
+      {%- for s in siblings %}{% if s.url != page.url %}<a href="{{ s.url | relative_url }}">{{ s.title }}</a>{% endif %}{% endfor %}
+      {%- for item in proj.log limit: 2 %}<span style="color: var(--body)">{{ item.title }}</span>{% endfor %}
     </div>
-  </div>
+    {%- endif %}
+    <div class="aside-author">{% include author.html id="-aside" %}</div>
+    {%- else %}
+    {% include author.html id="-aside" %}
+    {%- endif %}
+  </aside>
+
+  <article class="article">
+    {%- if site.show_placeholder_marks and page.draft_notice %}<span class="mark">{{ page.draft_notice }}</span>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {%- if dek %}<p class="dek">{{ dek }}</p>{% endif %}
+    <div class="byline">
+      <span>{{ site.author.name }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+      <span>{{ minutes }} min read</span>
+      {%- if page.tags.size > 0 %}<span>{% for t in page.tags %}{% unless proj and t == proj.feed_tag %}#{{ t }} {% endunless %}{% endfor %}</span>{% endif %}
+    </div>
+
+    {%- if proj and page.poster_figure %}
+    <figure class="figure">
+      <span class="poster-frame">{% include poster.html project=proj ratio="16 / 9" %}</span>
+      {%- if page.figure_caption %}<figcaption>{{ page.figure_caption }}</figcaption>{% endif %}
+    </figure>
+    {%- endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <nav class="story-nav" aria-label="More to read">
+      {%- if proj %}
+      <a class="row-link is-primary" href="{{ proj.url | relative_url }}">
+        <span class="label">Back to the project</span>
+        <span class="row-title">{{ proj.title }} →</span>
+      </a>
+      {%- endif %}
+      {%- if page.previous %}
+      <a class="row-link" href="{{ page.previous.url | relative_url }}">
+        <span class="label">Earlier post</span>
+        <span class="row-title">{{ page.previous.title }}</span>
+      </a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="row-link" href="{{ page.next.url | relative_url }}">
+        <span class="label">Newer post</span>
+        <span class="row-title">{{ page.next.title }}</span>
+      </a>
+      {%- endif %}
+    </nav>
+  </article>
 </div>

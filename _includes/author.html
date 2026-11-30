@@ -1,0 +1,10 @@
+{%- assign a = site.about -%}
+<section class="author" aria-labelledby="author-h{{ include.id }}">
+  <span class="label">About the author</span>
+  <div class="author-head">
+    <img src="{{ a.portrait | relative_url }}" alt="{{ a.portrait_alt }}" width="64" height="64">
+    <h2 id="author-h{{ include.id }}">{{ site.author.name }}</h2>
+  </div>
+  <p>{{ a.bio }}</p>
+  <a href="{{ '/#about' | relative_url }}">More about me &amp; how to reach me →</a>
+</section>

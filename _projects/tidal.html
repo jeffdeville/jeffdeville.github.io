@@ -1,0 +1,27 @@
+---
+title: Tidal
+layout: project-light
+order: 5
+tier: more
+filters: [dev]
+category: Developer tool · Open source · Elixir
+card_meta: Developer tool · Open source
+tagline: Build MCP servers in Elixir that any machine in your cluster can answer.
+short_tagline: Elixir library for MCP servers that scale without sticky sessions.
+cta: What it solves, in two minutes
+poster: tidal
+poster_alt: Three calls from one AI client conversation, each answered by a different server
+poster_mark: Placeholder · proposed diagram
+description: An Elixir library for building MCP servers over Streamable HTTP without sticky sessions.
+problem: AI assistants reach your systems through MCP servers. Most keep each conversation on one machine, so every request has to find its way back there — awkward to scale, fragile when that machine restarts. With Tidal any server can take the next request, and you can still keep long‑lived state where you need it.
+facts:
+  - label: Supports
+    value: MCP 2026‑07‑28 stateless requests, plus a 2025‑11‑25 compatibility path
+  - label: Requires
+    value: Elixir 1.19 or later
+  - label: Status
+    value: Stateless release on a branch; Hex publish pending
+repo_url: https://github.com/jeffdeville/tidal
+repo_label: Open Tidal on GitHub
+install: '{:tidal, "~> 0.1"}'
+---
