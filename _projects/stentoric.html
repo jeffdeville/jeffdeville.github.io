@@ -6,11 +6,11 @@ tier: featured
 filters: [ios]
 category: iOS
 card_meta: iOS · Personal tool
-tagline: One iPhone app for workouts from different coaches, keeping a record of every set.
-cta: Watch a circuit run itself
+tagline: An iPhone app that builds the screen each workout needs, whichever coach wrote it.
+cta: See six kinds of workout run
 poster: stentoric
 poster_alt: Two Stentoric screens — a circuit listed one exercise per row, and a timed hold counting down
-description: An iPhone app for following workouts from different coaches and keeping a record of every set.
+description: An iPhone app that reads workouts from different coaches and builds the screen each one needs.
 stage: building
 status: Personal tool · in use
 ---
@@ -19,7 +19,7 @@ status: Personal tool · in use
   <div class="cs-hero-text">
     <span class="label">iOS · Project</span>
     <h1>Stentoric</h1>
-    <p class="cs-dek">An iPhone app for following workouts from different coaches and keeping a record of every set.</p>
+    <p class="cs-dek">An iPhone app that reads workouts from different coaches and builds the screen each one needs, then keeps a record of every set.</p>
     <div class="project-actions"><span class="status-pill is-{{ page.stage }}">{{ page.status }}</span></div>
     <dl class="facts">
       <dt>For</dt><dd>Me. I follow programs from more than one coach.</dd>
@@ -30,53 +30,73 @@ status: Personal tool · in use
   </div>
   <figure class="cs-figure cs-hero-media">
     <div class="cs-phone" style="--w: 340px">
-      <video class="cs-screen" src="{{ media }}circuit.mp4" poster="{{ media }}circuit-poster.webp" autoplay muted loop playsinline preload="metadata"
-        aria-label="Screen recording: one tap starts a 30-second hold, which logs itself; a ten-second switch countdown runs, then the next exercise starts on its own."></video>
+      <video class="cs-screen" src="{{ media }}overview.mp4" poster="{{ media }}overview-poster.webp" autoplay muted loop playsinline preload="metadata"
+        aria-label="Screen recording: the dashboard shows the week’s workouts, the next session of the plan being followed, suggestions for rested muscles, and sets this week for each muscle group. The next session opens and its first two sets are logged."></video>
     </div>
-    <figcaption><b>One tap, then hands-free.</b> The hold logs itself, a ten-second switch counts down, and the next exercise starts on its own. <span class="label">iOS Simulator recording · most of the 30 s hold is cut</span></figcaption>
+    <figcaption><b>From the dashboard to the first set.</b> The week so far, the next session in the plan I’m following, other sessions for muscles that have rested, and how many sets each muscle group has had. One tap opens the session. <span class="label">iOS Simulator · sample week</span></figcaption>
   </figure>
 </header>
 
 <section class="cs-prose cs-intro">
-  <p>I built Stentoric for my own training. I like kettlebell programs, and I’ve bought programs specifically to strengthen my legs. Each coach delivers workouts their own way: one through a web portal, another through its own phone app. I still found myself writing weights on paper, then trying to remember where I’d put the numbers the next time I did that lift.</p>
+  <p>I follow programs from two coaches. Each delivers workouts their own way: one through a web portal, the other through a phone app. I still found myself writing weights on paper, then trying to remember where I’d put the numbers the next time I did that lift.</p>
+</section>
+
+<section class="cs-coaches" aria-label="The coaches whose programs I follow">
+  <div class="cs-coach">
+    <span class="label">Delivered on the ATHLEAN-X portal</span>
+    <p class="cs-coach-name">Jeff Cavaliere</p>
+    <p class="cs-coach-what">AX-1, AX-2 and eleven more programs: strength days, circuits, sets to failure, challenges for time.</p>
+    <p class="cs-coach-links"><a href="https://athleanx.com/">athleanx.com ↗</a></p>
+  </div>
+  <div class="cs-coach">
+    <span class="label">Delivered in the TrainHeroic app</span>
+    <p class="cs-coach-name">Pat Damiano</p>
+    <p class="cs-coach-what">The Kettlebell Complex Program: complexes, EMOMs, AMRAPs and mobility days.</p>
+    <p class="cs-coach-links"><a href="https://patdamiano.com/complexes/">patdamiano.com ↗</a> <a href="https://marketplace.trainheroic.com/workout-plan/program/damiano-program-1726517939">The program ↗</a></p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="types-h">
+  <div class="cs-prose cs-section-head">
+    <span class="cs-num">01</span>
+    <h2 id="types-h">A screen for every kind of workout</h2>
+    <p>Coaches don’t write workouts one way. A complex counts a whole sequence as one rep. An EMOM runs on the minute. An AMRAP counts rounds against a clock. A circuit wants you moving the moment one exercise ends. The workout apps I’ve used flatten most of that into sets and reps, and I end up doing the coach’s arithmetic in my head mid-set.</p>
+    <p>Stentoric keeps what the coach wrote as data — what to do, in what order, for how long, when to rest — and each kind of workout gets a screen built for it. Here are six, each as the coach wrote it and as it runs.</p>
+  </div>
+
+  <div class="cs-types">
+    <div class="cs-types-list">
+      {%- for t in site.data.stentoric_types %}
+      <article class="cs-type" id="type-{{ t.id }}" data-video="{{ media }}{{ t.id }}.mp4" data-poster="{{ media }}{{ t.id }}-poster.webp" data-coach="{{ t.coach }}">
+        <span class="cs-type-kind">{{ t.kind }}</span>
+        <h3>{{ t.title }}</h3>
+        <figure class="cs-written">
+          <blockquote>{{ t.written }}</blockquote>
+          <figcaption>As written · {{ t.coach }}</figcaption>
+        </figure>
+        <p>{{ t.app }}</p>
+        <div class="cs-phone cs-type-phone"><video class="cs-screen" muted loop playsinline preload="none" poster="{{ media }}{{ t.id }}-poster.webp" aria-label="{{ t.alt | escape }}"><source src="{{ media }}{{ t.id }}.mp4" type="video/mp4"></video></div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="cs-types-stage" aria-hidden="true">
+      <div class="cs-phone" style="--w: 320px"><video class="cs-screen" muted loop playsinline autoplay preload="auto"></video></div>
+      <p class="cs-stage-label label"></p>
+    </div>
+  </div>
 </section>
 
 <section class="cs-chapter">
-  <div class="cs-prose">
-    <span class="cs-num">01</span>
-    <h2>Let the coach define the workout</h2>
-    <p>A rep target, a timed hold and a circuit with no rest between exercises ask different things of me. Stentoric represents those instructions as data: what to do, in what order, for how long, and when to rest. That lets me bring programs from different coaches into one app and still follow each workout the way its coach designed it.</p>
-    <p>Getting a program in doesn’t mean retyping it. I give an AI agent access to a coach’s catalog, and it browses every program and imports it into that format.</p>
-  </div>
-  <figure class="cs-figure">
-    <div class="cs-phone"><img class="cs-screen" src="{{ media }}plans.webp" width="720" height="1565" loading="lazy" alt="Stentoric’s Plans screen, listing imported plans such as 28 Day Reset, AX-1, AX-2 and BEAXST PPL with their session counts."></div>
-    <figcaption>Plans from different coaches, side by side in one app.</figcaption>
-  </figure>
-</section>
-
-<section class="cs-chapter is-flipped">
   <div class="cs-prose">
     <span class="cs-num">02</span>
-    <h2>Make the next action easy</h2>
-    <p>My target was three taps or fewer between exercises. In a timed circuit, it’s now none. I tap once to start the first hold. When time is up, Stentoric logs the hold, counts down the ten seconds the coach allows to switch, and starts the next exercise on its own.</p>
-    <p>At the end of the circuit, I already have a record of it. If something was off, I tap the logged exercise to reopen it and fix it.</p>
+    <h2>Getting a coach’s programs in</h2>
+    <p>Nobody should retype a program. I give an AI agent my own login to a coach’s site or app. It reads what my account can open — every program, week, exercise and coaching note — and writes each one into Stentoric’s workout format, keeping the coach’s wording for the cues.</p>
+    <p>Each plan carries its rights. The ones I bought are marked personal: they stay on my phone and are left out of any build or server someone else could reach. The app brings its plans in line with what I’m entitled to each time it syncs. If access goes away, the plan goes too and my history stays, and every download is checked against its fingerprint before it replaces the copy I have.</p>
+    <p class="cs-note"><b>Not built yet:</b> proof of purchase. Today the entitlement check approves everything. Next is confirming with the coach’s store that you’ve bought a program before it’s imported for you.</p>
   </div>
   <figure class="cs-figure">
-    <div class="cs-phone"><img class="cs-screen" src="{{ media }}switch.webp" width="720" height="1565" loading="lazy" alt="Mid-circuit: two exercises logged at 30 seconds each, and a large 0:03 countdown reading “Switch to 3 Point Hovers. Starts by itself.”"></div>
-    <figcaption>Two holds logged, and three seconds left to get into position for the third.</figcaption>
-  </figure>
-</section>
-
-<section class="cs-chapter">
-  <div class="cs-prose">
-    <span class="cs-num">03</span>
-    <h2>Give each workout the screen it needs</h2>
-    <p>For a long circuit, I want to glance down mid-hold and see what’s coming. The first version put eight exercises across and four rounds down: thirty-two boxes, with the next exercise’s name cut off at “Step Up T…”.</p>
-    <p>Now each exercise gets its own row. The current one expands in place with its timer and start button, and the round count sits beside its name. I can read the whole sequence at a glance. I still need to try this layout during the challenge itself.</p>
-  </div>
-  <figure class="cs-figure">
-    <div class="cs-phone"><img class="cs-screen" src="{{ media }}hold.webp" width="720" height="1565" loading="lazy" alt="Mid-hold in a circuit: the first exercise open as a card with “Round 1 of 4”, a large 0:21 countdown and a Log it button, the other exercises listed one per row beneath it."></div>
-    <figcaption>One row per exercise. The open card holds the timer and moves down the list as the circuit runs.</figcaption>
+    <div class="cs-phone"><img class="cs-screen" src="{{ media }}plans.webp" width="720" height="1565" loading="lazy" alt="Stentoric’s Plans screen: a Refresh purchases button, then the imported plans, such as 28 Day Reset, AX-1, AX-2 and BEAXST PPL, with their session counts."></div>
+    <figcaption>Plans from both coaches in one list. Refresh purchases re-checks what I’m entitled to.</figcaption>
   </figure>
 </section>
 
@@ -84,3 +104,56 @@ status: Personal tool · in use
   <span class="label">What I’d like to find out</span>
   <p>I’m Stentoric’s only user today. One question I’d like to explore with coaches is whether an app where people follow programs from several sources could also help them discover new ones. Coaches could choose which plans they want to promote.</p>
 </section>
+
+{%- assign a = site.about %}
+<section class="cs-contact" id="coaches" aria-labelledby="coaches-h">
+  <div class="cs-prose">
+    <span class="label">For coaches</span>
+    <h2 id="coaches-h">Want to see your programs run like this?</h2>
+    <p>If you sell training programs and you’re curious how yours would look in Stentoric, or you’d like a say in how it’s released, I’d like to hear from you. Tell me a little about your programs and how your clients get them today.</p>
+  </div>
+  <div class="cs-contact-actions">
+    {%- if a.email != "" %}
+    <a class="btn btn-primary" href="mailto:{{ a.email }}?subject=Stentoric">Email me →</a>
+    <a class="btn btn-secondary" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">Message me on LinkedIn</a>
+    {%- else %}
+    <a class="btn btn-primary" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">Message me on LinkedIn →</a>
+    {%- endif %}
+    {%- if a.booking_url != "" %}
+    <a class="btn btn-secondary" href="{{ a.booking_url }}">Book a 30-minute call</a>
+    {%- endif %}
+  </div>
+</section>
+
+<script>
+(() => {
+  const stage = document.querySelector('.cs-types-stage video');
+  const label = document.querySelector('.cs-stage-label');
+  const types = [...document.querySelectorAll('.cs-type')];
+  const wide = matchMedia('(min-width: 861px)');
+  let current = null;
+  document.querySelector('.cs-types').classList.add('is-live');
+  const show = (t) => {
+    if (t === current) return;
+    current = t;
+    types.forEach(x => x.classList.toggle('is-active', x === t));
+    stage.poster = t.dataset.poster; stage.src = t.dataset.video; stage.play().catch(() => {});
+    label.textContent = t.querySelector('.cs-type-kind').textContent + ' · ' + t.dataset.coach;
+  };
+  // Wide screens: one sticky phone that follows the type nearest the middle of the screen.
+  const io = new IntersectionObserver(es => {
+    if (!wide.matches) return;
+    const hit = es.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (hit) show(hit.target);
+  }, { rootMargin: '-40% 0px -40% 0px', threshold: [0, 0.25, 0.5, 1] });
+  types.forEach(t => io.observe(t));
+  if (types[0]) show(types[0]);
+  // Narrow screens: each type has its own phone; play the ones on screen.
+  const inline = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (wide.matches) { v.pause(); return; }
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.4 });
+  document.querySelectorAll('.cs-type-phone video').forEach(v => inline.observe(v));
+})();
+</script>

@@ -1,0 +1,50 @@
+# The workout kinds shown on /work/stentoric/, in page order.
+# id: the clip is assets/work/stentoric/<id>.mp4, its still <id>-poster.webp.
+# written: the prescription as the coach gives it (paraphrased, not quoted).
+- id: complex
+  kind: Kettlebell complex
+  title: A whole sequence counts as one rep
+  coach: Pat Damiano
+  written: "Big Mick Complex: 3 rows, 4 swings, 5 snatches, each side. Both sides make one rep. 5 sets, resting 60–90 seconds."
+  app: The complex’s parts sit on one line, so I never count which piece I’m on. I tap the bell I used and log the set; the rest timer starts on its own with the 60–90 second window marked on its dial, and the next set already has my bell picked.
+  alt: "Screen recording: Big Mick Complex, 3 rows, 4 swings, 5 snatches. The 35 lb bell is chosen and set 1 is logged; a rest countdown starts with the 1:00 to 1:30 range marked, and set 2 waits with the same bell."
+
+- id: circuit
+  kind: Timed circuit
+  title: Eight exercises, no rest, four rounds
+  coach: Jeff Cavaliere
+  written: "King T.U.T.: eight exercises, 30 seconds each, four rounds. No rest between exercises, only time to get into position. Rest a minute after each round."
+  app: Each exercise gets its own row, and the current one opens in place with its timer. One tap starts the first hold. When time is up the hold logs itself, ten seconds count down to switch, and the next exercise starts on its own. The first version put this in a 32-box grid and cut the next exercise off at “Step Up T…”; this layout came from that test.
+  alt: "Screen recording: one tap starts a 30-second hold, which logs itself; a ten-second switch countdown runs, then the next exercise starts on its own. Most of the hold is cut."
+
+- id: emom
+  kind: EMOM
+  title: Every minute, on the minute
+  coach: Pat Damiano
+  written: "10-minute EMOM, alternating: 20 kettlebell swings, then 10 sit throughs each side."
+  app: The clock counts down each minute, with this minute’s work large and the next one underneath. Ten boxes stand for the ten minutes, and each fills in by itself as the minute turns. I only touch the screen if I came up short.
+  alt: "Screen recording: a 60-second clock over 20 KB Swings, with Next: 10 Sit Throughs below. As the minute turns, box 1 fills in and the screen switches to the sit throughs. Part of the minute is cut."
+
+- id: amrap
+  kind: AMRAP
+  title: As many rounds as possible
+  coach: Pat Damiano
+  written: "10 minutes, as many rounds as possible: 15 calories on a rower, bike, ski or run, then 12 swing-to-goblet squats."
+  app: A ten-minute clock, both exercises with their targets, and one big panel to tap at the end of each round. The app keeps the count and the time of every round, so I can see where I slowed down; a mistaken tap is one Undo away.
+  alt: "Screen recording: a 10:00 clock starts counting down over 15 cal row, run, bike or ski and 12 Swing To Goblet Squat. Two taps on the rounds panel count two rounds and show each round’s time."
+
+- id: xtinction
+  kind: Sets to failure
+  title: Keep going until you miss
+  coach: Jeff Cavaliere
+  written: "X-Tinction: incline dumbbell bench at the weight you can lift 10–12 times. Rest 30 seconds after each set you complete, and keep going until you miss."
+  app: There’s no set count to show, because the coach didn’t give one. I pick the weight on a dial, set the reps, and answer one question after each set, Hit it or Missed. A hit starts the 30-second rest. A miss ends the exercise, and the record keeps the miss alongside the sets I made.
+  alt: "Screen recording: Incline DB Bench at 20 lb for 12 reps. Hit it starts a 30-second rest; the next set comes up with the same weight, 9 reps are logged as Missed, and the exercise ends showing 20 × 12 and 20 × 9 miss."
+
+- id: xt400
+  kind: Challenge for time
+  title: Four hundred reps, any order, against the clock
+  coach: Jeff Cavaliere
+  written: "XT-400: 100 cross-knee plank push-ups, 100 renegade rows, 100 box jumps and 100 opposite elbow-to-knee planks, in any order, for time. Under 18 minutes is Xtreme, under 20 Elite, under 22 Pro, under 25 Solid."
+  app: Four counters, one per exercise, that add ten with each tap and take ten back with the button beside them. The clock counts up. Once I’m a tenth of the way through, it projects my finish time and lights the tier I’m on pace for, so I know whether to push.
+  alt: "Screen recording: the clock starts at 0:00 above the tiers Xtreme under 18, Elite under 20, Pro under 22, Solid under 25, and Basix. Taps add 10 to each counter; after 40 reps the Xtreme tier lights up with a projected finish. The taps are much faster than real reps."
