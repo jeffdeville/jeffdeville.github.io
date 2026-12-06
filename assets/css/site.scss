@@ -712,6 +712,133 @@ p { margin: 0; text-wrap: pretty; }
 .menu-panel a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 12px 14px; border-radius: 2px; }
 .menu-panel a:hover { background: var(--surface); }
 
+// ---------- Free-form project pages (layout: project-free) ----------
+// A case study told in chapters: prose beside real screens, alternating sides.
+
+.cs-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px 96px; align-items: center;
+}
+.cs-hero-text { display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
+.cs-hero-text h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 350; line-height: 0.95; letter-spacing: -0.035em; }
+.cs-dek { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; color: var(--body); text-wrap: balance; }
+.cs-hero-text .facts { margin-top: 20px; max-width: 520px; }
+
+// A phone: a thin dark bezel around a real screen capture (1206 × 2622).
+.cs-phone {
+  --w: 300px;
+  width: var(--w); max-width: 100%;
+  padding: calc(var(--w) * 0.03);
+  background: #15120F;
+  border-radius: calc(var(--w) * 0.155);
+  box-shadow: 0 0 0 1px var(--frame), 0 30px 60px -30px rgba(30, 26, 21, 0.45);
+}
+.cs-screen {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 1206 / 2622;
+  border-radius: calc(var(--w) * 0.125);
+  background: #15120F;
+}
+.cs-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.cs-figure figcaption {
+  max-width: 340px; text-align: center;
+  font-family: var(--serif); font-size: 16px; line-height: 1.45; color: var(--body);
+  text-wrap: pretty;
+}
+.cs-figure figcaption b { font-family: var(--display); font-weight: 500; font-style: italic; color: var(--ink); }
+.cs-figure figcaption .label { display: block; margin-top: 8px; font-size: 11px; }
+
+.cs-prose { display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
+.cs-prose p { font-family: var(--serif); font-size: 20px; line-height: 1.6; color: var(--body); text-wrap: pretty; hanging-punctuation: first; }
+.cs-prose h2 { font-size: clamp(30px, 3.4vw, 42px); font-weight: 400; font-style: italic; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+.cs-intro { border-top: 1px solid var(--ink); padding-top: 32px; max-width: 760px; }
+.cs-intro p { font-size: 23px; color: var(--ink); }
+.cs-num { font-family: var(--display); font-size: 15px; font-style: italic; color: var(--accent); font-variant-numeric: oldstyle-nums; }
+.cs-num::before { content: "No. "; }
+
+.cs-chapter {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px 96px; align-items: center;
+  border-top: 1px solid var(--line); padding-top: 56px;
+}
+.cs-chapter.is-flipped { grid-template-columns: auto minmax(0, 1fr); }
+.cs-chapter.is-flipped > .cs-figure { order: -1; }
+
+.cs-coda { border-top: 1px solid var(--ink); padding-top: 28px; max-width: 760px; }
+.cs-contact {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; align-items: end;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 40px 44px;
+}
+.cs-contact-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 260px; }
+.cs-prose p.cs-note {
+  font-family: var(--sans); font-size: 15px; line-height: 1.55;
+  border: 1px dashed var(--chip-line); border-radius: var(--r); padding: 14px 18px;
+}
+.cs-note b { color: var(--ink); }
+
+// The coaches whose programs the app runs: two cards, linked out.
+.cs-coaches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; max-width: 960px; }
+.cs-coach { display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--ink); padding-top: 16px; }
+.cs-coach-name { font-family: var(--display); font-size: 32px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
+.cs-coach-what { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--body); }
+.cs-coach-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px; }
+.cs-coach-links a { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.cs-coach-links a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+// No. 01: each kind of workout, as written and as it runs.
+// Wide screens: the text scrolls past one sticky phone that plays the workout in view.
+// Narrow screens: each workout carries its own phone.
+.cs-section { display: flex; flex-direction: column; gap: 24px; border-top: 1px solid var(--line); padding-top: 56px; }
+.cs-types { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 96px; align-items: start; }
+.cs-types-list { display: flex; flex-direction: column; max-width: 640px; }
+.cs-type {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 48px 0; border-top: 1px solid var(--line-soft);
+  min-height: 72vh; justify-content: center;
+  transition: opacity 0.3s ease;
+}
+.cs-type:first-child { border-top: 0; }
+.cs-types.is-live .cs-type:not(.is-active) { opacity: 0.4; }
+.cs-type-kind { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.cs-type h3 { font-family: var(--display); font-size: clamp(26px, 2.6vw, 32px); font-weight: 400; font-style: italic; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.cs-type > p { font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--body); text-wrap: pretty; }
+.cs-written { margin: 0; padding: 16px 20px; background: var(--card); border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; }
+.cs-written blockquote { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: var(--ink); }
+.cs-written figcaption { margin-top: 8px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+.cs-type-phone { display: none; }
+.cs-types-stage {
+  position: sticky; top: max(16px, calc(50vh - 380px));
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 48px 0;
+}
+.cs-types-stage .cs-phone { --w: min(320px, calc((100vh - 120px) * 0.45)) !important; }
+.cs-stage-label { min-height: 1.4em; text-align: center; max-width: 300px; }
+
+@media (prefers-color-scheme: dark) {
+  .cs-screen { filter: brightness(0.92); }
+  .cs-phone { background: #000; box-shadow: 0 0 0 1px var(--frame); }
+}
+
+@media (max-width: 860px) {
+  .cs-hero, .cs-chapter, .cs-chapter.is-flipped { grid-template-columns: minmax(0, 1fr); }
+  .cs-chapter.is-flipped > .cs-figure { order: 0; }
+  .cs-hero-media .cs-phone { --w: min(300px, 76vw) !important; }
+  .cs-phone { --w: min(260px, 70vw); }
+  .cs-chapter, .cs-section { padding-top: 36px; gap: 28px; }
+  .cs-prose p { font-size: 18px; }
+  .cs-intro p { font-size: 20px; }
+  .cs-coaches { grid-template-columns: minmax(0, 1fr); }
+  .cs-contact { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; }
+  .cs-contact-actions { min-width: 0; }
+  .cs-types { grid-template-columns: minmax(0, 1fr); }
+  .cs-types-stage { display: none; }
+  .cs-type { min-height: 0; padding: 36px 0; }
+  .cs-types.is-live .cs-type:not(.is-active) { opacity: 1; }
+  .cs-type > p { font-size: 18px; }
+  .cs-type-phone { display: block; align-self: center; margin-top: 8px; }
+}
+
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
 
