@@ -49,11 +49,11 @@ the document body sits between the demo and the product decision (steps, who/wha
       {% include poster.html project=page ratio=page.demo.ratio %}
       {%- if page.demo.video_url %}
       <a class="play-button" href="{{ page.demo.video_url }}" aria-label="Play: {{ page.demo.clip_label | escape }}">
-        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#111214"/></svg>
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
       </a>
       {%- elsif page.demo.clip_label %}
       <span class="play-button" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="#111214"/></svg>
+        <svg width="36" height="36" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
       </span>
       {%- endif %}
     </div>
