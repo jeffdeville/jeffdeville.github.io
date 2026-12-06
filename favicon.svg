@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #F4EFE6; } .rule { stroke: #1E1A15; } .j { fill: #9A3B22; } .dot { fill: #1E1A15; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1A1714; } .rule { stroke: #EDE6D8; } .j { fill: #E39168; } .dot { fill: #EDE6D8; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="10"/>
+  <path class="rule" d="M10 56h44" stroke-width="2" opacity=".55"/>
+  <text class="j" x="28" y="49" text-anchor="middle" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" font-size="58">J</text>
+  <circle class="dot" cx="47" cy="47" r="4.2"/>
+</svg>

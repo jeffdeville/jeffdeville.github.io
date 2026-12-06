@@ -11,7 +11,7 @@ layout: default
   <main id="work" class="home-main">
     <section class="hero">
       {%- if site.show_placeholder_marks and page.hero_mark %}<span class="mark">{{ page.hero_mark }}</span>{% endif %}
-      <h1>{{ page.headline }}</h1>
+      <h1>{{ page.headline | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
       <p class="lede">{{ page.lede }}</p>
       <div class="chips" role="group" aria-label="Filter projects" data-filter-group>
         <button type="button" class="chip" aria-pressed="true" data-filter="all">All work · {{ projects.size }}</button>

@@ -17,7 +17,7 @@ A project with `external_url` links straight out (marked ↗); everything else o
     {% include poster.html project=p ratio="16 / 8" %}
     {%- if p.demo.clip_label %}
     <span class="play-chip">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#111214"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8l6 4-6 4z" class="play-glyph"/></svg>
       {{ p.demo.clip_label }}
     </span>
     {%- endif %}
