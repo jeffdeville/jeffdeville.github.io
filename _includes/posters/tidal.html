@@ -1,19 +1,19 @@
-<div style="position:absolute;inset:0;background:#0E2A36;color:#E8F3F5;font-family:var(--sans);display:flex;flex-direction:column;justify-content:center;gap:2.4cqw;padding:6cqw 7cqw 5cqw;box-sizing:border-box">
+<div style="position:absolute;inset:0;background:#1F2B27;color:#ECE6D8;font-family:var(--sans);display:flex;flex-direction:column;justify-content:center;gap:2.4cqw;padding:6cqw 7cqw 5cqw;box-sizing:border-box">
   <span style="font-family:var(--display);font-size:3.6cqw;font-weight:600;line-height:1.1">Same conversation.<br>Any server can answer.</span>
   <div style="display:flex;flex-direction:column;gap:1.4cqw">
     {%- assign hits = "0,2,1" | split: "," -%}
     {%- for hit in hits -%}
     <div style="display:grid;grid-template-columns:30cqw 12cqw minmax(0,1fr);align-items:center;gap:1.6cqw">
-      <span style="font-family:var(--mono);font-size:1.7cqw;background:#173E4E;border:1px solid #2D6378;border-radius:1cqw;padding:1cqw 1.4cqw">tools/call · #{{ forloop.index }}</span>
-      <svg viewBox="0 0 60 10" style="width:100%" aria-hidden="true"><path d="M0 5h54M49 1l5 4-5 4" fill="none" stroke="#5CD6C0" stroke-width="1.6"/></svg>
+      <span style="font-family:var(--mono);font-size:1.7cqw;background:#2A3833;border:1px solid #44564F;border-radius:1cqw;padding:1cqw 1.4cqw">tools/call · #{{ forloop.index }}</span>
+      <svg viewBox="0 0 60 10" style="width:100%" aria-hidden="true"><path d="M0 5h54M49 1l5 4-5 4" fill="none" stroke="#D9B36C" stroke-width="1.6"/></svg>
       <div style="display:flex;gap:1cqw">
         {%- assign names = "a,b,c" | split: "," -%}
         {%- for n in names -%}
         {%- assign idx = forloop.index0 | append: "" -%}
         {%- if idx == hit -%}
-        <span style="font-family:var(--mono);font-size:1.5cqw;padding:1cqw 1.4cqw;border-radius:1cqw;background:#5CD6C0;color:#0E2A36;border:1px solid #5CD6C0">node {{ n }}</span>
+        <span style="font-family:var(--mono);font-size:1.5cqw;padding:1cqw 1.4cqw;border-radius:1cqw;background:#D9B36C;color:#1F2B27;border:1px solid #D9B36C">node {{ n }}</span>
         {%- else -%}
-        <span style="font-family:var(--mono);font-size:1.5cqw;padding:1cqw 1.4cqw;border-radius:1cqw;color:#8FB3BE;border:1px solid #2D6378">node {{ n }}</span>
+        <span style="font-family:var(--mono);font-size:1.5cqw;padding:1cqw 1.4cqw;border-radius:1cqw;color:#9FAFA6;border:1px solid #44564F">node {{ n }}</span>
         {%- endif -%}
         {%- endfor -%}
       </div>
