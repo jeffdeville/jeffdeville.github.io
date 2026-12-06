@@ -1,0 +1,24 @@
+{%- comment -%}
+The "next project" strip at the foot of every project page. Expects `page` to be a project.
+{%- endcomment -%}
+  {%- assign projects = site.projects | sort: "order" -%}
+  {%- assign next_project = nil -%}
+  {%- for p in projects -%}
+    {%- if p.url == page.url -%}
+      {%- assign ni = forloop.index -%}
+      {%- if ni >= projects.size -%}{%- assign ni = 0 -%}{%- endif -%}
+      {%- assign next_project = projects[ni] -%}
+    {%- endif -%}
+  {%- endfor %}
+  <nav class="next-project" aria-label="More projects">
+    <a href="{{ '/#work' | relative_url }}" style="font-weight: 600">← All work</a>
+    {%- if next_project %}
+    <a class="row-link" href="{% if next_project.external_url %}{{ next_project.external_url }}{% else %}{{ next_project.url | relative_url }}{% endif %}">
+      <span>
+        <span class="label">Next project</span>
+        <span class="row-title">{{ next_project.title }} {% if next_project.external_url %}↗{% else %}→{% endif %}</span>
+      </span>
+      <span class="poster-frame">{% include poster.html project=next_project mark=false %}</span>
+    </a>
+    {%- endif %}
+  </nav>

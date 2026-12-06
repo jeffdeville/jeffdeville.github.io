@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{%- comment -%}
+A free-form project page: the body is the whole page, written as HTML in _projects/<slug>.html.
+Front matter still feeds the homepage card (title, card_meta, tagline, cta, poster) and the
+"next project" strip. Use the `cs-` classes in site.scss for the editorial pieces.
+{%- endcomment -%}
+<main class="wrap project cs">
+  <a class="back-link" href="{{ '/#work' | relative_url }}">← All work</a>
+  {{ content }}
+  {% include next-project.html %}
+</main>

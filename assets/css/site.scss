@@ -712,6 +712,75 @@ p { margin: 0; text-wrap: pretty; }
 .menu-panel a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 12px 14px; border-radius: 2px; }
 .menu-panel a:hover { background: var(--surface); }
 
+// ---------- Free-form project pages (layout: project-free) ----------
+// A case study told in chapters: prose beside real screens, alternating sides.
+
+.cs-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px 96px; align-items: center;
+}
+.cs-hero-text { display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
+.cs-hero-text h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 350; line-height: 0.95; letter-spacing: -0.035em; }
+.cs-dek { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; color: var(--body); text-wrap: balance; }
+.cs-hero-text .facts { margin-top: 20px; max-width: 520px; }
+
+// A phone: a thin dark bezel around a real screen capture (1206 × 2622).
+.cs-phone {
+  --w: 300px;
+  width: var(--w); max-width: 100%;
+  padding: calc(var(--w) * 0.03);
+  background: #15120F;
+  border-radius: calc(var(--w) * 0.155);
+  box-shadow: 0 0 0 1px var(--frame), 0 30px 60px -30px rgba(30, 26, 21, 0.45);
+}
+.cs-screen {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 1206 / 2622;
+  border-radius: calc(var(--w) * 0.125);
+  background: #15120F;
+}
+.cs-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.cs-figure figcaption {
+  max-width: 340px; text-align: center;
+  font-family: var(--serif); font-size: 16px; line-height: 1.45; color: var(--body);
+  text-wrap: pretty;
+}
+.cs-figure figcaption b { font-family: var(--display); font-weight: 500; font-style: italic; color: var(--ink); }
+.cs-figure figcaption .label { display: block; margin-top: 8px; font-size: 11px; }
+
+.cs-prose { display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
+.cs-prose p { font-family: var(--serif); font-size: 20px; line-height: 1.6; color: var(--body); text-wrap: pretty; hanging-punctuation: first; }
+.cs-prose h2 { font-size: clamp(30px, 3.4vw, 42px); font-weight: 400; font-style: italic; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+.cs-intro { border-top: 1px solid var(--ink); padding-top: 32px; max-width: 760px; }
+.cs-intro p { font-size: 23px; color: var(--ink); }
+.cs-num { font-family: var(--display); font-size: 15px; font-style: italic; color: var(--accent); font-variant-numeric: oldstyle-nums; }
+.cs-num::before { content: "No. "; }
+
+.cs-chapter {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px 96px; align-items: center;
+  border-top: 1px solid var(--line); padding-top: 56px;
+}
+.cs-chapter.is-flipped { grid-template-columns: auto minmax(0, 1fr); }
+.cs-chapter.is-flipped > .cs-figure { order: -1; }
+
+.cs-coda { border-top: 1px solid var(--ink); padding-top: 28px; max-width: 760px; }
+
+@media (prefers-color-scheme: dark) {
+  .cs-screen { filter: brightness(0.92); }
+  .cs-phone { background: #000; box-shadow: 0 0 0 1px var(--frame); }
+}
+
+@media (max-width: 860px) {
+  .cs-hero, .cs-chapter, .cs-chapter.is-flipped { grid-template-columns: minmax(0, 1fr); }
+  .cs-chapter.is-flipped > .cs-figure { order: 0; }
+  .cs-hero-media .cs-phone { --w: min(300px, 76vw) !important; }
+  .cs-phone { --w: min(260px, 70vw); }
+  .cs-chapter { padding-top: 36px; gap: 28px; }
+  .cs-prose p { font-size: 18px; }
+  .cs-intro p { font-size: 20px; }
+}
+
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
 
