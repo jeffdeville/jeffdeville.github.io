@@ -325,6 +325,11 @@ p { margin: 0; text-wrap: pretty; }
 .card-text { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; }
 .card-title { font-size: 24px; font-weight: 450; }
 .card-tagline { color: var(--body); }
+// An app's own icon beside its name (projects with `icon:` in front matter).
+.app-icon { display: block; flex: none; border-radius: 22.5%; box-shadow: 0 0 0 1px var(--frame), 0 6px 14px -8px rgba(30, 26, 21, 0.35); }
+.card-heading { display: flex; align-items: center; gap: 12px; }
+.card-heading .app-icon { width: 40px; height: 40px; }
+.card-lead .card-heading .app-icon { width: 56px; height: 56px; }
 .cta {
   font-weight: 500;
   color: var(--accent);
@@ -723,6 +728,9 @@ p { margin: 0; text-wrap: pretty; }
 .cs-hero-text h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 350; line-height: 0.95; letter-spacing: -0.035em; }
 .cs-dek { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; color: var(--body); text-wrap: balance; }
 .cs-hero-text .facts { margin-top: 20px; max-width: 520px; }
+.cs-title { display: flex; align-items: center; gap: 24px; }
+.cs-title > div { display: flex; flex-direction: column; gap: 10px; }
+.cs-title .app-icon { width: clamp(72px, 8vw, 104px); height: auto; aspect-ratio: 1; }
 
 // A phone: a thin dark bezel around a real screen capture (1206 × 2622).
 .cs-phone {

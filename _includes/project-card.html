@@ -10,6 +10,10 @@ A project with `external_url` links straight out (marked ↗); everything else o
   {%- assign href = p.url | relative_url -%}{%- assign arrow = " →" -%}
 {%- endif -%}
 {%- assign filters = p.filters | join: " " -%}
+{%- capture card_title -%}
+  {%- if p.icon -%}<div class="card-heading"><img class="app-icon" src="{{ p.icon | relative_url }}" width="40" height="40" alt="" loading="lazy"><h3 class="card-title">{{ p.title }}</h3></div>
+  {%- else -%}<h3 class="card-title">{{ p.title }}</h3>{%- endif -%}
+{%- endcapture -%}
 
 {%- if include.variant == "lead" -%}
 <a class="card card-lead" href="{{ href }}" data-filters="{{ filters }}">
@@ -25,7 +29,7 @@ A project with `external_url` links straight out (marked ↗); everything else o
   <div class="card-text">
     <div>
       <span class="label">{{ p.card_meta }}</span>
-      <h3 class="card-title">{{ p.title }}</h3>
+      {{ card_title }}
       <p class="card-tagline">{{ p.tagline }}</p>
     </div>
     <span class="cta">{{ p.cta }}{{ arrow }}</span>
@@ -35,7 +39,7 @@ A project with `external_url` links straight out (marked ↗); everything else o
 <a class="card compact-card" href="{{ href }}" data-filters="{{ filters }}">
   <div class="poster-frame">{% include poster.html project=p mark=false %}</div>
   <div class="card-text">
-    <h3 class="card-title">{{ p.title }}</h3>
+    {{ card_title }}
     <p class="card-tagline">{{ p.short_tagline | default: p.tagline }}</p>
     <span class="cta">{{ p.cta }}{{ arrow }}</span>
   </div>
@@ -45,7 +49,7 @@ A project with `external_url` links straight out (marked ↗); everything else o
   <div class="poster-frame">{% include poster.html project=p %}</div>
   <div class="card-text">
     <span class="label">{{ p.card_meta }}</span>
-    <h3 class="card-title">{{ p.title }}</h3>
+    {{ card_title }}
     <p class="card-tagline">{{ p.tagline }}</p>
     <span class="cta">{{ p.cta }}{{ arrow }}</span>
   </div>

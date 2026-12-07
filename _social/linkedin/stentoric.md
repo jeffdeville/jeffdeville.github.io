@@ -1,8 +1,8 @@
 ---
 platform: LinkedIn
-status: approved, not yet posted
+status: posted
 approved: 2026-12-06
-publish_after: https://jeffdeville.com/work/stentoric/ is live
+posted: 2026-12-06 https://www.linkedin.com/feed/update/urn:li:activity:7535473603065217025/
 media: stentoric.mp4 (1080 × 1350, 46.5 s, no audio)
 media_description: Screen recordings of Stentoric on an iPhone, one kind of workout after another — a kettlebell complex, a timed circuit, an EMOM, an AMRAP, sets to failure and a 400-rep challenge for time. Each gets its own screen.
 first_comment: "Six kinds of workout, as each coach wrote them and as they run: https://jeffdeville.com/work/stentoric/"

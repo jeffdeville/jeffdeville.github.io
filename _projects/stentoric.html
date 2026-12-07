@@ -9,7 +9,9 @@ card_meta: iOS · Personal tool
 tagline: An iPhone app that builds the screen each workout needs, whichever coach wrote it.
 cta: See six kinds of workout run
 poster: stentoric
-poster_alt: Two Stentoric screens — a circuit listed one exercise per row, and a timed hold counting down
+icon: /assets/work/stentoric/icon.webp
+icon_alt: Stentoric’s app icon, an orange origami figure in a split lunge
+poster_alt: Four Stentoric screens, each built for a different kind of workout — a kettlebell complex, an EMOM, an AMRAP and a challenge for time
 description: An iPhone app that reads workouts from different coaches and builds the screen each one needs.
 stage: building
 status: Personal tool · in use
@@ -17,8 +19,13 @@ status: Personal tool · in use
 {%- assign media = '/assets/work/stentoric/' | relative_url -%}
 <header class="cs-hero">
   <div class="cs-hero-text">
-    <span class="label">iOS · Project</span>
-    <h1>Stentoric</h1>
+    <div class="cs-title">
+      <img class="app-icon" src="{{ page.icon | relative_url }}" width="96" height="96" alt="{{ page.icon_alt }}">
+      <div>
+        <span class="label">iOS · Project</span>
+        <h1>Stentoric</h1>
+      </div>
+    </div>
     <p class="cs-dek">An iPhone app that reads workouts from different coaches and builds the screen each one needs, then keeps a record of every set.</p>
     <div class="project-actions"><span class="status-pill is-{{ page.stage }}">{{ page.status }}</span></div>
     <dl class="facts">

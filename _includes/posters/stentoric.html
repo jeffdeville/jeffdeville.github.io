@@ -1,9 +1,10 @@
+{%- comment -%} Four kinds of workout, four different screens: complex, EMOM, AMRAP, challenge for time. {%- endcomment -%}
 {%- assign m = '/assets/work/stentoric/' | relative_url -%}
-<div style="position:absolute;inset:0;background:#E9DCC7;display:flex;align-items:flex-start;justify-content:center;gap:5cqw;padding-top:7cqw;box-sizing:border-box">
-  <div style="flex:0 0 30cqw;background:#15120F;padding:1cqw 1cqw 0;border-radius:5cqw 5cqw 0 0;box-shadow:0 2cqw 5cqw -1cqw rgba(30,26,21,.35)">
-    <img src="{{ m }}circuit-list.webp" alt="" loading="lazy" style="display:block;width:100%;border-radius:4cqw 4cqw 0 0">
+{%- assign screens = "complex,emom,amrap,xt400" | split: "," -%}
+<div style="position:absolute;inset:0;background:#E9DCC7;display:flex;align-items:flex-start;justify-content:center;gap:3cqw;padding-top:5cqw;box-sizing:border-box">
+  {%- for s in screens %}
+  <div style="flex:0 0 19cqw;margin-top:{% if forloop.index0 == 1 or forloop.index0 == 3 %}5cqw{% else %}0{% endif %};background:#15120F;padding:0.7cqw;border-radius:3.4cqw;box-shadow:0 2cqw 5cqw -1cqw rgba(30,26,21,.35)">
+    <img src="{{ m }}{{ s }}-poster.webp" alt="" loading="lazy" style="display:block;width:100%;border-radius:2.8cqw">
   </div>
-  <div style="flex:0 0 30cqw;margin-top:6cqw;background:#15120F;padding:1cqw 1cqw 0;border-radius:5cqw 5cqw 0 0;box-shadow:0 2cqw 5cqw -1cqw rgba(30,26,21,.35)">
-    <img src="{{ m }}hold.webp" alt="" loading="lazy" style="display:block;width:100%;border-radius:4cqw 4cqw 0 0">
-  </div>
+  {%- endfor %}
 </div>
