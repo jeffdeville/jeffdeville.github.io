@@ -1,53 +1,262 @@
 ---
 title: Personal Observatory
+layout: project-free
 order: 1
 tier: lead
 filters: [health]
 category: Health
-card_meta: Health · Building now
-tagline: A patient chooses who may read their records — and every answer points back to its source.
-cta: Follow one cited read, step by step
+card_meta: Health · The long-term project
+tagline: Healthcare with one master, the patient. The whole picture of their life and health, and the options nobody else shows them.
+cta: See where it’s going, and what runs today
 poster: personal-observatory
-poster_alt: Synthetic records — Alice's credential returns two cited diagnoses, the same credential sent to Bob's reader is refused
-poster_mark: Placeholder · synthetic records
-description: A patient grants an investigator access to their medical evidence, and every answer traces back to its source.
-provisional: Uses synthetic records only. What works today and what is planned still need Jeff’s check before this page is public.
-
+poster_alt: A patient’s charts, labs, devices, stress, home and habits flow into one picture she controls, which she shares with an AI agent she chose and a doctor she found outside her network
+icon: /assets/work/personal-observatory/icon.webp
+icon_alt: Personal Observatory’s app icon, an observatory dome with a heartbeat line beneath it
+description: Where my health work is going — healthcare with one master, the patient. The whole picture of their life and health, and the options nobody else shows them.
+feed_tag: personal-observatory
+site_url: https://personalobservatory.com/
 stage: building
-status: Building · synthetic demo
-status_long: A working read path on synthetic records; patient app and investigator tools in progress
-actions:
-  - label: Watch the synthetic demo
-    url: "#demo"
-    style: primary
-facts:
-  - label: For
-    value: Patients managing their own health records, and the investigator they choose to help
-  - label: I built
-    value: The patient worker, the permission checks, and evidence that cites its source page
-  - label: Stack
-    value: Elixir · Swift · MCP
-    mark: Verify
-
-demo:
-  ratio: "16 / 9"
-  caption_lead: One read, on synthetic records.
-  caption: Alice’s credential returns two diagnoses, each with its source and date. Sending the same credential to Bob’s reader is refused before a single record is read.
-  meta: Synthetic data · no real patients
-
-decision:
-  title: Permission is checked on every read, not once.
-  body: Alice’s phone approves an investigator’s connection, and the worker checks that approval every time the investigator asks for records. If she replaces her phone, the old one loses its say and investigators need fresh approval.
-  gave_up: A simpler one-time grant
-  got: Access that ends the moment the patient says so
+status: Vision · prototype on synthetic records
 ---
-<section class="two-col">
-  <div>
-    <h2>Who it’s for</h2>
-    <p>A patient who wants help making sense of years of records, and the person they trust to investigate — without handing over everything, forever.</p>
+{%- assign media = '/assets/work/personal-observatory/' | relative_url -%}
+<header class="cs-hero po-hero">
+  <div class="cs-hero-text">
+    <div class="cs-title">
+      <img class="app-icon" src="{{ page.icon | relative_url }}" width="96" height="96" alt="{{ page.icon_alt }}">
+      <div>
+        <span class="label">Health · Project</span>
+        <h1>Personal Observatory</h1>
+      </div>
+    </div>
+    <p class="cs-dek">Healthcare is crowded with interests that compete with the patient’s own. Personal Observatory answers to one person, the patient. It gathers the whole picture of their life and health, and shows them the options nobody else is presenting.</p>
+    <div class="project-actions">
+      <span class="status-pill is-{{ page.stage }}">{{ page.status }}</span>
+      <a class="btn btn-secondary" href="{{ page.site_url }}">personalobservatory.com ↗</a>
+    </div>
   </div>
-  <div>
-    <h2>What I built</h2>
-    <p>The path from a patient’s uploaded PDF to evidence an investigator can cite: durable encrypted storage, page‑level citations, and access the patient controls from their phone.</p>
+</header>
+
+<figure class="cs-figure po-film">
+  <video controls playsinline preload="metadata" poster="{{ media }}map-poster.webp" aria-label="A narrated animation, two and a half minutes long. A health journey is drawn as a map, with a pin for where the patient is and a pin for feeling well. The same patient then sets out twice from January 1. Through today’s system, a calendar fills with crossed-off days while roads close: out of network, not covered, outside the group. It ends in October with a prescription. With Personal Observatory, AI agents explore several roads at once and the patient reaches an answer on February 5.">
+    <source src="{{ media }}map.mp4" type="video/mp4">
+    <track kind="captions" srclang="en" label="English" src="{{ media }}map.vtt">
+  </video>
+  <figcaption><b>A health journey, drawn as a map.</b> One patient with one problem sets out twice on the same day: once through today’s system, once with Personal Observatory. Two and a half minutes, with sound. <span class="label">Illustrative map, waits and prices · AI-generated voice</span></figcaption>
+</figure>
+
+<section class="po-brief">
+  <dl class="facts">
+    <dt>For</dt><dd>Anyone with a health concern who won’t wait months for answers</dd>
+    <dt>Starting with</dt><dd>The most complete record of a person’s health ever assembled: every chart from every doctor, plus any new data an AI agent or physician asks for, collected on the patient’s terms</dd>
+    <dt>Security</dt><dd>Encrypted from the start, and opened only to the people and agents the patient approves. They can take access back at any time.</dd>
+    <dt>Status</dt><dd>A working prototype on synthetic records; not open to patients yet</dd>
+  </dl>
+  <ol class="po-loop" aria-label="What Personal Observatory does">
+    <li><span class="po-loop-n">01</span><b>See the whole person</b><span>Far more than a chart: stress, family, work, where they live, how they eat and move, what they’ve struggled with before.</span></li>
+    <li><span class="po-loop-n">02</span><b>Make it usable</b><span>Organized so an AI agent or a physician can reason with all of it.</span></li>
+    <li><span class="po-loop-n">03</span><b>Show every option</b><span>Including the ones a medical group or an insurer never mentions.</span></li>
+    <li><span class="po-loop-n">04</span><b>Answer to the patient</b><span>No agreements, no kickbacks. One master.</span></li>
+  </ol>
+</section>
+
+<section class="cs-prose cs-intro">
+  <p>Getting help starts with finding anyone who has an opening. Eventually you give up and take an appointment weeks or months out, only to be referred to another specialist, or sent for tests through a group tied to that doctor, and the cycle repeats. At every visit you tell the whole story again from the beginning. Months and several physicians later, it’s all too common to find they haven’t talked to each other, don’t know you’ve seen the others, and your labs never followed you between them.</p>
+</section>
+
+<section class="cs-chapter">
+  <div class="cs-prose">
+    <span class="cs-num">01</span>
+    <h2>The whole person, not just the chart</h2>
+    <p>A medical record holds what happened in an exam room. It says very little about the rest of a person’s life, which is where much of their health is decided. What stress are they under, at work and at home? Where do they live, and what is in the air there? How do they eat, move and sleep? What did they struggle with years ago that nobody has connected to today? Medicine mostly isn’t set up to ask. There isn’t the training, the incentive or the time.</p>
+    <p>Personal Observatory collects dramatically more about a patient, and far wider, than any chart. It starts with every record from every doctor and everything their devices measure, then adds the context of their life. And it does the work of making all of that diagnostically usable, for the AI agents the patient chooses or the physicians they see.</p>
+  </div>
+  <figure class="cs-figure">
+    <div class="po-hub" role="img" aria-label="Every doctor’s records, labs and devices, stress at work and home, where the patient lives, food and activity, and past conditions flow into one encrypted picture the patient controls. From there the patient shares it with AI agents they choose, including ours as one option, and with doctors they find.">
+      <div class="po-hub-sources"><span>Every doctor’s records</span><span>Labs and devices</span><span>Stress, work, family</span><span>Home and environment</span><span>Food and activity</span><span>Past conditions</span></div>
+      <span class="po-hub-arrow" aria-hidden="true">↓</span>
+      <div class="po-hub-core">
+        <img src="{{ page.icon | relative_url }}" width="44" height="44" alt="">
+        <span><b>One complete picture</b>Encrypted, under the patient’s control</span>
+      </div>
+      <span class="po-hub-arrow" aria-hidden="true">↓</span>
+      <div class="po-hub-out">
+        <div><b>AI agents they choose</b><span>Ours is one option</span></div>
+        <div><b>Doctors they find</b><span>Inside or outside their network</span></div>
+      </div>
+    </div>
+    <figcaption><b>Wider than any chart.</b> Everything that shapes a patient’s health, in one place, usable by whoever they choose. <span class="label">The vision · partly built</span></figcaption>
+  </figure>
+</section>
+
+<section class="cs-chapter is-flipped">
+  <div class="cs-prose">
+    <span class="cs-num">02</span>
+    <h2>One master</h2>
+    <p>Today several interests compete with the patient’s own. A physician tends to refer to specialists inside their own group, who are often overwhelmed and months out, while other options go unmentioned. Insurers sign agreements that narrow which doctors and tests a patient can choose. Premiums keep climbing anyway, and someone with a high deductible gets little in return for that narrower choice, usually without knowing it’s happening. Pharmaceutical companies have interests of their own.</p>
+    <p>Personal Observatory has one master, and that is the patient. No agreements with providers, no arrangements with insurers, no kickbacks. So it can look at everything about a patient and make recommendations they can trust: where to get a test, which physicians could see them sooner, what they can do for themselves. These options already exist. Nobody is presenting them.</p>
+    <p>This isn’t about patients diagnosing themselves. It’s about giving them their agency back. They can ask anything of their own history, walk into every appointment prepared, and choose among real options.</p>
+  </div>
+  <figure class="cs-figure">
+    <div class="po-masters" role="img" aria-label="A medical group answers to its own specialists. An insurer answers to its network agreements. A pharmaceutical company answers to its products. Personal Observatory answers to the patient and nobody else.">
+      <span class="po-art-label">Who each one answers to</span>
+      <div><b>A medical group</b><span>Its own specialists</span></div>
+      <div><b>An insurer</b><span>Its network agreements</span></div>
+      <div><b>A pharmaceutical company</b><span>Its products</span></div>
+      <div class="is-po"><b>Personal Observatory</b><span>The patient, and nobody else</span></div>
+    </div>
+    <figcaption><b>No competing interests.</b> That is what makes its recommendations worth trusting. <span class="label">The commitment</span></figcaption>
+  </figure>
+</section>
+
+<section class="cs-section" aria-labelledby="case-h">
+  <div class="cs-prose cs-section-head">
+    <span class="cs-num">03</span>
+    <h2 id="case-h">One investigation, start to finish</h2>
+    <p>This is the case I use to test it: a fictional patient, synthetic records, one question. Her records are in her observatory, and she has connected an AI agent of her choosing to them — Claude, in my tests. Each step is marked with what runs today on synthetic data and what is still planned.</p>
+  </div>
+
+  <ol class="po-case">
+    <li class="po-step">
+      <div class="po-step-text">
+        <span class="po-built is-built">Runs today · synthetic</span>
+        <h3>A question in her own words</h3>
+        <p>She doesn’t fill in a form. She describes what changed to the agent she connected, and it starts from there.</p>
+      </div>
+      <div class="po-art">
+        <p class="po-bubble">I used to take the stairs to my apartment without thinking. Lately I have to stop on the second flight. Could it just be that I’m sleeping less?</p>
+      </div>
+    </li>
+
+    <li class="po-step">
+      <div class="po-step-text">
+        <span class="po-built is-built">Runs today · synthetic</span>
+        <h3>Reading the records, with sources</h3>
+        <p>Her agent searches the records in her observatory, and every finding cites the page it came from. This case hides a trap: an import had copied last year’s normal blood count onto the latest test. The agent has to notice and use the corrected values.</p>
+      </div>
+      <div class="po-art">
+        <div class="po-record">
+          <span class="po-art-label">Primary care · chart extract</span>
+          <div class="po-rec-row"><span>Hemoglobin, 13 months ago</span><b>13.2 g/dL</b><em>normal</em></div>
+          <div class="po-rec-row is-flag"><span>Hemoglobin, latest</span><b>10.2 g/dL</b><em>low</em></div>
+          <div class="po-rec-row is-flag"><span>Red cell size (MCV), latest</span><b>74 fL</b><em>small</em></div>
+          <div class="po-rec-row"><span>Iron studies</span><b>ordered</b><em>pending</em></div>
+          <span class="po-cite">Source: chart extract, page 1 · corrected values</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="po-step">
+      <div class="po-step-text">
+        <span class="po-built is-partial">Her agent’s job</span>
+        <h3>Weighing the explanations</h3>
+        <p>The reasoning belongs to whichever agent she chose. Short sleep fits the tiredness but not the blood count. Low iron fits both, and the iron test her doctor already ordered would settle it. The useful missing piece is whether she’s been losing blood.</p>
+      </div>
+      <div class="po-art">
+        <div class="po-hyp">
+          <div><b>Short sleep</b><span>Fits the tiredness. Doesn’t explain the falling hemoglobin.</span></div>
+          <div class="is-lead"><b>Low iron</b><span>Fits the low hemoglobin and small red cells. The pending iron test would confirm or rule it out.</span></div>
+        </div>
+      </div>
+    </li>
+
+    <li class="po-step">
+      <div class="po-step-text">
+        <span class="po-built is-built">Runs today · synthetic</span>
+        <h3>A check-in she approves</h3>
+        <p>She mentions her periods have got longer, though she’s never tracked them. Her agent asks Personal Observatory to collect it: a short evening check-in. She sees exactly what it will ask and when, and approves it on her phone.</p>
+      </div>
+      <div class="po-art">
+        <div class="po-checkin">
+          <span class="po-art-label">Proposed check-in</span>
+          <b>Every evening at 8 pm, for 7 days</b>
+          <ul><li>How heavy was bleeding today?</li><li>How did your usual stairs feel?</li></ul>
+          <span class="po-approve">✓ Approved on her phone</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="po-step">
+      <div class="po-step-text">
+        <span class="po-built is-built">Runs today · synthetic</span>
+        <h3>The answers come back</h3>
+        <p>A reminder opens the form at eight. Her answers join the rest of her picture, where her agent can read them, even if she answers late or offline.</p>
+      </div>
+      <div class="po-art">
+        <div class="po-answers">
+          <div><span class="po-art-label">Evening 1</span>Heavier than usual, changed a soaked pad about every two hours. Winded on my usual stairs.</div>
+          <div><span class="po-art-label">Evening 2</span>Lighter today. Stairs still felt hard.</div>
+        </div>
+      </div>
+    </li>
+
+    <li class="po-step">
+      <div class="po-step-text">
+        <span class="po-built is-planned">Planned</span>
+        <h3>A result arrives, and the work continues</h3>
+        <p>When the iron test comes back, it joins her picture and her agent returns to the original question without being asked. Low iron can reasonably explain the stairs, and the heavier bleeding is a likely cause, though the diary alone can’t prove it. If she wants a doctor to look at it, Personal Observatory helps her find one and sends the whole history ahead.</p>
+      </div>
+      <div class="po-art">
+        <div class="po-record">
+          <span class="po-art-label">Later lab report</span>
+          <div class="po-rec-row is-flag"><span>Ferritin</span><b>6 µg/L</b><em>low</em></div>
+          <div class="po-rec-row is-flag"><span>Transferrin saturation</span><b>7%</b><em>low</em></div>
+        </div>
+        <p class="po-bubble is-team">Back to your question about the stairs: low iron fits what we’ve seen. Here’s what supports it, what doesn’t, and what to bring to a doctor.</p>
+      </div>
+    </li>
+  </ol>
+  <p class="po-case-note label">Fictional patient · synthetic records · not medical advice</p>
+</section>
+
+<section class="cs-chapter">
+  <div class="cs-prose">
+    <span class="cs-num">04</span>
+    <h2>What works today</h2>
+    <p>I’m starting with the part everything else depends on: gathering a patient’s information in one place they control, and letting the agents they choose read it only with their permission, with a source for every answer.</p>
+    <p>On synthetic records, that part runs today. Each patient has their own worker in the cloud that keeps their documents encrypted and searchable, and cites the page behind every finding. The patient’s phone approves an agent’s access and can take it back. An agent can ask for a week of check-ins, and the phone collects the answers even when it’s offline. A replacement phone can recover the archive, and the old one loses its say.</p>
+    <p class="cs-note"><b>Not built yet:</b> pulling records from every doctor, lab and device (today it’s uploaded documents and check-ins), the wider picture of a patient’s life, finding tests and doctors outside their network, and our own agent. None of it is open to patients yet.</p>
+  </div>
+  <figure class="cs-figure">
+    <div class="po-proof" role="img" aria-label="Alice’s credential returns two cited diagnoses from Alice’s records. The same credential sent to Bob’s reader is refused before anything is read.">
+      <div class="po-proof-row is-ok"><span class="po-proof-mark">✓</span><span><b>Alice’s credential → Alice’s records</b>Two diagnoses, each with its source and date</span></div>
+      <div class="po-proof-row is-no"><span class="po-proof-mark">✕</span><span><b>Same credential → Bob’s records</b>Refused before a single record is read</span></div>
+    </div>
+    <figcaption><b>Access is checked on every read.</b> Approval comes from the patient’s phone, and it can be taken back at any time. <span class="label">Synthetic patients · automated check</span></figcaption>
+  </figure>
+</section>
+
+{%- assign project_posts = site.posts | where: "project", page.slug %}
+<section class="cs-journey" aria-labelledby="journey-h">
+  <div class="cs-prose">
+    <span class="label">The journey</span>
+    <h2 id="journey-h">Building it, as it happens</h2>
+    {%- if project_posts.size > 0 %}
+    <p>What I’m learning as I build Personal Observatory: decisions, dead ends and what changed my mind.</p>
+    {%- else %}
+    <p>I’ll write about building Personal Observatory as it happens: the decisions, the dead ends and what changes my mind. The first post is on its way.</p>
+    {%- endif %}
+  </div>
+  {%- if project_posts.size > 0 %}
+  <div class="build-log">
+    {%- for post in project_posts %}
+    <a class="row-link log-row" href="{{ post.url | relative_url }}">
+      <span class="date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <span class="kind is-story">Story</span>
+      <span class="row-text"><span class="row-title">{{ post.title }}</span>{% if post.dek %}<span class="sub">{{ post.dek }}</span>{% endif %}</span>
+    </a>
+    {%- endfor %}
+    <a class="po-feed" href="{{ '/feed/by_tag/' | append: page.feed_tag | append: '.xml' | relative_url }}">Follow along (RSS)</a>
+  </div>
+  {%- endif %}
+</section>
+
+<section class="cs-contact" aria-labelledby="alpha-h">
+  <div class="cs-prose">
+    <span class="label">Private alpha</span>
+    <h2 id="alpha-h">Living with symptoms nobody has explained?</h2>
+    <p>I’m inviting a small group of people with persistent symptoms to help shape Personal Observatory from the beginning.</p>
+  </div>
+  <div class="cs-contact-actions">
+    <a class="btn btn-primary" href="{{ page.site_url }}">Join the private alpha ↗</a>
   </div>
 </section>

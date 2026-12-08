@@ -1,29 +1,31 @@
-<div style="position:absolute;inset:0;background:#DCDDCB;color:#1E1A15;font-family:var(--sans);display:flex;align-items:center;gap:4cqw;padding:6cqw 5cqw 5cqw;box-sizing:border-box">
-  <div style="flex:1 1 55%;background:#FBF8F2;border-radius:1.6cqw;padding:2.8cqw;display:flex;flex-direction:column;gap:1.8cqw;box-shadow:0 0.6cqw 2cqw rgba(17,18,20,0.08)">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:1cqw">
-      <span style="font-family:var(--mono);font-size:1.5cqw;letter-spacing:0.05em;color:#5E5C4C">ALICE’S READER · ANSWER</span>
-      <span style="font-size:1.4cqw;font-weight:600;background:#4C6A3C;color:#FBF8F2;padding:0.5cqw 1.1cqw;border-radius:999px">Access granted</span>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:1cqw">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;border-top:1px solid #E6E1D3;padding-top:1cqw">
-        <span style="font-size:2.3cqw;font-weight:600">Seasonal asthma</span>
-        <span style="font-family:var(--mono);font-size:1.45cqw;color:#2E4A5E;text-decoration:underline">SRC-0412 · 2024-03-11</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;border-top:1px solid #E6E1D3;padding-top:1cqw">
-        <span style="font-size:2.3cqw;font-weight:600">Migraine</span>
-        <span style="font-family:var(--mono);font-size:1.45cqw;color:#2E4A5E;text-decoration:underline">SRC-0977 · 2025-01-28</span>
-      </div>
-    </div>
-    <span style="font-size:1.5cqw;color:#5E5C4C">Every line links to the page it came from.</span>
+{%- comment -%} The patient in the middle: every source flows into one picture she controls, and she chooses who it goes to. {%- endcomment -%}
+{%- assign icon = '/assets/work/personal-observatory/icon.webp' | relative_url -%}
+<div style="position:absolute;inset:0;background:#382C29;color:#F6F1E9;display:flex;align-items:center;gap:2.6cqw;padding:5cqw 4.5cqw;box-sizing:border-box;font-family:var(--sans)">
+  <div style="flex:1 1 0;display:flex;flex-direction:column;gap:1.1cqw">
+    <span style="font-family:var(--mono);font-size:1.25cqw;letter-spacing:.08em;color:#E8B9A0">THE WHOLE PERSON</span>
+    {%- assign sources = "Charts from every doctor,Labs and devices,Stress · work · family,Home and environment,Food · activity · sleep" | split: "," %}
+    {%- for x in sources %}
+    <span style="background:rgba(246,241,233,.08);border-radius:.6cqw;padding:1cqw 1.3cqw;font-size:1.55cqw">{{ x }}</span>
+    {%- endfor %}
   </div>
-  <div style="flex:1 1 40%;display:flex;flex-direction:column;gap:1.8cqw">
-    <div style="display:flex;align-items:center;gap:1.4cqw;font-size:1.8cqw">
-      <span style="flex:0 0 3.6cqw;height:3.6cqw;border-radius:50%;background:#4C6A3C;color:#FBF8F2;display:flex;align-items:center;justify-content:center;font-weight:700">✓</span>
-      <span><b>Alice’s credential</b><br>→ Alice’s records, cited</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:1.4cqw;font-size:1.8cqw">
-      <span style="flex:0 0 3.6cqw;height:3.6cqw;border-radius:50%;background:#9A3B22;color:#FBF8F2;display:flex;align-items:center;justify-content:center;font-weight:700">✕</span>
-      <span><b>Same credential</b><br>→ Bob’s reader: <span style="font-family:var(--mono)">401</span>, nothing read</span>
-    </div>
+  <span style="flex:none;font-size:2.6cqw;color:#E8B9A0">→</span>
+  <div style="flex:1.1 1 0;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;text-align:center">
+    <img src="{{ icon }}" alt="" style="width:9cqw;height:9cqw;border-radius:22.5%;box-shadow:0 0 0 .2cqw rgba(246,241,233,.25)">
+    <span style="font-family:var(--display);font-size:3.3cqw;line-height:1.1;letter-spacing:-.01em">One complete picture</span>
+    <span style="font-family:var(--serif);font-style:italic;font-size:1.8cqw;color:#CFC3B4">under her control</span>
   </div>
+  <span style="flex:none;font-size:2.6cqw;color:#E8B9A0">→</span>
+  <div style="flex:1 1 0;display:flex;flex-direction:column;gap:1.2cqw">
+    <span style="font-family:var(--mono);font-size:1.25cqw;letter-spacing:.08em;color:#E8B9A0">SHE CHOOSES WHO SEES IT</span>
+    <div style="background:#F6F1E9;color:#2A211E;border-radius:.8cqw;padding:1.4cqw 1.6cqw;display:flex;flex-direction:column;gap:.4cqw">
+      <b style="font-size:1.75cqw">An AI agent she picked</b>
+      <span style="font-size:1.35cqw;color:#5E534C">Ours is one option</span>
+    </div>
+    <div style="background:#F6F1E9;color:#2A211E;border-radius:.8cqw;padding:1.4cqw 1.6cqw;display:flex;flex-direction:column;gap:.4cqw">
+      <b style="font-size:1.75cqw">A doctor she found</b>
+      <span style="font-size:1.35cqw;color:#5E534C">Outside her network, with the whole history</span>
+    </div>
+    <span style="align-self:flex-start;font-size:1.3cqw;font-weight:600;background:#DEE3CF;color:#3E5A2C;padding:.5cqw 1.1cqw;border-radius:999px">✓ She decides</span>
+  </div>
+  <span style="position:absolute;right:2.2cqw;bottom:1.8cqw;font-family:var(--mono);font-size:1.05cqw;letter-spacing:.06em;color:#9C8E82">ONE MASTER: THE PATIENT</span>
 </div>
