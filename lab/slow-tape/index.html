@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why slow tape sounds low</title>
+<meta name="claude:search" content="An interactive science lesson about how a cassette tape stores sound and why a tape that runs slow plays every note lower. It has a moving tape-and-head demo with a speed slider, step-by-step interactive lessons on air pressure, clicks versus pitch, the cochlea, note frequencies, chords as added waves, and how the head and capstan work, and a speed checker that compares a reference recording with a recording from a slow player and reports how many percent slow it runs. Like a tuner or a tape speed calibration tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121214);--ink:light-dark(#17161a,#f2f0ec);--soft:light-dark(#5b5860,#b7b3bc);
+--band:light-dark(#ff5a36,#e2563a);--bandink:#17161a;--panel:light-dark(#f3f3f5,#1d1d22);--line:light-dark(#dcdbe0,#34343c);
+--ref:light-dark(#0083a8,#3cc8ec);--play:light-dark(#d6331a,#ff7a5c);--hi:light-dark(#17161a,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px;font-weight:700;line-height:1.2}
+p{margin:0 0 .8em;max-width:68ch}
+.hero{background:var(--band);color:var(--bandink)}
+.hero p{color:var(--bandink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+#deck{width:100%;height:clamp(260px,38vw,400px);display:block;background:#17161a;border-radius:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button,.file{font:600 16px Jost,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.solid{background:var(--hi);color:var(--bg);border-color:var(--hi)}
+.hero button.solid{background:#17161a;color:#fff;border-color:#17161a}
+button:focus-visible,input:focus-visible,.file:focus-within{outline:3px solid var(--ref);outline-offset:2px}
+input[type=range]{width:100%;accent-color:#17161a;height:44px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.read div{border-top:3px solid #17161a;padding-top:6px}
+.read b{display:block;font-size:clamp(26px,3.6vw,36px);line-height:1.05}
+.read span{font-size:14px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,48px);align-items:center;padding-block:clamp(28px,4vw,52px);border-top:2px solid var(--line)}
+@media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}}
+.step h3{font-size:clamp(23px,2.6vw,30px);font-weight:800;line-height:1.1}
+.viz canvas{width:100%;display:block;background:var(--panel);border-radius:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pts{padding-left:1.1em;margin:0 0 .8em}.pts li{margin-bottom:.4em}
+.keys{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;align-items:end;height:230px;position:relative;border-bottom:2px solid var(--ink)}
+.keys button{min-height:0;padding:4px 0 0;border:0;border-radius:6px 6px 0 0;background:var(--ref);color:#fff;font-size:13px;justify-content:center;align-items:flex-start}
+.keys button.sh{background:light-dark(#00536b,#1f8fae)}
+.slowline{position:absolute;left:0;right:0;border-top:2px dashed var(--play);pointer-events:none}
+.slowline span{position:absolute;right:0;top:-22px;font-size:13px;font-weight:700;color:var(--play);background:var(--bg);padding:0 4px}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.chain div{background:var(--panel);border-radius:10px;padding:10px;font-size:14px;line-height:1.3;font-weight:600}
+@media(max-width:600px){.chain{grid-template-columns:minmax(0,1fr)}}
+.cap{font-size:14px;color:var(--soft)}
+.k{color:var(--play);font-weight:700}.r{color:var(--ref);font-weight:700}
+.tool{background:var(--panel)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+@media(max-width:700px){.slots{grid-template-columns:minmax(0,1fr)}}
+.slot{background:var(--bg);border-radius:14px;padding:16px;border:2px solid var(--line)}
+.slot.ref{border-color:var(--ref)}.slot.pl{border-color:var(--play)}
+.slot canvas{width:100%;height:70px;display:block;margin:10px 0 6px}
+.slot canvas.sg{height:150px;border-radius:8px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file{position:relative}
+.st{font-size:14px;color:var(--soft);min-height:1.4em}
+.mode{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.mode label{display:inline-flex;gap:6px;align-items:center;min-height:44px}
+input[type=number],input[type=text]{font:16px Jost,system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:7.5em}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start;background:var(--bg);border-radius:14px;padding:clamp(16px,3vw,28px);margin-top:6px}
+@media(max-width:760px){.result{grid-template-columns:minmax(0,1fr)}}
+#big{font-size:clamp(48px,9vw,96px);font-weight:800;line-height:1}
+#verdict{font-size:20px;font-weight:600;margin:.3em 0}
+.gauge{position:relative;height:44px;border-radius:8px;background:var(--panel);margin:12px 0 4px;overflow:hidden}
+.gauge .ok{position:absolute;top:0;bottom:0;background:light-dark(#d9efe1,#1f3a2a)}
+.gauge .needle{position:absolute;top:0;bottom:0;width:4px;background:var(--play);transition:left .4s}
+.gauge .mid{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:50%}
+.gl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+#spec{width:100%;height:220px;display:block}
+.log{list-style:none;padding:0;margin:10px 0 0}
+.log li{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px;padding:4px 0}
+.log i{display:block;height:14px;background:var(--play);border-radius:3px}
+.calc{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.calc label{display:grid;font-size:14px;color:var(--soft)}
+#cres{font-size:22px;font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+@media (prefers-reduced-motion:reduce){.gauge .needle{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+<div class="wrap hgrid">
+  <div>
+    <canvas id="deck" aria-label="A cassette tape moving past a playback head, with the waveform it plays drawn underneath"></canvas>
+  </div>
+  <div>
+    <h1>Why slow tape sounds low</h1>
+    <p>A tape stores sound as a pattern along its length. Drag the slider to slow the tape down, and watch every wiggle stretch out. Then listen.</p>
+    <label for="speed" style="font-weight:600">Tape speed: <span id="spv">100%</span></label>
+    <input id="speed" type="range" min="85" max="105" step="0.5" value="95">
+    <div class="read">
+      <div><b id="rhz">418 Hz</b><span>a 440 Hz note plays as</span></div>
+      <div><b id="rct">−89</b><span>cents (100 = one piano key)</span></div>
+      <div><b id="rlen">3:41</b><span>a 3:30 song lasts</span></div>
+    </div>
+    <div class="ctl">
+      <button class="solid" id="ptone" type="button">Play the note</button>
+      <button id="pcmp" type="button">Normal, then this speed</button>
+      <button id="ptune" type="button">Play a tune</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>How a tape turns into a note, one idea at a time</h2>
+<p>Eight short steps. Each one has something to play with. Take them in order: each idea leans on the one before it.</p>
+
+<div class="step">
+  <div>
+    <h3>Sound is air getting more crowded, then less crowded</h3>
+    <p>Air is made of molecules bumping around. Normally they're spread out evenly. When a speaker cone pushes out, it crowds the air in front of it together. When it pulls back, that air spreads out a little more than normal. The crowded patch shoves the air next to it, which shoves the next bit, and the pattern travels across the room to your ear.</p>
+    <p>The molecules themselves barely move. They jiggle back and forth in place. What travels is the pattern of crowded and spread-out air.</p>
+    <p>Now put a pressure sensor at one spot and graph what it feels over time. That graph is the waveform.</p>
+    <ul class="pts">
+      <li><b class="k">Above the line:</b> air at the sensor is more crowded than normal, so the pressure is slightly higher.</li>
+      <li><b class="r">Below the line:</b> air is less crowded than normal, so the pressure is slightly lower. It's never a vacuum. Even a loud shout changes the pressure by less than a thousandth of a percent.</li>
+      <li><b>On the line:</b> normal air. Silence is a flat line.</li>
+    </ul>
+  </div>
+  <div class="viz">
+    <canvas id="air" style="height:310px" aria-label="Air molecules in front of a speaker, with a graph of the pressure at one sensor"></canvas>
+    <div class="btns">
+      <button type="button" class="am" data-m="none">Silence</button>
+      <button type="button" class="am" data-m="clap">One clap</button>
+      <button type="button" class="am on" data-m="hum">Steady hum</button>
+    </div>
+    <p class="cap">Slowed down millions of times so you can watch it. Try one clap: a single bump of crowded air passes the sensor, then the line goes flat again.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>The waveform isn't a carrier. It is the sound.</h3>
+    <p>Radio sends a fast carrier wave and changes it to carry the sound. Sound in air has no carrier. The wiggly line is the pressure itself, moment by moment.</p>
+    <p>So could a sound just be pulses? Yes. A clap is one pulse, and it's a perfectly good sound. But one pulse has no pitch.</p>
+    <p>Pitch shows up when the pushes repeat on a steady beat. Repeat clicks slowly and you hear separate clicks. Speed them up past about 20 a second and they melt into a buzzy note. A drum roll works the same way: hit fast enough, any drum turns into a low note at the hit rate. How often the pattern repeats is the pitch. The shape of each repeat, sharp click or smooth wave, changes the tone, not the note.</p>
+  </div>
+  <div class="viz">
+    <canvas id="pul" style="height:130px" aria-label="One second of clicks"></canvas>
+    <label for="prate" style="font-weight:600;display:block;margin-top:10px">Clicks per second: <span id="prv">4</span></label>
+    <input id="prate" type="range" min="0" max="100" step="1" value="22">
+    <p id="phear" style="font-weight:600;margin:4px 0"></p>
+    <div class="btns">
+      <button type="button" class="solid" id="pplay">Play the clicks</button>
+      <button type="button" id="psine">Play a smooth wave this fast</button>
+      <button type="button" id="pdrum">Play a drum roll this fast</button>
+    </div>
+    <p class="cap">The strip shows one second, with a tick for each click. Below about 20 a second, the smooth wave is too slow for your ears to hear at all. A click is still audible because each click is so sudden.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>A steady note is a change that keeps repeating</h3>
+    <p>Your ears can't feel steady pressure at all. The air is pressing on your eardrums right now with nearly a ton on every square foot, and you hear nothing. You only notice air pressure when it changes, like when your ears pop on a plane.</p>
+    <p>The eardrum moves only when the pressure changes. A note is the pressure going up and down, over and over, at the same rate and by the same amount. Nothing about the pressure stays still. What stays constant is the pattern: how often it repeats, and how big each swing is. Think of a spinning bike wheel. Every spoke is moving, but the wheel looks steady because the motion keeps repeating.</p>
+    <p>Your inner ear turns that pattern into something your brain can name. The cochlea is a snail-shaped tube. Uncoiled, it's a strip about 3.5 cm long with a membrane running down the middle, narrow and stiff at the entrance and wide and floppy at the far end. Each spot along it vibrates best at one repeat rate: high notes near the entrance, low notes at the tip. Hair cells at the buzzing spot send signals to the brain. A steady note keeps the same spot buzzing, so you hear one unchanging pitch. A chord buzzes three spots at once.</p>
+    <p>An engineer would call this a demultiplexer, or a filter bank. About 3,500 hair cells sit along the strip, each listening to its own slice of rates. The slices overlap, so neighbours share the work. For low notes the nerves also fire in time with the wave itself, so the brain gets the rate a second way.</p>
+  </div>
+  <div class="viz">
+    <canvas id="coch" style="height:210px" aria-label="An uncoiled cochlea, lit up where each tone makes it vibrate"></canvas>
+    <label for="cf" style="font-weight:600;display:block;margin-top:10px">Tone: <span id="cfv">440 Hz</span></label>
+    <input id="cf" type="range" min="0" max="100" step="0.5" value="50">
+    <div class="btns">
+      <button type="button" class="cp" data-f="110">Low hum</button>
+      <button type="button" class="cp" data-f="440">A 440</button>
+      <button type="button" class="cp" data-f="4000">High whistle</button>
+      <button type="button" class="cp" data-f="chord">Chord C E G</button>
+      <button type="button" class="solid" id="cplay2">Play</button>
+    </div>
+    <p class="cap">Young ears hear from about 20 Hz to 20,000 Hz. The top end drops as people get older, which is why some phone ringtones only teenagers can hear.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>Each note is a repeat rate, and 440 is just an agreement</h3>
+    <p>Repeats per second are called hertz (Hz). A string vibrating 440 times a second makes the note A above middle C.</p>
+    <p>Nothing in physics makes 440 special. Musicians agreed on it in 1939, and it became an international standard in 1955, so that a piano and a violin tuned in different places would match. Before that, orchestras tuned A anywhere from about 400 to 460.</p>
+    <p>What is built into our ears is ratios. Double the rate and you get the same note one octave higher: 220, 440, 880. Western music splits each octave into 12 keys, each about 6% higher than the one below it. That's why a tape running 5% slow drops almost a whole key.</p>
+  </div>
+  <div class="viz">
+    <div class="keys" id="keys"></div>
+    <p id="kread" style="font-weight:600;margin:10px 0 4px">Tap a bar to hear it.</p>
+    <div class="btns" id="oct"></div>
+    <p class="cap">Each bar's height is its rate in hertz. The dashed line is 418 Hz, where an A lands on a tape running 5% slow: just above the next key down.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>Three notes at once are three waves added together</h3>
+    <p>You guessed it. A chord is three repeating patterns of pressure, and at every instant the air can only have one pressure. So the three waves add up, point by point, into one more complicated wave. That combined wave is all your eardrum ever feels.</p>
+    <p>Your cochlea untangles it again: each note in the combined wave makes its own spot buzz, as you saw two steps back. A spectrum does the same job on a screen. It shows which repeat rates are in the sound and how strong each one is.</p>
+    <p>Even one note from a voice or a guitar is a stack: the main rate plus quieter copies at 2, 3, 4 times that rate, called overtones. The mix of overtones is why a guitar and a voice singing the same note sound different.</p>
+  </div>
+  <div class="viz">
+    <canvas id="cw" style="height:250px" aria-label="Three waves and their sum"></canvas>
+    <canvas id="cs" style="height:150px;margin-top:10px" aria-label="Spectrum of the chord"></canvas>
+    <div class="btns">
+      <button type="button" class="cn on" data-i="0">C</button>
+      <button type="button" class="cn on" data-i="1">E</button>
+      <button type="button" class="cn on" data-i="2">G</button>
+      <button type="button" id="ovt">Add overtones</button>
+      <button type="button" class="solid" id="cplay">Play</button>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>Same note, different instrument: the shape of each repeat</h3>
+    <p>A flute and a trumpet playing A 220 both repeat 220 times a second. That's why they're the same note. What differs is the shape of each repeat. A flute's wave is close to a smooth curve. A trumpet's has sharp corners.</p>
+    <p>A different shape means a different overtone mix. Any repeating shape can be built from the main wave plus copies at 2, 3, 4 times its rate, each at its own strength. Your cochlea hears those copies as separate buzzing spots, and your brain reads the pattern as the instrument. A clarinet's tube is closed at one end, so it mostly makes the odd copies: 1, 3, 5, 7. That's its hollow sound.</p>
+    <p>The start and the fade matter just as much. A plucked guitar string jumps to full loudness and dies away. A bowed violin swells in. Record a piano, cut off the first moment of each note, and people often can't tell it's a piano.</p>
+    <p><b>What actually vibrates?</b> Something that springs back and has weight, so it overshoots and swings. In a string, tension pulls it back. In a drum, it's the stretched head. In a flute, trumpet or clarinet, it's the air inside the tube. Lips, a reed or a jet of air over an edge give that air a kick, the kick runs to the end of the tube and bounces back, and the round trip sets the rate. A longer tube gives a lower note, which is all that keys, valves and finger holes change.</p>
+  </div>
+  <div class="viz">
+    <canvas id="tw" style="height:150px" aria-label="Two repeats of the instrument's wave"></canvas>
+    <canvas id="ts" style="height:140px;margin-top:10px" aria-label="Overtone mix of the instrument"></canvas>
+    <canvas id="te" style="height:70px;margin-top:10px" aria-label="How loud the note is from start to fade"></canvas>
+    <div class="btns" id="tins"></div>
+    <div class="btns">
+      <button type="button" id="tflat">Give them all the same start and fade</button>
+      <button type="button" class="solid" id="tplay">Play A 220</button>
+      <button type="button" id="tall">Play them all in a row</button>
+    </div>
+    <p class="cap">Every instrument here plays exactly 220 repeats a second. Only the shape and the start and fade change. These are simple imitations, so they sound like a cheap keyboard, but the differences are the real ones.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>Why these notes? Simple ratios, then a compromise</h3>
+    <p>Physics doesn't hand us notes, but it does decide which pairs of notes sound good together. Play two notes whose rates make a simple ratio, like 2:1 or 3:2, and many of their overtones land on exactly the same rates. Your cochlea gets a tidy pattern and it sounds smooth. When overtones land close but not on top of each other, they drift in and out of step and you hear a wobble called beating. That rough, wobbly feel is most of what we call a clash.</p>
+    <p>Here's where 12 comes from. Go up by a fifth (3:2) twelve times and you land almost exactly seven octaves up, missing by about 1.4%. That near-miss is why so many cultures settled on 12 notes in an octave.</p>
+    <p>The names are history. European music was built on a 7-note scale named A to G. The other 5 notes came into use later, so each got named as a raised (sharp ♯) or lowered (flat ♭) neighbour. That's why a piano has black keys.</p>
+    <p>Tuning by pure ratios only works in one key, so since about the 1700s the octave has been split into 12 equal steps of about 5.9% each. That lets you play in any key, but every interval except the octave is now slightly off. Try the major third both ways and listen for the wobble. Other music made other choices: Arabic music uses notes between our keys, and Indonesian gamelan uses 5- and 7-note scales spaced differently.</p>
+  </div>
+  <div class="viz">
+    <canvas id="rl" style="height:220px" aria-label="Overtones of two notes, with the ones that line up marked"></canvas>
+    <p id="rread" style="font-weight:600;margin:8px 0 4px"></p>
+    <div class="btns" id="rint"></div>
+    <div class="btns">
+      <button type="button" data-t="pure" class="rt on">Pure ratio</button>
+      <button type="button" data-t="eq" class="rt">Piano tuning</button>
+      <button type="button" class="solid" id="rplay">Play both together</button>
+    </div>
+    <canvas id="r12" style="height:90px;margin-top:14px" aria-label="Twelve fifths compared with seven octaves"></canvas>
+    <p class="cap">Top: the first 8 overtones of each note on one line, low C at the left. A filled circle means two overtones land on the same rate. A ring with a number means they're close, and the number is how many wobbles a second you'll hear. Bottom: twelve fifths against seven octaves, the 1.4% gap that gave us 12 notes.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>The head turns magnetism into voltage. The capstan sets the speed.</h3>
+    <p>Look at the moving picture at the top of the page again. Two parts matter.</p>
+    <p><b>The head</b> is a tiny electromagnet: a coil of wire around a ring of iron with a very thin gap where it touches the tape. The tape is coated with rust-like magnetic particles. While recording, the voltage from the mic flows through the coil and magnetises the tape in a pattern that copies the waveform. On playback, that pattern slides past the gap and makes a small matching voltage in the coil. An amplifier boosts it and drives the speaker, which pushes the air. That gets you back to step one.</p>
+    <p><b>The capstan</b> is a thin steel pin spun by the motor. A rubber pinch roller squeezes the tape against it, so the tape moves exactly as fast as the capstan's surface. The reels just wind up the slack. The motor sets the capstan's speed, and the little screw in the motor sets the motor's speed.</p>
+  </div>
+  <div class="viz">
+    <svg viewBox="0 0 640 270" role="img" aria-label="Diagram of a tape head and a capstan with pinch roller" style="width:100%;height:auto;background:var(--panel);border-radius:12px">
+      <defs><pattern id="stripes" width="24" height="20" patternUnits="userSpaceOnUse"><rect width="12" height="20" fill="#7a4a2c"/><rect x="12" width="12" height="20" fill="#4a2a18"/></pattern>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+      <rect x="0" y="150" width="640" height="20" fill="url(#stripes)"/>
+      <text x="16" y="198" fill="var(--soft)" font-size="15">tape: light and dark = magnetised one way, then the other</text>
+      <line x1="20" y1="232" x2="120" y2="232" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ar)"/>
+      <text x="130" y="237" fill="var(--ink)" font-size="15">tape moves 4.76 cm every second</text>
+      <path d="M174 140 L140 140 L140 60 L220 60 L220 140 L186 140" stroke="var(--soft)" stroke-width="16" fill="none" stroke-linejoin="round"/>
+      <g stroke="var(--play)" stroke-width="3" fill="none"><path d="M154 48 Q180 40 206 48"/><path d="M154 56 Q180 48 206 56"/><path d="M154 64 Q180 56 206 64"/><path d="M154 72 Q180 64 206 72"/></g>
+      <path d="M206 56 L280 56 L280 22" stroke="var(--play)" stroke-width="2.5" fill="none"/>
+      <text x="290" y="28" fill="var(--play)" font-size="15" font-weight="600">tiny voltage out</text>
+      <text x="24" y="28" fill="var(--ink)" font-size="15" font-weight="600">head</text>
+      <text x="24" y="47" fill="var(--soft)" font-size="13">iron ring + coil</text>
+      <line x1="180" y1="146" x2="250" y2="112" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="254" y="112" fill="var(--ink)" font-size="13">gap, thinner than a hair</text>
+      <circle cx="500" cy="122" r="27" fill="#2b2b2b"/>
+      <circle cx="500" cy="122" r="8" fill="#555"/>
+      <circle cx="500" cy="179" r="9" fill="#c9c7c2" stroke="var(--ink)" stroke-width="1"/>
+      <text x="540" y="104" fill="var(--ink)" font-size="15" font-weight="600">pinch roller</text>
+      <text x="540" y="122" fill="var(--soft)" font-size="13">rubber, presses down</text>
+      <text x="522" y="198" fill="var(--ink)" font-size="15" font-weight="600">capstan</text>
+      <text x="522" y="216" fill="var(--soft)" font-size="13">steel pin, spun by the motor</text>
+    </svg>
+    <div class="chain">
+      <div>Air pushes the mic</div><div>Mic makes a wiggling voltage</div><div>Head magnetises the tape</div><div>Tape makes a voltage in the head</div><div>Speaker pushes the air</div>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>So a slow tape plays every note lower, and every song longer</h3>
+    <p>The tape holds a fixed pattern: one cycle of an A is about 0.11 mm long. If the capstan pulls the tape 5% slower, each cycle takes 5% longer to slide past the head. The voltage repeats 5% less often, so the speaker does too, and you hear 418 Hz instead of 440. Every note drops by the same 5%, and a 3:30 song lasts 3:41.</p>
+    <p>Pitch and length always change together. That's how you can tell the problem is speed, and it's why a stopwatch can measure it.</p>
+  </div>
+  <div class="viz">
+    <canvas id="c3" style="height:150px" aria-label="A 440 Hz wave and a 418 Hz wave drifting apart"></canvas>
+    <p class="cap"><span class="r">440 Hz</span> and <span class="k">418 Hz</span> start together. Each lower cycle is a little longer, so by the 20th cycle the lower wave is a whole cycle behind.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div>
+    <h3>What the checker's pictures show</h3>
+    <ul class="pts">
+      <li><b>Waveform:</b> time runs left to right, and the height is the pressure the mic felt. Music looks like a messy band because many waves are added together. It shows loudness and timing well, but you can't read notes from it.</li>
+      <li><b>Spectrum:</b> the untangled version, like the cochlea's. Peaks are the repeat rates in the sound, averaged over the whole clip.</li>
+      <li><b>Spectrogram:</b> a spectrum for each moment, stacked left to right like a piano roll. Bright lines are notes. Higher on the picture means a higher note.</li>
+    </ul>
+    <p>The pictures use a musical scale, where every octave gets the same height. On that scale, a slow tape moves every note down by the same distance, and the checker measures how far.</p>
+  </div>
+  <div class="viz"><p style="font-size:20px;font-weight:600">Ready to measure Breccan's player? <a href="#check" style="color:inherit">Go to the checker.</a></p></div>
+</div>
+</div>
+</section>
+
+<section class="band tool" id="check">
+<div class="wrap">
+<h2>Check the player's speed</h2>
+<p>Record the same 20 to 30 seconds of one song twice: once from the boombox, or the song streaming on a phone, and once from Breccan's player. Use the same phone, held the same way, in a quiet room. Start at roughly the same spot; they don't need to line up exactly.</p>
+<div class="mode">
+  <label><input type="radio" name="mode" value="music" checked> Same music on both</label>
+  <label><input type="radio" name="mode" value="tone"> A steady test tone of <input id="exp" type="number" value="1000" min="40" max="8000" step="1" aria-label="Expected tone in hertz"> Hz</label>
+</div>
+<div class="slots">
+  <div class="slot ref" id="sref">
+    <h3 class="r">Reference</h3>
+    <p class="cap" style="margin:0">Boombox or streaming</p>
+    <div class="ctl">
+      <label class="file">Choose recording<input type="file" accept="audio/*,video/*" id="fref"></label>
+      <button type="button" class="rec" data-k="ref">Record here</button>
+    </div>
+    <div class="st" id="stref">No recording yet</div>
+    <canvas id="wref"></canvas><canvas class="sg" id="gref"></canvas>
+  </div>
+  <div class="slot pl" id="spl">
+    <h3 class="k">Breccan's player</h3>
+    <p class="cap" style="margin:0">The same passage on the slow player</p>
+    <div class="ctl">
+      <label class="file">Choose recording<input type="file" accept="audio/*,video/*" id="fpl"></label>
+      <button type="button" class="rec" data-k="pl">Record here</button>
+    </div>
+    <div class="st" id="stpl">No recording yet</div>
+    <canvas id="wpl"></canvas><canvas class="sg" id="gpl"></canvas>
+  </div>
+</div>
+<p class="cap" id="recnote">On a phone, record each one with the voice memo app, save it to Files, then choose it here. Some browsers don't let this page use the mic directly.</p>
+
+<div class="result">
+  <div>
+    <div id="big">—</div>
+    <div id="verdict">Add both recordings to measure.</div>
+    <div class="gauge" aria-hidden="true"><div class="ok" style="left:45%;width:10%"></div><div class="mid"></div><div class="needle" id="needle" style="left:50%"></div></div>
+    <div class="gl"><span>10% slow</span><span>on speed</span><span>10% fast</span></div>
+    <p class="cap" id="conf" style="margin-top:10px"></p>
+    <h3 style="margin-top:18px">Adjustment log</h3>
+    <ul class="log" id="log"></ul>
+    <button type="button" id="clr" style="margin-top:8px">Clear log</button>
+  </div>
+  <div>
+    <h3>Both spectrums on a musical scale</h3>
+    <canvas id="spec" aria-label="Average spectrum of both recordings"></canvas>
+    <p class="cap">Peaks are the notes in the passage. The <span class="k">player's</span> peaks sit left of the <span class="r">reference's</span> by the same distance all the way along. Press the button to slide the player's line by the measured amount and watch the peaks line up.</p>
+    <button type="button" id="slide">Slide to match</button>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap notes">
+  <div>
+    <h2>Turning the screw</h2>
+    <p>Aim for the green band: within 1% either way. If it reads slow, turn the motor's speed screw about an eighth of a turn, record a new player clip and check again. The reference stays loaded, so you only re-record the player. If the number moves the wrong way, turn the other way.</p>
+    <p>If turning the screw barely changes the number, or the pitch wobbles, the belt is probably slipping.</p>
+  </div>
+  <div>
+    <h2>Cross-check with a stopwatch</h2>
+    <p>Time one whole song on the tape, then look up its length on a streaming app.</p>
+    <div class="calc">
+      <label>Real length<input id="t1" type="text" value="3:30" inputmode="numeric"></label>
+      <label>On the tape<input id="t2" type="text" value="3:42" inputmode="numeric"></label>
+      <div id="cres"></div>
+    </div>
+  </div>
+  <div>
+    <h2>How far to trust it</h2>
+    <p>A phone mic and a room add noise, and cheap players wobble a little, so treat the number as good to about half a percent when both clips are clean. The confidence line under the result drops when the two clips don't sound like the same passage. If the checker and the stopwatch disagree, trust the stopwatch on a long song.</p>
+  </div>
+</div>
+</section>
+
+<script>
+{
+
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const a = i + k, b = a + len / 2;
+        const xr = re[b] * cr - im[b] * ci, xi = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+        const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t;
+      }
+    }
+  }
+}
+const hann = n => Float32Array.from({ length: n }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1)));
+function avgSpectrum(x, N) {
+  const w = hann(N), hop = N / 2, p = new Float64Array(N / 2);
+  const re = new Float64Array(N), im = new Float64Array(N);
+  let frames = 0;
+  for (let s = 0; s + N <= x.length; s += hop) {
+    for (let i = 0; i < N; i++) { re[i] = x[s + i] * w[i]; im[i] = 0; }
+    fft(re, im);
+    for (let i = 0; i < N / 2; i++) p[i] += re[i] * re[i] + im[i] * im[i];
+    frames++;
+  }
+  for (let i = 0; i < N / 2; i++) p[i] /= Math.max(frames, 1);
+  return p;
+}
+const LO = 120, HI = 5000, STEP = 2;
+function logSpectrum(x, sr) {
+  const N = 16384, p = avgSpectrum(x, N), bw = sr / N;
+  const n = Math.floor(1200 * Math.log2(HI / LO) / STEP);
+  const v = new Float64Array(n);
+  for (let k = 0; k < n; k++) {
+    const f = LO * 2 ** (k * STEP / 1200), b = f / bw, i = Math.floor(b), t = b - i;
+    v[k] = Math.log(1e-12 + p[i] * (1 - t) + p[i + 1] * t);
+  }
+  const W = 75, h = new Float64Array(n);
+  for (let k = 0; k < n; k++) {
+    let s = 0, c = 0;
+    for (let j = Math.max(0, k - W); j < Math.min(n, k + W); j++) { s += v[j]; c++; }
+    h[k] = v[k] - s / c;
+  }
+  return h;
+}
+function shiftCents(ref, test, maxC = 400) {
+  const n = ref.length, L = Math.round(maxC / STEP), cor = [];
+  for (let l = -L; l <= L; l++) {
+    let s = 0, a = 0, b = 0;
+    for (let k = Math.max(0, -l); k < Math.min(n, n - l); k++) {
+      const r = ref[k + l], t = test[k];
+      s += r * t; a += r * r; b += t * t;
+    }
+    cor.push(s / Math.sqrt(a * b + 1e-12));
+  }
+  let bi = 0;
+  for (let i = 1; i < cor.length; i++) if (cor[i] > cor[bi]) bi = i;
+  let off = 0;
+  if (bi > 0 && bi < cor.length - 1) {
+    const y0 = cor[bi - 1], y1 = cor[bi], y2 = cor[bi + 1], d = y0 - 2 * y1 + y2;
+    if (d) off = 0.5 * (y0 - y2) / d;
+  }
+  return { cents: -(bi - L + off) * STEP, conf: cor[bi], cor };
+}
+function peakHz(x, sr) {
+  const N = 16384, p = avgSpectrum(x, N), bw = sr / N;
+  let bi = Math.ceil(40 / bw);
+  for (let i = bi; i < N / 2 - 1; i++) if (p[i] > p[bi]) bi = i;
+  const a = Math.log(p[bi - 1] + 1e-12), b = Math.log(p[bi] + 1e-12), c = Math.log(p[bi + 1] + 1e-12);
+  return (bi + 0.5 * (a - c) / (a - 2 * b + c)) * bw;
+}
+
+
+const $ = id => document.getElementById(id);
+const probe = document.createElement('span'); document.body.appendChild(probe);
+const col = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(c) { const r = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (c.width !== w * r || c.height !== h * r) { c.width = w * r; c.height = h * r; } const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); return [x, w, h]; }
+const fmt = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+/* ---------- audio playback ---------- */
+let ac;
+const ctx = () => (ac ||= new (window.AudioContext || window.webkitAudioContext)());
+function note(f, t0, d, g = 0.25, type = 'triangle') {
+  const a = ctx(), o = a.createOscillator(), v = a.createGain();
+  o.type = type; o.frequency.value = f;
+  v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(g, t0 + 0.02); v.gain.setValueAtTime(g, t0 + d * 0.7); v.gain.linearRampToValueAtTime(0, t0 + d);
+  o.connect(v).connect(a.destination); o.start(t0); o.stop(t0 + d + 0.05);
+}
+const sp = () => +$('speed').value / 100;
+$('ptone').onclick = () => { const a = ctx(); a.resume(); note(440 * sp(), a.currentTime + 0.05, 1.4); };
+$('pcmp').onclick = () => { const a = ctx(); a.resume(); const t = a.currentTime + 0.05; note(440, t, 1.1); note(440 * sp(), t + 1.4, 1.1); };
+$('ptune').onclick = () => {
+  const a = ctx(); a.resume(); const s = sp(); let t = a.currentTime + 0.05;
+  const tune = [[262,1],[262,1],[392,1],[392,1],[440,1],[440,1],[392,2],[349,1],[349,1],[330,1],[330,1],[294,1],[294,1],[262,2]];
+  for (const [f, b] of tune) { const d = 0.32 * b / s; note(f * s, t, d * 0.92, 0.2); t += d; }
+};
+
+/* ---------- hero deck animation ---------- */
+const deck = $('deck'); let phase = 0, last = 0;
+function drawDeck(now) {
+  const [x, w, h] = fit(deck), s = sp();
+  const dt = last ? Math.min((now - last) / 1000, 0.05) : 0; last = now;
+  phase += dt * s * 60;
+  x.fillStyle = '#17161a'; x.fillRect(0, 0, w, h);
+  const ty = h * 0.3, th = Math.max(26, h * 0.12), lam = 46 / s;
+  // reels
+  const R = Math.min(h * 0.17, w * 0.1);
+  for (const cx of [w * 0.12, w * 0.88]) {
+    x.fillStyle = '#3a2a22'; x.beginPath(); x.arc(cx, ty - th / 2 - R * 0.1, R, 0, 7); x.fill();
+    x.fillStyle = '#d9d6cf'; x.beginPath(); x.arc(cx, ty - th / 2 - R * 0.1, R * 0.32, 0, 7); x.fill();
+    x.save(); x.translate(cx, ty - th / 2 - R * 0.1); x.rotate(phase / R);
+    x.fillStyle = '#17161a'; for (let i = 0; i < 6; i++) { x.rotate(Math.PI / 3); x.fillRect(R * 0.12, -3, R * 0.16, 6); } x.restore();
+  }
+  // tape with magnetic stripes (wavelength fixed on tape, moves at speed)
+  x.fillStyle = '#5a3420'; x.fillRect(0, ty - th / 2, w, th);
+  const off = phase % (46);
+  for (let px = -46 + off; px < w + 46; px += 1.5) {
+    const m = Math.sin(2 * Math.PI * (px - off) / 46);
+    x.fillStyle = m > 0 ? `rgba(255,170,120,${m * 0.55})` : `rgba(0,0,0,${-m * 0.45})`;
+    x.fillRect(px, ty - th / 2, 1.6, th);
+  }
+  // capstan + roller
+  const cx2 = w * 0.68;
+  x.fillStyle = '#c9c7c2'; x.beginPath(); x.arc(cx2, ty + th / 2 + 7, 7, 0, 7); x.fill();
+  x.fillStyle = '#2b2b2b'; x.beginPath(); x.arc(cx2, ty - th / 2 - 15, 15, 0, 7); x.fill();
+  // head
+  const hx = w * 0.45;
+  x.fillStyle = '#c9c7c2'; x.fillRect(hx - 22, ty + th / 2, 44, 26);
+  x.fillStyle = '#17161a'; x.fillRect(hx - 1.5, ty + th / 2, 3, 10);
+  x.fillStyle = '#fff'; x.font = '600 13px Jost, sans-serif'; x.textAlign = 'center';
+  x.fillText('head', hx, ty + th / 2 + 44); x.fillText('capstan', cx2, ty + th / 2 + 32);
+  x.fillText('tape: one cycle = one light + one dark stripe', w / 2, 20); x.textAlign = 'left';
+  // waveform scope: what the head reads over the last N ms
+  const sy = h * 0.74, A = h * 0.13;
+  x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, sy); x.lineTo(w, sy); x.stroke();
+  x.strokeStyle = '#3cc8ec'; x.globalAlpha = 0.45; x.lineWidth = 2; x.beginPath();
+  for (let px = 0; px <= w; px += 2) { const y = sy - A * Math.sin(2 * Math.PI * (px / (w / 8)) + phase / 46 * 2 * Math.PI); px ? x.lineTo(px, y) : x.moveTo(px, y); } x.stroke(); x.globalAlpha = 1;
+  x.strokeStyle = '#ff7a5c'; x.lineWidth = 2.5; x.beginPath();
+  for (let px = 0; px <= w; px += 2) { const y = sy - A * Math.sin(2 * Math.PI * (px / (w / 8)) * s + phase / 46 * 2 * Math.PI); px ? x.lineTo(px, y) : x.moveTo(px, y); } x.stroke();
+  x.fillStyle = '#fff'; x.fillText('voltage from the head over time', 12, h - 12);
+  x.fillStyle = '#3cc8ec'; x.textAlign = 'right'; x.fillText('normal speed', w - 12, h - 30);
+  x.fillStyle = '#ff7a5c'; x.fillText('this speed', w - 12, h - 12); x.textAlign = 'left';
+  if (!reduce) requestAnimationFrame(drawDeck);
+}
+function readout() {
+  const s = sp();
+  $('spv').textContent = (+$('speed').value).toFixed(1).replace('.0', '') + '%';
+  $('rhz').textContent = (440 * s).toFixed(0) + ' Hz';
+  const c = 1200 * Math.log2(s); $('rct').textContent = (c > 0 ? '+' : c < 0 ? '−' : '') + Math.abs(c).toFixed(0);
+  $('rlen').textContent = fmt(210 / s);
+  if (reduce) drawDeck(0);
+}
+$('speed').oninput = readout;
+
+/* ---------- lesson ---------- */
+const air = { mode: 'hum', t: 0, tc: -9, I: 0, hs: [], hi: [], rate: 120 };
+for (let i = 0; i < 1000; i++) { air.hs.push(0); air.hi.push(0); }
+function srcP(a) {
+  if (a.mode === 'hum') return Math.sin(2 * Math.PI * 1.1 * a.t);
+  if (a.mode === 'clap') { const u = a.t - a.tc; return 2 * (Math.exp(-(((u - 0.08) / 0.04) ** 2)) - 0.6 * Math.exp(-(((u - 0.2) / 0.07) ** 2))); }
+  return 0;
+}
+function airStep(a, sec) {
+  const dt = 1 / a.rate, n = Math.round(sec * a.rate);
+  for (let k = 0; k < n; k++) {
+    a.t += dt; const p = srcP(a); a.I = a.I * 0.993 + p * dt;
+    a.hs.push(p); a.hi.push(a.I); a.hs.shift(); a.hi.shift();
+  }
+}
+const lag = (arr, sec) => arr[Math.max(0, arr.length - 1 - Math.round(sec * air.rate))];
+const jit = Array.from({ length: 900 }, (_, i) => ((Math.sin(i * 12.9898) * 43758.5453) % 1));
+function drawAir() {
+  const [x, w, h] = fit($('air')); if (!w) return;
+  const ink = col('--ink'), soft = col('--soft'), pl = col('--play'), rf = col('--ref');
+  x.clearRect(0, 0, w, h);
+  const top = 8, bot = 150, xs = 34, c = (w - xs) / 2.6, sp = 12, K = sp * 0.5 / 0.14;
+  // pressure tint
+  for (let x0 = xs; x0 < w; x0 += 4) {
+    const p = lag(air.hs, (x0 - xs) / c);
+    x.fillStyle = p > 0 ? pl : rf; x.globalAlpha = Math.min(0.3, Math.abs(p) * 0.2);
+    x.fillRect(x0, top, 4, bot - top);
+  }
+  x.globalAlpha = 1;
+  // speaker
+  const cone = xs - 8 + K * lag(air.hi, 0);
+  x.fillStyle = soft; x.fillRect(4, 50, 14, 58); x.fillRect(cone, 34, 5, 90);
+  // molecules
+  x.fillStyle = ink; let j = 0;
+  for (let x0 = xs + 10; x0 < w - 4; x0 += sp) {
+    const u = K * lag(air.hi, (x0 - xs) / c);
+    for (let r = 0; r < 8; r++, j++) { x.beginPath(); x.arc(x0 + u + jit[j % 900] * 3, top + 10 + r * (bot - top - 20) / 7 + jit[(j + 7) % 900] * 4, 2.3, 0, 7); x.fill(); }
+  }
+  // sensor
+  const px = xs + (w - xs) * 0.62, plag = (px - xs) / c;
+  x.strokeStyle = ink; x.setLineDash([4, 4]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(px, top); x.lineTo(px, bot + 14); x.stroke(); x.setLineDash([]);
+  x.font = '600 13px Jost, sans-serif'; x.fillStyle = ink; x.fillText('sensor', px + 6, top + 12);
+  // graph of pressure at the sensor over the last 3 seconds
+  const g0 = bot + 22, g1 = h - 18, mid = (g0 + g1) / 2, A = (g1 - g0) / 2 * 0.42, gx = Math.min(130, w * 0.3);
+  for (let q = gx; q < w; q++) {
+    const p = lag(air.hs, plag + (w - q) / (w - gx) * 3);
+    x.fillStyle = p > 0 ? pl : rf; x.globalAlpha = 0.35; x.fillRect(q, Math.min(mid, mid - p * A), 1, Math.abs(p * A)); x.globalAlpha = 1;
+  }
+  x.strokeStyle = soft; x.lineWidth = 1; x.beginPath(); x.moveTo(gx, mid); x.lineTo(w, mid); x.stroke();
+  x.strokeStyle = ink; x.lineWidth = 2.2; x.beginPath();
+  for (let q = gx; q < w; q += 2) { const y = mid - lag(air.hs, plag + (w - q) / (w - gx) * 3) * A; q > gx ? x.lineTo(q, y) : x.moveTo(q, y); } x.stroke();
+  x.font = '13px Jost, sans-serif';
+  x.fillStyle = pl; x.fillText('more crowded', 4, mid - A * 0.6);
+  x.fillStyle = soft; x.fillText('normal air', 4, mid + 4);
+  x.fillStyle = rf; x.fillText('less crowded', 4, mid + A * 0.6 + 10);
+  x.fillStyle = soft; x.textAlign = 'right'; x.fillText('now', w - 4, h - 4); x.textAlign = 'left'; x.fillText('3 seconds ago', gx, h - 4);
+  x.fillStyle = ink; x.font = '600 13px Jost, sans-serif'; x.fillText('what the sensor feels', gx, g0 + 4);
+}
+for (const b of document.querySelectorAll('.am')) b.onclick = () => {
+  for (const o of document.querySelectorAll('.am')) o.classList.toggle('on', o === b);
+  air.mode = b.dataset.m; air.tc = air.t;
+  if (reduce) { airStep(air, 1.6); drawAir(); }
+};
+
+/* clicks vs pitch */
+const prate = () => Math.max(1, Math.round(10 ** (+$('prate').value / 100 * Math.log10(500))));
+function drawPulses() {
+  const [x, w, h] = fit($('pul')); if (!w) return;
+  const r = prate(); x.clearRect(0, 0, w, h);
+  x.fillStyle = col('--soft'); x.fillRect(0, h - 22, w, 1);
+  x.fillStyle = col('--ink');
+  for (let k = 0; k < r; k++) { const px = 4 + (w - 8) * k / r; x.fillRect(px, 12, Math.max(1, Math.min(3, (w - 8) / r * 0.5)), h - 36); }
+  x.fillStyle = col('--soft'); x.font = '13px Jost, sans-serif'; x.fillText('0 s', 4, h - 6); x.textAlign = 'right'; x.fillText('1 s', w - 4, h - 6); x.textAlign = 'left';
+  $('prv').textContent = r;
+  $('phear').textContent = r < 12 ? 'You hear separate clicks.' : r < 30 ? 'They start to blur into a rattle.' : `You hear a buzzy note at ${r} Hz.`;
+}
+$('prate').oninput = drawPulses;
+$('pplay').onclick = () => {
+  const a = ctx(); a.resume(); const r = prate(), n = Math.floor(a.sampleRate * 1.5), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  const cl = Math.floor(a.sampleRate * 0.0012);
+  for (let k = 0; k / r < 1.5; k++) { const s0 = Math.floor(k / r * a.sampleRate); for (let i = 0; i < cl && s0 + i < n; i++) d[s0 + i] = 0.5 * Math.sin(Math.PI * i / cl); }
+  const src = a.createBufferSource(); src.buffer = b; src.connect(a.destination); src.start();
+};
+$('psine').onclick = () => {
+  const a = ctx(); a.resume(); const r = prate(); note(r, a.currentTime + 0.05, 1.5, r < 150 ? 0.6 : 0.3, 'sine');
+  $('phear').textContent = r < 20 ? `Playing now, and you should hear nothing. ${r} smooth waves a second is below what ears can hear. The clicks were audible only because each click is sudden.`
+    : r < 150 ? `Playing a ${r} Hz hum. Phone and laptop speakers can barely make tones this low, so use headphones, or slide to 150 or higher.`
+    : `Playing a smooth ${r} Hz tone: same note as the clicks, but soft instead of buzzy.`;
+};
+
+/* keys */
+const NAMES = ['A', 'A♯', 'B', 'C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A'];
+$('keys').innerHTML = NAMES.map((n, i) => { const f = 440 * 2 ** (i / 12); return `<button type="button" data-f="${f}" class="${n.length > 1 ? 'sh' : ''}" style="height:${(f / 880 * 100).toFixed(1)}%" aria-label="${n} ${f.toFixed(0)} hertz">${n}</button>`; }).join('') +
+  `<div class="slowline" style="bottom:${(418 / 880 * 100).toFixed(1)}%"><span>418 Hz</span></div>`;
+for (const b of $('keys').querySelectorAll('button')) b.onclick = () => {
+  const f = +b.dataset.f, a = ctx(); a.resume(); note(f, a.currentTime + 0.03, 0.9);
+  $('kread').textContent = `${b.textContent}: ${f.toFixed(1)} Hz, about 6% above the key below it.`;
+};
+$('oct').innerHTML = [110, 220, 440, 880].map(f => `<button type="button" data-f="${f}">A ${f} Hz</button>`).join('');
+for (const b of $('oct').querySelectorAll('button')) b.onclick = () => {
+  const f = +b.dataset.f, a = ctx(); a.resume(); note(f, a.currentTime + 0.03, 0.9);
+  $('kread').textContent = `A at ${f} Hz. Each A is exactly double the one below it.`;
+};
+
+/* chord */
+const CH = [['C', 261.63], ['E', 329.63], ['G', 392.0]], chOn = [true, true, true];
+let ovt = false;
+const parts = i => ovt ? [[1, 1], [2, 0.5], [3, 0.33], [4, 0.25]] : [[1, 1]];
+function drawChord() {
+  const cols = [col('--play'), col('--ref'), col('--soft')], ink = col('--ink');
+  { const [x, w, h] = fit($('cw')); if (!w) return; x.clearRect(0, 0, w, h);
+    const T = 0.025, rowH = 34, sumTop = rowH * 3 + 14, sumMid = sumTop + (h - sumTop) / 2;
+    const val = (i, t) => parts(i).reduce((s, [m, a]) => s + a * Math.sin(2 * Math.PI * CH[i][1] * m * t), 0);
+    x.font = '600 13px Jost, sans-serif';
+    CH.forEach(([n], i) => {
+      const my = 4 + rowH * i + rowH / 2; x.globalAlpha = chOn[i] ? 1 : 0.2;
+      x.strokeStyle = cols[i]; x.lineWidth = 1.6; x.beginPath();
+      for (let q = 24; q <= w; q++) { const y = my - val(i, (q - 24) / (w - 24) * T) * rowH * 0.28; q > 24 ? x.lineTo(q, y) : x.moveTo(q, y); } x.stroke();
+      x.fillStyle = cols[i]; x.fillText(n, 4, my + 5); x.globalAlpha = 1;
+    });
+    x.fillStyle = ink; x.fillText('added together: what your eardrum feels', 24, sumTop + 10);
+    x.strokeStyle = ink; x.lineWidth = 2.4; x.beginPath(); let any = false;
+    for (let q = 24; q <= w; q++) { const t = (q - 24) / (w - 24) * T; let s = 0; CH.forEach((_, i) => { if (chOn[i]) { s += val(i, t); any = true; } }); const y = sumMid + 6 - s * (h - sumTop) * 0.13; q > 24 ? x.lineTo(q, y) : x.moveTo(q, y); } x.stroke();
+    x.fillStyle = col('--soft'); x.font = '12px Jost, sans-serif'; x.textAlign = 'right'; x.fillText('25 milliseconds →', w - 4, h - 4); x.textAlign = 'left';
+  }
+  { const [x, w, h] = fit($('cs')); x.clearRect(0, 0, w, h);
+    const F = 1700, X = f => 10 + (w - 20) * f / F, base = h - 22;
+    x.fillStyle = col('--soft'); x.font = '12px Jost, sans-serif'; x.fillRect(10, base, w - 20, 1);
+    for (const f of [0, 500, 1000, 1500]) x.fillText(f + ' Hz', X(f) - (f ? 14 : 0), h - 6);
+    CH.forEach(([n, f0], i) => { if (!chOn[i]) return; for (const [m, a] of parts(i)) { if (f0 * m > F) continue; x.fillStyle = cols[i]; x.fillRect(X(f0 * m) - 2, base - a * (base - 22), 4, a * (base - 22)); if (m === 1) x.fillText(n, X(f0) - 4, base - (base - 22) - 6); } });
+    x.fillStyle = ink; x.font = '600 13px Jost, sans-serif'; x.textAlign = 'right'; x.fillText('the spectrum: untangled again', w - 6, 16); x.textAlign = 'left';
+  }
+}
+for (const b of document.querySelectorAll('.cn')) b.onclick = () => { const i = +b.dataset.i; chOn[i] = !chOn[i]; b.classList.toggle('on', chOn[i]); drawChord(); };
+$('ovt').onclick = () => { ovt = !ovt; $('ovt').classList.toggle('on', ovt); drawChord(); };
+$('cplay').onclick = () => {
+  const a = ctx(); a.resume(); const t = a.currentTime + 0.05;
+  CH.forEach(([, f], i) => { if (chOn[i]) for (const [m, g] of parts(i)) note(f * m, t, 1.6, 0.12 * g, 'sine'); });
+};
+
+/* drift: 440 vs 418 */
+function drawDrift() {
+  const [x, w, h] = fit($('c3')); if (!w) return; x.clearRect(0, 0, w, h);
+  for (const [f, c, yo] of [[1, col('--ref'), -h * 0.22], [0.95, col('--play'), h * 0.22]]) {
+    x.strokeStyle = c; x.lineWidth = 2; x.beginPath();
+    for (let q = 0; q <= w; q++) { const y = h / 2 + yo - h * 0.17 * Math.sin(2 * Math.PI * q / w * 20 * f); q ? x.lineTo(q, y) : x.moveTo(q, y); } x.stroke();
+  }
+}
+let lastAir = 0;
+airStep(air, 3);
+
+/* cochlea */
+let cSel = [440], cT = 0;
+const cfreq = () => Math.round(20 * 10 ** (+$('cf').value / 100 * 3));
+const place = f => 1 - Math.log10(f / 165.4 + 0.88) / 2.1; // 0 = entrance, 1 = tip (Greenwood map)
+function drawCoch() {
+  const [x, w, h] = fit($('coch')); if (!w) return; x.clearRect(0, 0, w, h);
+  const ink = col('--ink'), soft = col('--soft'), pl = col('--play'), L = 16, R = w - 16, mid = 92;
+  // tapered strip: narrow at entrance (left), wide at tip (right)
+  x.fillStyle = col('--line'); x.beginPath(); x.moveTo(L, mid - 10); x.lineTo(R, mid - 40); x.lineTo(R, mid + 40); x.lineTo(L, mid + 10); x.closePath(); x.fill();
+  // membrane line with a bump at each tone's spot
+  x.strokeStyle = ink; x.lineWidth = 2; x.beginPath();
+  for (let q = L; q <= R; q += 2) {
+    const u = (q - L) / (R - L); let y = 0;
+    cSel.forEach((f, i) => { const d = (u - place(f)) / 0.035; y += Math.exp(-d * d) * 22 * (reduce ? 1 : Math.sin(cT * 9 + i * 2)); });
+    q > L ? x.lineTo(q, mid - y) : x.moveTo(q, mid - y);
+  } x.stroke();
+  cSel.forEach(f => { const q = L + place(f) * (R - L); x.fillStyle = pl; x.globalAlpha = 0.25; x.beginPath(); x.arc(q, mid, 30, 0, 7); x.fill(); x.globalAlpha = 1; x.font = '600 13px Jost, sans-serif'; x.textAlign = 'center'; x.fillText(f + ' Hz', q, mid - 46); });
+  x.textAlign = 'left'; x.font = '13px Jost, sans-serif'; x.fillStyle = soft;
+  for (const f of [20000, 4000, 1000, 250, 50]) { const q = L + place(f) * (R - L); x.fillRect(q, mid + 46, 1, 6); x.textAlign = 'center'; x.fillText(f >= 1000 ? f / 1000 + 'k' : f, q, mid + 66); }
+  x.textAlign = 'left'; x.fillStyle = ink; x.fillText('entrance: narrow, stiff', L, h - 8); x.textAlign = 'right'; x.fillText('tip: wide, floppy', R, h - 8); x.textAlign = 'left';
+  x.fillStyle = soft; x.fillText('Hz', L, mid + 66);
+}
+function setCoch(list, label) { cSel = list; $('cfv').textContent = label; if (reduce) drawCoch(); }
+$('cf').oninput = () => { const f = cfreq(); setCoch([f], f + ' Hz'); };
+for (const b of document.querySelectorAll('.cp')) b.onclick = () => {
+  if (b.dataset.f === 'chord') setCoch([262, 330, 392], 'C, E and G together');
+  else { const f = +b.dataset.f; $('cf').value = (Math.log10(f / 20) / 3 * 100).toFixed(1); setCoch([f], f + ' Hz'); }
+  playCoch();
+};
+function playCoch() { const a = ctx(); a.resume(); const t = a.currentTime + 0.03; cSel.forEach(f => note(f, t, 1.2, cSel.length > 1 ? 0.12 : 0.25, 'sine')); }
+$('cplay2').onclick = playCoch;
+
+/* timbre: same note, different instruments */
+const INS = [
+  { n: 'Pure tone', a: [1], env: [0.02, 0, 0] },
+  { n: 'Flute', a: [1, 0.22, 0.09, 0.04, 0.02], env: [0.09, 0, 0] },
+  { n: 'Clarinet', a: Array.from({ length: 15 }, (_, i) => (i % 2 ? 0.03 : 1 / (i + 1))), env: [0.03, 0, 0] },
+  { n: 'Violin', a: Array.from({ length: 16 }, (_, i) => 1 / (i + 1)), env: [0.18, 0, 0] },
+  { n: 'Trumpet', a: [0.55, 0.85, 1, 0.9, 0.75, 0.6, 0.46, 0.35, 0.26, 0.19, 0.14, 0.1, 0.07, 0.05], env: [0.05, 0, 0] },
+  { n: 'Plucked guitar', a: Array.from({ length: 16 }, (_, i) => Math.abs(Math.sin((i + 1) * Math.PI * 0.18)) / (i + 1) ** 1.3), env: [0.004, 0.45, 1] },
+];
+let tSel = 3, tFlat = false;
+const tEnv = (i, t, D = 1.6) => {
+  const [at, tau, pluck] = tFlat ? [0.05, 0, 0] : INS[i].env;
+  if (t < at) return t / at;
+  if (pluck) return Math.exp(-(t - at) / tau);
+  return t > D - 0.15 ? Math.max(0, (D - t) / 0.15) : 1;
+};
+$('tins').innerHTML = INS.map((o, i) => `<button type="button" data-i="${i}">${o.n}</button>`).join('');
+function drawTimbre() {
+  const ins = INS[tSel], ink = col('--ink'), soft = col('--soft'), pl = col('--play');
+  for (const b of $('tins').querySelectorAll('button')) b.classList.toggle('on', +b.dataset.i === tSel);
+  $('tflat').classList.toggle('on', tFlat);
+  { const [x, w, h] = fit($('tw')); if (!w) return; x.clearRect(0, 0, w, h);
+    const N = 400, v = []; let m = 0;
+    for (let k = 0; k <= N; k++) { const t = k / N * 2; let s = 0; ins.a.forEach((a, j) => s += a * Math.sin(2 * Math.PI * (j + 1) * t)); v.push(s); m = Math.max(m, Math.abs(s)); }
+    const mid = h / 2 + 6;
+    x.fillStyle = soft; x.fillRect(0, mid, w, 1);
+    x.strokeStyle = pl; x.lineWidth = 2.4; x.beginPath();
+    v.forEach((s, k) => { const q = 4 + (w - 8) * k / N, y = mid - s / m * (h / 2 - 18); k ? x.lineTo(q, y) : x.moveTo(q, y); }); x.stroke();
+    x.strokeStyle = soft; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(w / 2, 14); x.lineTo(w / 2, h); x.stroke(); x.setLineDash([]);
+    x.fillStyle = ink; x.font = '600 13px Jost, sans-serif'; x.fillText(`${ins.n}: two repeats, 1/110 of a second`, 4, 12);
+  }
+  { const [x, w, h] = fit($('ts')); x.clearRect(0, 0, w, h);
+    const K = 16, base = h - 20, bw = (w - 8) / K, mx = Math.max(...ins.a);
+    x.fillStyle = soft; x.fillRect(4, base, w - 8, 1); x.font = '12px Jost, sans-serif'; x.textAlign = 'center';
+    for (let j = 0; j < K; j++) {
+      const a = (ins.a[j] || 0) / mx, q = 4 + bw * (j + 0.5);
+      x.fillStyle = j ? pl : ink; x.fillRect(q - bw * 0.3, base - a * (base - 22), bw * 0.6, a * (base - 22));
+      if (j < 8 || j % 2) { x.fillStyle = soft; x.fillText(j + 1, q, h - 5); }
+    }
+    x.textAlign = 'left'; x.fillStyle = ink; x.font = '600 13px Jost, sans-serif'; x.fillText('overtone mix: 1 = 220 Hz, 2 = 440, 3 = 660…', 4, 14);
+  }
+  { const [x, w, h] = fit($('te')); x.clearRect(0, 0, w, h);
+    const D = 1.6, top = 18, bot = h - 4;
+    x.fillStyle = pl; x.globalAlpha = 0.3; x.beginPath(); x.moveTo(4, bot);
+    for (let q = 4; q <= w - 4; q++) x.lineTo(q, bot - tEnv(tSel, (q - 4) / (w - 8) * D, D) * (bot - top));
+    x.lineTo(w - 4, bot); x.closePath(); x.fill(); x.globalAlpha = 1;
+    x.fillStyle = ink; x.font = '600 13px Jost, sans-serif'; x.fillText('start and fade, over 1.6 seconds', 4, 12);
+  }
+}
+function playIns(i, t0, D = 1.6) {
+  const a = ctx(), ins = INS[i], re = new Float32Array(ins.a.length + 1), im = new Float32Array(ins.a.length + 1);
+  ins.a.forEach((v, j) => im[j + 1] = v);
+  const o = a.createOscillator(), g = a.createGain();
+  o.setPeriodicWave(a.createPeriodicWave(re, im)); o.frequency.value = 220;
+  g.gain.setValueAtTime(0, t0);
+  for (let k = 1; k <= 80; k++) { const t = k / 80 * D; g.gain.linearRampToValueAtTime(0.28 * tEnv(i, t, D), t0 + t); }
+  o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + D + 0.05);
+}
+for (const b of $('tins').querySelectorAll('button')) b.onclick = () => { tSel = +b.dataset.i; drawTimbre(); const a = ctx(); a.resume(); playIns(tSel, a.currentTime + 0.03); };
+$('tflat').onclick = () => { tFlat = !tFlat; drawTimbre(); };
+$('tplay').onclick = () => { const a = ctx(); a.resume(); playIns(tSel, a.currentTime + 0.03); };
+$('tall').onclick = () => { const a = ctx(); a.resume(); const t = a.currentTime + 0.05; INS.forEach((_, i) => playIns(i, t + i * 1.8)); };
+
+/* drum roll at the click rate */
+$('pdrum').onclick = () => {
+  const a = ctx(); a.resume(); const r = prate(), sr = a.sampleRate, n = Math.floor(sr * 2), b = a.createBuffer(1, n, sr), d = b.getChannelData(0);
+  const hit = Math.floor(sr * 0.12);
+  for (let k = 0; k / r < 1.9; k++) {
+    const s0 = Math.floor(k / r * sr);
+    for (let i = 0; i < hit && s0 + i < n; i++) { const t = i / sr, e = Math.exp(-t / 0.03); d[s0 + i] += 0.35 * e * (Math.sin(2 * Math.PI * 150 * t * (1 - t * 2)) + 0.5 * (Math.random() * 2 - 1) * Math.exp(-t / 0.008)); }
+  }
+  let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(d[i])); if (m > 0.6) for (let i = 0; i < n; i++) d[i] *= 0.6 / m;
+  const src = a.createBufferSource(); src.buffer = b; src.connect(a.destination); src.start();
+};
+
+/* ratios and tuning */
+const RI = [
+  { n: 'Octave', r: [2, 1], st: 12, nm: 'C and the C above' },
+  { n: 'Fifth', r: [3, 2], st: 7, nm: 'C and G' },
+  { n: 'Fourth', r: [4, 3], st: 5, nm: 'C and F' },
+  { n: 'Major third', r: [5, 4], st: 4, nm: 'C and E' },
+  { n: 'Next key over', r: [16, 15], st: 1, nm: 'C and C♯' },
+];
+let rSel = 3, rEq = false;
+const RB = 261.63;
+const rUpper = () => { const i = RI[rSel]; return rEq ? RB * 2 ** (i.st / 12) : RB * i.r[0] / i.r[1]; };
+$('rint').innerHTML = RI.map((o, i) => `<button type="button" data-i="${i}">${o.n} ${o.r[0]}:${o.r[1]}</button>`).join('');
+function drawRatio() {
+  for (const b of $('rint').querySelectorAll('button')) b.classList.toggle('on', +b.dataset.i === rSel);
+  for (const b of document.querySelectorAll('.rt')) b.classList.toggle('on', (b.dataset.t === 'eq') === rEq);
+  const f2 = rUpper(), ink = col('--ink'), soft = col('--soft'), c1 = col('--ref'), c2 = col('--play');
+  { const [x, w, h] = fit($('rl')); if (!w) return; x.clearRect(0, 0, w, h);
+    const F = RB * 8.6, X = f => 14 + (w - 28) * Math.log2(f / RB) / Math.log2(F / RB), y1 = 60, y2 = 130;
+    x.font = '600 13px Jost, sans-serif';
+    x.fillStyle = c1; x.fillText(`C ${RB.toFixed(0)} Hz and its overtones`, 14, y1 - 26);
+    x.fillStyle = c2; x.fillText(`${RI[rSel].nm.split(' and ')[1]} ${f2.toFixed(1)} Hz and its overtones`, 14, y2 + 34);
+    x.fillStyle = soft; x.fillRect(14, y1, w - 28, 1); x.fillRect(14, y2, w - 28, 1);
+    const h1 = [], h2 = [];
+    for (let k = 1; k <= 8; k++) { h1.push(RB * k); if (f2 * k <= F) h2.push(f2 * k); }
+    h1.forEach((f, k) => { x.fillStyle = c1; x.fillRect(X(f) - 1.5, y1 - 14, 3, 28 - k * 1.5); });
+    h2.forEach((f, k) => { x.fillStyle = c2; x.fillRect(X(f) - 1.5, y2 - 14 + k * 1.5, 3, 28 - k * 1.5); });
+    let hits = 0, worst = null;
+    for (const a of h1) for (const b of h2) {
+      const d = Math.abs(a - b);
+      if (d < 0.5) { hits++; x.fillStyle = ink; x.beginPath(); x.arc(X(a), (y1 + y2) / 2, 7, 0, 7); x.fill(); x.strokeStyle = soft; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(X(a), y1 + 8); x.lineTo(X(a), y2 - 8); x.stroke(); x.setLineDash([]); }
+      else if (d < 40) { x.strokeStyle = ink; x.lineWidth = 1.5; x.beginPath(); x.arc((X(a) + X(b)) / 2, (y1 + y2) / 2, 8, 0, 7); x.stroke(); x.fillStyle = ink; x.font = '12px Jost, sans-serif'; x.textAlign = 'center'; x.fillText(d.toFixed(0), (X(a) + X(b)) / 2, (y1 + y2) / 2 + 24); x.textAlign = 'left'; if (!worst || d < worst) worst = d; }
+    }
+    $('rread').textContent = `${RI[rSel].n}, ${rEq ? 'piano tuning' : 'pure ' + RI[rSel].r.join(':')}: ${hits} overtone${hits === 1 ? '' : 's'} line up exactly` + (worst ? `, and the closest near-miss wobbles about ${worst < 1.5 ? 'once' : worst.toFixed(0) + ' times'} a second.` : '.');
+  }
+  { const [x, w, h] = fit($('r12')); x.clearRect(0, 0, w, h);
+    const L = 14, R = w - 14, X = v => L + (R - L) * v / 130;
+    x.font = '600 13px Jost, sans-serif';
+    x.fillStyle = c1; x.fillRect(L, 18, X(128) - L, 18); x.fillStyle = ink; x.fillText('7 octaves: 2⁷ = 128 times the starting rate', L, 13);
+    x.fillStyle = c2; x.fillRect(L, 58, X(1.5 ** 12) - L, 18); x.fillStyle = ink; x.fillText('12 fifths: 1.5¹² = 129.7 times', L, 53);
+    x.strokeStyle = ink; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(X(128), 14); x.lineTo(X(128), 82); x.stroke(); x.setLineDash([]);
+    x.textAlign = 'right'; x.fillText('1.4% apart', R, 88); x.textAlign = 'left';
+  }
+}
+function richTone(f, t0, D, g) {
+  const a = ctx(), n = 9, re = new Float32Array(n), im = new Float32Array(n);
+  for (let k = 1; k < n; k++) im[k] = 1 / k;
+  const o = a.createOscillator(), v = a.createGain();
+  o.setPeriodicWave(a.createPeriodicWave(re, im)); o.frequency.value = f;
+  v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(g, t0 + 0.05); v.gain.setValueAtTime(g, t0 + D - 0.3); v.gain.linearRampToValueAtTime(0, t0 + D);
+  o.connect(v).connect(a.destination); o.start(t0); o.stop(t0 + D + 0.05);
+}
+function playRatio() { const a = ctx(); a.resume(); const t = a.currentTime + 0.05; richTone(RB, t, 3, 0.14); richTone(rUpper(), t, 3, 0.14); }
+for (const b of $('rint').querySelectorAll('button')) b.onclick = () => { rSel = +b.dataset.i; drawRatio(); playRatio(); };
+for (const b of document.querySelectorAll('.rt')) b.onclick = () => { rEq = b.dataset.t === 'eq'; drawRatio(); playRatio(); };
+$('rplay').onclick = playRatio;
+
+function drawLesson() { drawAir(); drawPulses(); drawChord(); drawDrift(); drawCoch(); drawTimbre(); drawRatio(); }
+function airLoop(now) { const dt = lastAir ? Math.min((now - lastAir) / 1000, 0.05) : 0; lastAir = now; airStep(air, dt); cT += dt; drawAir(); drawCoch(); requestAnimationFrame(airLoop); }
+
+/* ---------- speed checker ---------- */
+const clips = {};
+let result = null, slid = false;
+const LOGK = 'tapeLog1';
+const loadLog = () => { try { return JSON.parse(localStorage.getItem(LOGK)) || []; } catch { return []; } };
+const saveLog = l => { try { localStorage.setItem(LOGK, JSON.stringify(l)); } catch {} };
+
+async function decode(buf) {
+  const a = ctx();
+  const ab = await new Promise((res, rej) => { const p = a.decodeAudioData(buf, res, rej); if (p && p.catch) p.catch(rej); });
+  const n = ab.length, m = new Float32Array(n);
+  for (let c = 0; c < ab.numberOfChannels; c++) { const d = ab.getChannelData(c); for (let i = 0; i < n; i++) m[i] += d[i] / ab.numberOfChannels; }
+  return { x: m, sr: ab.sampleRate };
+}
+async function take(k, buf, name) {
+  const st = $('st' + k);
+  st.textContent = 'Reading ' + name + '…';
+  try {
+    const c = await decode(buf);
+    if (c.x.length / c.sr < 3) { st.textContent = 'That clip is under 3 seconds. Try 20 to 30 seconds.'; return; }
+    c.dur = c.x.length / c.sr; c.name = name;
+    await new Promise(r => setTimeout(r, 20));
+    c.ls = logSpectrum(c.x, c.sr);
+    clips[k] = c;
+    st.textContent = name + ', ' + c.dur.toFixed(1) + ' seconds';
+    drawClip(k); analyse(true);
+  } catch (e) { st.textContent = 'This browser couldn\'t read that file. Try saving it as .m4a, .mp3 or .wav.'; }
+}
+for (const k of ['ref', 'pl']) $('f' + k).onchange = async e => { const f = e.target.files[0]; if (f) take(k, await f.arrayBuffer(), f.name); e.target.value = ''; };
+
+let rec = null;
+for (const b of document.querySelectorAll('.rec')) b.onclick = async () => {
+  const k = b.dataset.k;
+  if (rec) { rec.stop(); return; }
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const chunks = []; rec = new MediaRecorder(s); rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = async () => { s.getTracks().forEach(t => t.stop()); rec = null; b.textContent = 'Record here'; take(k, await new Blob(chunks).arrayBuffer(), 'Recording'); };
+    rec.start(); b.textContent = 'Stop recording'; $('st' + k).textContent = 'Recording… play the passage now.';
+  } catch (e) { $('st' + k).textContent = 'This page isn\'t allowed to use the mic here. Record with your phone\'s voice memo app, then choose the file.'; }
+};
+
+function drawClip(k) {
+  const c = clips[k]; if (!c) return;
+  const color = col(k === 'ref' ? '--ref' : '--play');
+  { const [x, w, h] = fit($('w' + k)); x.clearRect(0, 0, w, h); x.fillStyle = color;
+    const per = Math.floor(c.x.length / w); let mx = 1e-9;
+    const cols = []; for (let i = 0; i < w; i++) { let lo = 0, hi = 0; for (let j = i * per; j < (i + 1) * per; j += 4) { const v = c.x[j]; if (v < lo) lo = v; if (v > hi) hi = v; } cols.push([lo, hi]); mx = Math.max(mx, hi, -lo); }
+    cols.forEach(([lo, hi], i) => x.fillRect(i, h / 2 - hi / mx * h / 2, 1, Math.max(1, (hi - lo) / mx * h / 2))); }
+  { const cv = $('g' + k), [x, w, h] = fit(cv);
+    const N = 4096, W = Math.min(Math.floor(w), 360), H = Math.floor(h), img = x.createImageData(W, H);
+    const win = Float32Array.from({ length: N }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)));
+    const re = new Float64Array(N), im = new Float64Array(N), hop = Math.max(1, Math.floor((c.x.length - N) / W));
+    const rgb = color.match(/\d+(\.\d+)?/g).map(Number);
+    const cols = [];
+    let mx = -1e9;
+    for (let i = 0; i < W; i++) {
+      const s = i * hop; for (let j = 0; j < N; j++) { re[j] = (c.x[s + j] || 0) * win[j]; im[j] = 0; } fft(re, im);
+      const col2 = new Float32Array(H);
+      for (let y = 0; y < H; y++) { const f = 100 * 2 ** ((1 - y / H) * Math.log2(5000 / 100)), b = Math.round(f / c.sr * N); col2[y] = Math.log10(re[b] * re[b] + im[b] * im[b] + 1e-12); if (col2[y] > mx) mx = col2[y]; }
+      cols.push(col2);
+    }
+    for (let i = 0; i < W; i++) for (let y = 0; y < H; y++) { const v = Math.max(0, Math.min(1, (cols[i][y] - (mx - 5)) / 5)) ** 1.5, p = (y * W + i) * 4; img.data[p] = rgb[0]; img.data[p + 1] = rgb[1]; img.data[p + 2] = rgb[2]; img.data[p + 3] = v * 255; }
+    const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; tmp.getContext('2d').putImageData(img, 0, 0);
+    x.clearRect(0, 0, w, h); x.fillStyle = col('--panel'); x.fillRect(0, 0, w, h); x.imageSmoothingEnabled = true; x.drawImage(tmp, 0, 0, w, h);
+    x.fillStyle = col('--soft'); x.font = '12px Jost, sans-serif'; x.fillText('5000 Hz', 4, 13); x.fillText('100 Hz', 4, h - 4); x.textAlign = 'right'; x.fillText('time →', w - 4, h - 4); x.textAlign = 'left';
+  }
+}
+
+function analyse(logIt) {
+  const mode = document.querySelector('[name=mode]:checked').value;
+  const P = clips.pl; result = null;
+  if (mode === 'tone') {
+    if (!P) return show();
+    const f = peakHz(P.x, P.sr), e = +$('exp').value || 1000;
+    result = { cents: 1200 * Math.log2(f / e), conf: null, tone: f };
+  } else {
+    if (!P || !clips.ref) return show();
+    result = shiftCents(clips.ref.ls, P.ls);
+  }
+  if (logIt) { const l = loadLog(); l.push({ t: Date.now(), c: result.cents }); saveLog(l.slice(-12)); }
+  slid = false; show();
+}
+function show() {
+  const big = $('big'), v = $('verdict');
+  if (!result) { big.textContent = '—'; v.textContent = document.querySelector('[name=mode]:checked').value === 'tone' ? 'Add the player\'s recording of the tone.' : 'Add both recordings to measure.'; $('conf').textContent = ''; $('needle').style.left = '50%'; drawSpec(); drawLog(); return; }
+  const pct = (2 ** (result.cents / 1200) - 1) * 100;
+  big.textContent = Math.abs(pct) < 0.05 ? '0.0%' : Math.abs(pct).toFixed(1) + '% ' + (pct < 0 ? 'slow' : 'fast');
+  big.style.color = Math.abs(pct) <= 1 ? 'inherit' : col('--play');
+  const c = Math.abs(result.cents).toFixed(0);
+  v.textContent = Math.abs(pct) <= 1 ? 'Within 1%. That\'s on speed for a cassette player.' : pct < 0 ? `About ${c} cents flat. Turn the screw a little and test again.` : `About ${c} cents sharp. Turn the screw back a little.`;
+  $('needle').style.left = `calc(${Math.max(0, Math.min(100, 50 + pct * 5))}% - 2px)`;
+  $('conf').textContent = result.tone ? `The strongest tone is ${result.tone.toFixed(1)} Hz.` :
+    result.conf > 0.5 ? `Confidence: high. The two clips match well (${result.conf.toFixed(2)}).` :
+    result.conf > 0.25 ? `Confidence: medium (${result.conf.toFixed(2)}). A quieter room or a longer clip would help.` :
+    `Confidence: low (${result.conf.toFixed(2)}). These may not be the same passage, so don't trust this number.`;
+  drawSpec(); drawLog();
+}
+for (const r of document.querySelectorAll('[name=mode]')) r.onchange = () => { $('sref').style.opacity = r.value === 'tone' && r.checked ? 0.5 : 1; analyse(); };
+$('exp').oninput = () => { if (document.querySelector('[name=mode]:checked').value === 'tone') analyse(); };
+
+function drawSpec() {
+  const [x, w, h] = fit($('spec')); x.clearRect(0, 0, w, h);
+  x.fillStyle = col('--panel'); x.fillRect(0, 0, w, h);
+  const soft = col('--soft'); x.fillStyle = soft; x.font = '12px Jost, sans-serif';
+  const n = 1200 * Math.log2(HI / LO) / STEP, X = k => k / n * w;
+  for (const f of [200, 440, 1000, 2000, 4000]) { const px = X(1200 * Math.log2(f / LO) / STEP); x.fillRect(px, 0, 1, h); x.fillText(f + ' Hz', px + 3, h - 4); }
+  const line = (v, c, shift) => {
+    if (!v) return; let mx = 1e-9; for (const a of v) mx = Math.max(mx, a);
+    x.strokeStyle = c; x.lineWidth = 1.6; x.beginPath();
+    for (let k = 0; k < v.length; k++) { const y = h * 0.92 - Math.max(0, v[k]) / mx * h * 0.85, px = X(k + shift); k ? x.lineTo(px, y) : x.moveTo(px, y); } x.stroke();
+  };
+  line(clips.ref?.ls, col('--ref'), 0);
+  line(clips.pl?.ls, col('--play'), slid && result && !result.tone ? -result.cents / STEP : 0);
+  if (!clips.ref && !clips.pl) { x.fillStyle = soft; x.font = '15px Jost, sans-serif'; x.fillText('The spectrums appear here.', 12, 24); }
+}
+$('slide').onclick = () => { if (!result || result.tone) return; slid = !slid; $('slide').textContent = slid ? 'Slide back' : 'Slide to match'; drawSpec(); };
+
+function drawLog() {
+  const l = loadLog(), ul = $('log');
+  ul.replaceChildren(...l.slice().reverse().map(e => {
+    const li = document.createElement('li'), pct = (2 ** (e.c / 1200) - 1) * 100;
+    const t = document.createElement('span'); t.textContent = new Date(e.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const bar = document.createElement('span'), i = document.createElement('i'); i.style.width = Math.min(100, Math.abs(pct) * 10) + '%'; if (Math.abs(pct) <= 1) i.style.background = col('--ref'); bar.append(i);
+    const p = document.createElement('span'); p.textContent = (pct < 0 ? '−' : '+') + Math.abs(pct).toFixed(1) + '%';
+    li.append(t, bar, p); return li;
+  }));
+  if (!l.length) { const li = document.createElement('li'); li.className = 'cap'; li.textContent = 'Each check is listed here, so you can see the screw working.'; ul.append(li); }
+}
+$('clr').onclick = () => { saveLog([]); drawLog(); };
+
+function calc() {
+  const sec = s => { const p = s.trim().split(':').map(Number); return p.some(isNaN) ? NaN : p.reduce((a, b) => a * 60 + b, 0); };
+  const a = sec($('t1').value), b = sec($('t2').value);
+  if (!(a > 0 && b > 0)) { $('cres').textContent = ''; return; }
+  const pct = (a / b - 1) * 100;
+  $('cres').textContent = Math.abs(pct).toFixed(1) + '% ' + (pct < 0 ? 'slow' : 'fast');
+}
+$('t1').oninput = $('t2').oninput = calc;
+
+function redrawAll() { if (reduce) drawDeck(0); drawLesson(); drawClip('ref'); drawClip('pl'); drawSpec(); }
+const ro = new ResizeObserver(redrawAll); ro.observe(document.body);
+const mo = new MutationObserver(redrawAll); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+readout(); calc(); show();
+drawLesson();
+if (!reduce) { requestAnimationFrame(drawDeck); requestAnimationFrame(airLoop); } else drawDeck(0);
+}
+</script>
+</body>
+</html>
