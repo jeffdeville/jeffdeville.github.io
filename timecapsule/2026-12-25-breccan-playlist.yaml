@@ -1,0 +1,91 @@
+# Breccan's mixtape. After editing this file, run:  python3 timecapsule/build.py
+# How to edit it is explained in README.md, in this folder.
+
+title: "Mixtape for Breccan"
+recipient: "Breccan"
+date: 2026-12-25
+
+# The note from Dad. To write several lines, replace the "" with a | and put the
+# lines underneath, each starting with two spaces.
+note: ""
+
+# Links to the playlists, in quotes. A button appears only when its link is filled in.
+youtube_playlist: ""
+amazon_music: ""
+spotify: ""
+apple_music: ""
+
+tracks:
+  - number: 1
+    title: "Oh Sherrie"
+    artist: "Steve Perry"
+    album: "Street Talk"
+    year: 1984
+  - number: 2
+    title: "Isn’t It Time"
+    artist: "The Babys"
+    album: "Broken Heart"
+    year: 1977
+  - number: 3
+    title: "Livin’ Thing"
+    artist: "Electric Light Orchestra"
+    album: "A New World Record"
+    year: 1976
+  - number: 4
+    title: "Keeping the Faith"
+    artist: "Billy Joel"
+    album: "An Innocent Man"
+    year: 1983
+  - number: 5
+    title: "Be My Baby"
+    artist: "The Ronettes"
+    album: "Presenting the Fabulous Ronettes Featuring Veronica"
+    year: 1963
+  - number: 6
+    title: "Sail On, Sailor"
+    artist: "The Beach Boys"
+    album: "Holland"
+    year: 1973
+  - number: 7
+    title: "If It Isn’t Love"
+    artist: "New Edition"
+    album: "Heart Break"
+    year: 1988
+  - number: 8
+    title: "Still I Fly"
+    artist: "Spencer Lee"
+    album: "Planes: Fire & Rescue soundtrack"
+    year: 2014
+  - number: 9
+    title: "You’ve Got a Friend in Me"
+    artist: "Randy Newman"
+    album: "Toy Story soundtrack"
+    year: 1995
+  - number: 10
+    title: "Beyond the Sea"
+    artist: "Robbie Williams"
+    album: "Finding Nemo soundtrack"
+    year: 2003
+  - number: 11
+    title: "Run That Race"
+    artist: "Dan Auerbach"
+    album: "Cars 3 soundtrack"
+    year: 2017
+  - number: 12
+    title: "You’ll Be in My Heart"
+    artist: "Phil Collins"
+    album: "Tarzan soundtrack"
+    year: 1999
+    father_song: true
+  - number: 13
+    title: "Beautiful Boy (Darling Boy)"
+    artist: "John Lennon"
+    album: "Double Fantasy"
+    year: 1980
+    father_song: true
+  - number: 14
+    title: "Forever Young"
+    artist: "Rod Stewart"
+    album: "Out of Order"
+    year: 1988
+    father_song: true

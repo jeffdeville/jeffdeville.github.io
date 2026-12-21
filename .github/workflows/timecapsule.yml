@@ -1,0 +1,48 @@
+# After the site deploys, back up timecapsule/ if it changed: save a zip as a GitHub
+# release and ask the Internet Archive to keep a copy of each page. Never edits pages.
+name: Back up time capsules
+
+on:
+  workflow_run:
+    workflows: [ Build and Deploy Jekyll ]
+    types: [ completed ]
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Check the pages match the songs files
+        run: python3 timecapsule/build.py --check
+
+      - name: Save a zip and archive the pages, once per version
+        run: |
+          tag="timecapsule-$(git rev-parse HEAD:timecapsule | cut -c1-12)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already backed up"
+            exit 0
+          fi
+          git archive --format=zip -o "$tag.zip" HEAD timecapsule
+          gh release create "$tag" "$tag.zip" --target "$SHA" \
+            --title "Time capsule backup $(date -u +%Y-%m-%d)" \
+            --notes "Automatic copy of the timecapsule folder. See timecapsule/README.md."
+          for page in timecapsule/*/index.html; do
+            url="https://jeffdeville.com/${page%index.html}"
+            for target in "$url" "${url}tracklist.txt"; do
+              curl -sS -L --max-time 120 -o /dev/null -w "%{http_code} $target\n" \
+                "https://web.archive.org/save/$target" \
+                || echo "::warning::The Internet Archive did not take $target"
+              sleep 10
+            done
+          done

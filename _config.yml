@@ -43,6 +43,9 @@ defaults:
     values: { layout: project }
   - scope: { path: "" }
     values: { layout: page }
+  # Time capsule pages are unlisted: published as is, but left out of sitemap.xml.
+  - scope: { path: "timecapsule" }
+    values: { sitemap: false }
 
 markdown: kramdown
 highlighter: rouge
@@ -67,3 +70,7 @@ exclude:
   - .mise.toml
   - vendor
   - .claude
+  - timecapsule/*.yaml
+  - timecapsule/README.md
+  - timecapsule/build.py
+  - timecapsule/qr

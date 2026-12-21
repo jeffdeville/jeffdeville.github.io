@@ -1,0 +1,401 @@
+# Arden's mixtape. After editing this file, run:  python3 timecapsule/build.py
+# How to edit it is explained in README.md, in this folder.
+
+title: "Mixtape for Arden"
+recipient: "Arden"
+date: 2026-12-25
+
+# The note from Dad. To write several lines, replace the "" with a | and put the
+# lines underneath, each starting with two spaces.
+note: ""
+
+# Links to the playlists, in quotes. A button appears only when its link is filled in.
+youtube_playlist: ""
+amazon_music: ""
+spotify: ""
+apple_music: ""
+
+tracks:
+  - number: 1
+    title: "Smooth Criminal"
+    artist: "Alien Ant Farm"
+    album: "ANThology"
+    year: 2001
+  - number: 2
+    title: "The Motown Song"
+    artist: "Rod Stewart with The Temptations"
+    album: "Vagabond Heart"
+    year: 1991
+  - number: 3
+    title: "Kickstart My Heart"
+    artist: "Mötley Crüe"
+    album: "Dr. Feelgood"
+    year: 1989
+  - number: 4
+    title: "Little Saint Nick"
+    artist: "The Beach Boys"
+    album: "The Beach Boys’ Christmas Album"
+    year: 1963
+  - number: 5
+    title: "Son of Man"
+    artist: "Phil Collins"
+    album: "Tarzan soundtrack"
+    year: 1999
+    father_song: true
+  - number: 6
+    title: "You’ll Be in My Heart"
+    artist: "Phil Collins"
+    album: "Tarzan soundtrack"
+    year: 1999
+    father_song: true
+  - number: 7
+    title: "Here I Go Again"
+    artist: "Whitesnake"
+    album: "Whitesnake"
+    year: 1987
+  - number: 8
+    title: "Pour Some Sugar on Me"
+    artist: "Def Leppard"
+    album: "Hysteria"
+    year: 1987
+  - number: 9
+    title: "Livin’ on a Prayer"
+    artist: "Bon Jovi"
+    album: "Slippery When Wet"
+    year: 1986
+  - number: 10
+    title: "Make Me Lose Control"
+    artist: "Eric Carmen"
+    album: "The Best of Eric Carmen"
+    year: 1988
+  - number: 11
+    title: "The Power of Love"
+    artist: "Huey Lewis and the News"
+    album: "Back to the Future soundtrack"
+    year: 1985
+  - number: 12
+    title: "When Doves Cry"
+    artist: "Prince"
+    album: "Purple Rain"
+    year: 1984
+  - number: 13
+    title: "Raspberry Beret"
+    artist: "Prince"
+    album: "Around the World in a Day"
+    year: 1985
+  - number: 14
+    title: "Eye of the Tiger"
+    artist: "Survivor"
+    album: "Eye of the Tiger"
+    year: 1982
+  - number: 15
+    title: "Wanted Dead or Alive"
+    artist: "Bon Jovi"
+    album: "Slippery When Wet"
+    year: 1986
+  - number: 16
+    title: "Go All the Way"
+    artist: "Raspberries"
+    album: "Raspberries"
+    year: 1972
+  - number: 17
+    title: "Mr. Blue Sky"
+    artist: "Electric Light Orchestra"
+    album: "Out of the Blue"
+    year: 1977
+  - number: 18
+    title: "Daydream Believer"
+    artist: "The Monkees"
+    album: "The Birds, the Bees & the Monkees"
+    year: 1967
+  - number: 19
+    title: "U Can’t Touch This"
+    artist: "MC Hammer"
+    album: "Please Hammer, Don’t Hurt ’Em"
+    year: 1990
+  - number: 20
+    title: "Crazy Train"
+    artist: "Ozzy Osbourne"
+    album: "Blizzard of Ozz"
+    year: 1980
+  - number: 21
+    title: "Kiss"
+    artist: "Prince"
+    album: "Parade"
+    year: 1986
+  - number: 22
+    title: "Talk Dirty to Me"
+    artist: "Poison"
+    album: "Look What the Cat Dragged In"
+    year: 1986
+  - number: 23
+    title: "Endless Summer Nights"
+    artist: "Richard Marx"
+    album: "Richard Marx"
+    year: 1987
+  - number: 24
+    title: "Thunderstruck"
+    artist: "AC/DC"
+    album: "The Razors Edge"
+    year: 1990
+  - number: 25
+    title: "Cherry Pie"
+    artist: "Warrant"
+    album: "Cherry Pie"
+    year: 1990
+  - number: 26
+    title: "On Our Own"
+    artist: "Bobby Brown"
+    album: "Ghostbusters II soundtrack"
+    year: 1989
+  - number: 27
+    title: "Let’s Hear It for the Boy"
+    artist: "Deniece Williams"
+    album: "Footloose soundtrack"
+    year: 1984
+  - number: 28
+    title: "Footloose"
+    artist: "Kenny Loggins"
+    album: "Footloose soundtrack"
+    year: 1984
+  - number: 29
+    title: "Danger Zone"
+    artist: "Kenny Loggins"
+    album: "Top Gun soundtrack"
+    year: 1986
+  - number: 30
+    title: "Little Red Corvette"
+    artist: "Prince"
+    album: "1999"
+    year: 1982
+  - number: 31
+    title: "You Give Love a Bad Name"
+    artist: "Bon Jovi"
+    album: "Slippery When Wet"
+    year: 1986
+  - number: 32
+    title: "Summertime"
+    artist: "DJ Jazzy Jeff & the Fresh Prince"
+    album: "Homebase"
+    year: 1991
+  - number: 33
+    title: "Two Worlds"
+    artist: "Phil Collins"
+    album: "Tarzan soundtrack"
+    year: 1999
+    father_song: true
+  - number: 34
+    title: "Return to Pooh Corner"
+    artist: "Kenny Loggins"
+    album: "Return to Pooh Corner"
+    year: 1994
+    father_song: true
+  - number: 35
+    title: "Love Without End, Amen"
+    artist: "George Strait"
+    album: "Livin’ It Up"
+    year: 1990
+    father_song: true
+  - number: 36
+    title: "Your Love"
+    artist: "The Outfield"
+    album: "Play Deep"
+    year: 1985
+  - number: 37
+    title: "Every Rose Has Its Thorn"
+    artist: "Poison"
+    album: "Open Up and Say… Ahh!"
+    year: 1988
+  - number: 38
+    title: "The Power"
+    artist: "Snap!"
+    album: "World Power"
+    year: 1990
+  - number: 39
+    title: "Never Surrender"
+    artist: "Corey Hart"
+    album: "Boy in the Box"
+    year: 1985
+  - number: 40
+    title: "Believe It or Not"
+    artist: "Joey Scarbury"
+    album: "America’s Greatest Hero"
+    year: 1981
+  - number: 41
+    title: "Rock You Like a Hurricane"
+    artist: "Scorpions"
+    album: "Love at First Sting"
+    year: 1984
+  - number: 42
+    title: "You Make My Dreams"
+    artist: "Hall & Oates"
+    album: "Voices"
+    year: 1980
+  - number: 43
+    title: "Straight Up"
+    artist: "Paula Abdul"
+    album: "Forever Your Girl"
+    year: 1988
+  - number: 44
+    title: "Hungry Like the Wolf"
+    artist: "Duran Duran"
+    album: "Rio"
+    year: 1982
+  - number: 45
+    title: "I Love Rock ’n’ Roll"
+    artist: "Joan Jett & the Blackhearts"
+    album: "I Love Rock ’n’ Roll"
+    year: 1981
+  - number: 46
+    title: "You Shook Me All Night Long"
+    artist: "AC/DC"
+    album: "Back in Black"
+    year: 1980
+  - number: 47
+    title: "Holding Out for a Hero"
+    artist: "Bonnie Tyler"
+    album: "Footloose soundtrack"
+    year: 1984
+  - number: 48
+    title: "Juke Box Hero"
+    artist: "Foreigner"
+    album: "4"
+    year: 1981
+  - number: 49
+    title: "Back in Black"
+    artist: "AC/DC"
+    album: "Back in Black"
+    year: 1980
+  - number: 50
+    title: "1999"
+    artist: "Prince"
+    album: "1999"
+    year: 1982
+  - number: 51
+    title: "Let’s Go Crazy"
+    artist: "Prince"
+    album: "Purple Rain"
+    year: 1984
+  - number: 52
+    title: "Hip to Be Square"
+    artist: "Huey Lewis and the News"
+    album: "Fore!"
+    year: 1986
+  - number: 53
+    title: "I’m Still Standing"
+    artist: "Elton John"
+    album: "Too Low for Zero"
+    year: 1983
+  - number: 54
+    title: "Unskinny Bop"
+    artist: "Poison"
+    album: "Flesh & Blood"
+    year: 1990
+  - number: 55
+    title: "Wind of Change"
+    artist: "Scorpions"
+    album: "Crazy World"
+    year: 1990
+  - number: 56
+    title: "Close My Eyes Forever"
+    artist: "Lita Ford & Ozzy Osbourne"
+    album: "Lita"
+    year: 1988
+  - number: 57
+    title: "Shadows of the Night"
+    artist: "Pat Benatar"
+    album: "Get Nervous"
+    year: 1982
+  - number: 58
+    title: "Carry On Wayward Son"
+    artist: "Kansas"
+    album: "Leftoverture"
+    year: 1976
+  - number: 59
+    title: "It’s My Life"
+    artist: "Bon Jovi"
+    album: "Crush"
+    year: 2000
+  - number: 60
+    title: "Rio"
+    artist: "Duran Duran"
+    album: "Rio"
+    year: 1982
+  - number: 61
+    title: "What a Feeling"
+    artist: "Irene Cara"
+    album: "Flashdance soundtrack"
+    year: 1983
+  - number: 62
+    title: "Dancing in the Sheets"
+    artist: "Shalamar"
+    album: "Footloose soundtrack"
+    year: 1984
+  - number: 63
+    title: "Happy"
+    artist: "Pharrell Williams"
+    album: "Despicable Me 2 soundtrack"
+    year: 2013
+  - number: 64
+    title: "Just the Way You Are"
+    artist: "Bruno Mars"
+    album: "Doo-Wops & Hooligans"
+    year: 2010
+  - number: 65
+    title: "Save Your Tears"
+    artist: "The Weeknd"
+    album: "After Hours"
+    year: 2020
+  - number: 66
+    title: "Travelin’ Man"
+    artist: "Ricky Nelson"
+    album: "Rick Is 21"
+    year: 1961
+  - number: 67
+    title: "Overnight Sensation (Hit Record)"
+    artist: "Raspberries"
+    album: "Starting Over"
+    year: 1974
+  - number: 68
+    title: "Hooked on a Feeling"
+    artist: "Blue Swede"
+    album: "Pinewood Rally"
+    year: 1973
+  - number: 69
+    title: "Africa"
+    artist: "Toto"
+    album: "Toto IV"
+    year: 1982
+  - number: 70
+    title: "Enter Sandman"
+    artist: "Metallica"
+    album: "Metallica"
+    year: 1991
+  - number: 71
+    title: "The Boys of Summer"
+    artist: "Don Henley"
+    album: "Building the Perfect Beast"
+    year: 1984
+  - number: 72
+    title: "Summer of ’69"
+    artist: "Bryan Adams"
+    album: "Reckless"
+    year: 1984
+  - number: 73
+    title: "Humble and Kind"
+    artist: "Tim McGraw"
+    album: "Damn Country Music"
+    year: 2015
+    father_song: true
+  - number: 74
+    title: "Daddy Sang Bass"
+    artist: "The Statler Brothers"
+    album: "Oh Happy Day"
+    year: 1969
+    father_song: true
+  - number: 75
+    title: "I Hope You Dance"
+    artist: "Lee Ann Womack"
+    album: "I Hope You Dance"
+    year: 2000
+    father_song: true
