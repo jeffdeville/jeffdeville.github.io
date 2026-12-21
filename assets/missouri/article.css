@@ -1,0 +1,54 @@
+.prose .series, .side-note .tag {
+  font: 700 12px/1.45 var(--sans);
+  letter-spacing: .115em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.side-note, .postscript { margin-top: 1.6em; font-size: .94em; break-inside: avoid; }
+.side-note { padding: 1em clamp(16px, 2.4vw, 28px); background: var(--surface); border-left: 3px solid var(--accent); }
+.side-note .tag { margin-bottom: 12px; }
+.side-note p + p, .postscript p + p { margin-top: .7em; }
+.postscript { margin-top: 2.4em; color: var(--body); }
+.postscript strong, .answer-line { color: var(--accent); }
+.answer-line { font-size: 1.35em; letter-spacing: -.02em; line-height: 1.25; }
+.routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.route { margin: 0; border: 1px solid var(--line); background: #dcece8; border-radius: 6px; overflow: hidden; }
+.route figcaption { background: var(--ink); color: white; padding: 10px 12px; font: 600 16px/1.4 var(--sans); }
+.route img { display: block; width: 100%; }
+.prose .micro { font: 14px/1.5 var(--sans); color: var(--muted); margin-top: 10px; }
+@media (max-width: 680px) { .routes { grid-template-columns: 1fr; } }
+
+#decision-risk {
+  color-scheme: light;
+  --curve90: #af4b21;
+  --curve95: #00665b;
+  --curve99: #5057a0;
+  --paper: #fffefa;
+  --muted: #586766;
+  --grid: #dbe1dd;
+  max-width: 740px;
+  margin: 1.6rem auto;
+  padding: clamp(12px, 2.5vw, 24px);
+  border: 1px solid var(--grid);
+  border-radius: 14px;
+  background: var(--paper);
+  color: #1c3531;
+  font: 15px/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#decision-risk [hidden] { display: none; }
+#decision-risk .risk-heading, #decision-risk label, #decision-risk .ticks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#decision-risk .risk-heading { font-size: clamp(16px, 2.8vw, 21px); line-height: 1.2; }
+#decision-risk output { font: 600 clamp(24px, 4.8vw, 34px)/1.1 system-ui; letter-spacing: -.04em; }
+#decision-risk svg { display: block; width: 100%; height: clamp(235px, 36vw, 300px); margin: 10px 0 14px; }
+#decision-risk .risk-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 16px 36px; }
+#decision-risk label { font-weight: 500; font-size: 14px; margin: 0; }
+#decision-risk b, #decision-risk output { color: var(--selected); }
+#decision-risk input { display: block; width: 100%; margin: 2px 0; height: 44px; accent-color: var(--selected); cursor: pointer; }
+#decision-risk .ticks { color: var(--muted); font-size: 12px; }
+#decision-risk .threshold { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--grid); }

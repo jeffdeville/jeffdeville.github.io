@@ -1,0 +1,114 @@
+---
+layout: post
+title: "How did we get to Missouri?"
+date: 2026-12-20 22:02:00 -0500
+nav_section: writing
+excerpt: "Suppose my agent gets the answer right 95% of the time. How many questions would I have to ask before it’s more likely than not that the agent got at least one wrong?"
+image:
+  path: /assets/missouri/routes.png
+  alt: "Two routes from Philadelphia. One goes south to Disney World. The other turns west near Baltimore and ends in St. Louis."
+  width: 1200
+  height: 630
+---
+<link rel="stylesheet" href="/assets/missouri/article.css">
+<p class="series">Keeping up with the agents &nbsp; / &nbsp; Part 1</p>
+<p>I live in Philadelphia. Suppose I’m going to drive to Disney World.</p>
+
+<p>If you ask me where I’m going, I can tell you in two words. If you ask me how many decisions I’m going to have to make between my driveway and the parking lot at Disney World, I haven’t the faintest idea.</p>
+
+<p>Let’s say I get the first nine right.</p>
+
+<p>Somewhere around Baltimore I get the tenth one wrong and head west. I don’t notice. I get into the right lanes, take the right exits, stop for gas when I need it and generally do a pretty good job of driving.</p>
+
+<p>Several hours later I’m making excellent time on my way to St. Louis.</p>
+
+<p>Now, if you called me up and asked how the trip was going, I might very well tell you we were ahead of schedule.</p>
+
+<div class="routes">
+<figure class="route" style="--ink:#006c60">
+    <figcaption>The trip I meant to take</figcaption>
+    <img src="/assets/missouri/disney-world.svg" width="500" height="436" alt="Philadelphia via Baltimore to Disney World, FL. Decision ten is an illustration."></figure>
+<figure class="route" style="--ink:#b3411c">
+    <figcaption>After the missed turn</figcaption>
+    <img src="/assets/missouri/st-louis.svg" width="500" height="436" alt="Philadelphia via Baltimore to St. Louis, MO. Decision ten is an illustration."></figure>
+</div>
+<p class="micro">The number 10 marks an imagined decision near Baltimore. Both routes use the same scale and starting point. <a href="https://github.com/topojson/us-atlas">US Census boundaries via US Atlas</a> · <a href="https://project-osrm.org/">OSRM routes</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+
+
+<p>I can see myself making that wrong turn. I have a hard time picturing myself driving all the way to Missouri. At some point I’m going to see a sign for Ohio and wonder how long it’s been since I was heading south.</p>
+
+<p>I still remember I’m going to Disney World.</p>
+
+<p>Suppose, instead, I ask an AI agent to navigate, one turn at a time, like a coding agent. It makes that same mistake and hands off the next turn to another agent. But from here on, the agents all assume I <em>WANT</em> to go to St. Louis.</p>
+
+<p>Whoops.</p>
+
+<p>And so they may do a fantastic job from here on out. But I’ll still wind up watching a Cardinals game instead of waiting in line for the Guardians of the Galaxy ride.</p>
+
+<aside class="side-note" aria-labelledby="note-label">
+<div class="tag" id="note-label">Side Note</div>
+<p>I’ve been using an agent to help me write this. Yeah, yeah, I know. Sue me.</p>
+
+<p>But it was a great example. I wound up with a very clever intro and many of the images I wanted. But I’d neglected to mention a few key elements of the story I wanted to tell (laziness), and wound up miles off track.</p>
+</aside>
+
+<h2>How many chances to get it wrong?</h2>
+
+<p>These agents can do amazing things. Every time one does something well, I’m inclined to give it a bigger job. I’ve gone from asking it to change a line of code to asking it to fix a bug to asking it to figure out why my customers are having trouble and take care of it.</p>
+
+<p>It still only takes me one sentence. How many questions did I just leave for the agent to answer on my behalf?</p>
+
+<p>The math is pretty unforgiving.</p>
+
+<p>Suppose my agent gets the answer right 95% of the time. I picked that number for the sake of argument. Give every question the same odds and assume the answers are independent. How many questions would I have to ask before it’s more likely than not that the agent got at least one wrong?</p>
+
+<p class="answer-line">Fourteen.</p>
+
+<p>The chance of getting all fourteen right is 0.95 raised to the 14th power, or about 49%. That leaves a little over 51% for at least one mistake.</p>
+
+<p>Try moving the accuracy up to 99%. How far to the right do you have to go to cross that halfway line now?</p>
+
+<figure id="decision-risk" aria-label="Mistake probability by decision count and accuracy">
+  <figcaption>With independent decisions, the chance of at least one mistake first exceeds 50% at 7 decisions for 90% accuracy, 14 for 95%, and 69 for 99%.</figcaption>
+  <div class="interactive" hidden>
+    <div class="risk-heading">
+      <strong>Chance of at least one mistake</strong>
+      <output for="accuracy decisions" aria-live="polite"></output>
+    </div>
+    <svg role="img" aria-label="Probability of at least one mistake over 100 independent decisions. The curves rise fastest at 90% accuracy and slowest at 99%."></svg>
+    <div class="risk-controls">
+      <div>
+        <label for="accuracy">Accuracy per decision <b aria-hidden="true"></b></label>
+        <input type="range" id="accuracy" min="0" max="2" step="1" value="1" aria-valuetext="95 percent">
+        <div class="ticks" aria-hidden="true"><span>90%</span><span>95%</span><span>99%</span></div>
+      </div>
+      <div>
+        <label for="decisions">Decisions <b aria-hidden="true"></b></label>
+        <input type="range" id="decisions" min="1" max="100" step="1" value="14">
+        <div class="ticks" aria-hidden="true"><span>1</span><span>50</span><span>100</span></div>
+      </div>
+    </div>
+    <div class="threshold" aria-live="polite"></div>
+  </div>
+</figure>
+
+<script defer src="/assets/missouri/decision-risk.js"></script>
+
+
+<p>At 90% it takes seven. At 99% it takes 69 decisions.</p>
+
+<p>With the number of agent swarms I’m kicking off now, that number is eclipsed hourly.</p>
+
+<h2>What does a wrong answer cost?</h2>
+
+<p>Get the gas station wrong and I might pay a few cents more a gallon. Get the destination wrong and every mile I drive can make the problem worse.</p>
+
+<p>That’s where I run into trouble applying this little exercise to software. The decisions depend on each other. Once an agent has misunderstood what I want, it can make a whole series of good decisions based on that misunderstanding. By the time I catch up, the code, the tests and the documentation all agree with each other.</p>
+
+<p>I’m the one who disagrees.</p>
+
+<aside class="postscript" aria-label="Postscript">
+<p><strong>P.S.</strong> In the next post I’ll show you how I’m trying to keep my agents on track. In the meantime, I’d be fascinated to hear what you’re doing.</p>
+
+<p>I’m especially curious about those software factories I keep hearing about. If your agents are cranking out code around the clock, how far past Baltimore do they get before somebody notices they’re heading west?</p>
+</aside>
