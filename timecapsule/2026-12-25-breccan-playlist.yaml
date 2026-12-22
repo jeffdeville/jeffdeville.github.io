@@ -5,13 +5,17 @@ title: "Mixtape for Breccan"
 recipient: "Breccan"
 date: 2026-12-25
 
+# The cover picture, kept in this mixtape's own folder, and what it shows.
+cover: "cover.jpg"
+cover_alt: "Three people sitting together in a rocky cave, two of them in mirrored sunglasses"
+
 # The note from Dad. To write several lines, replace the "" with a | and put the
 # lines underneath, each starting with two spaces.
 note: ""
 
 # Links to the playlists, in quotes. A button appears only when its link is filled in.
 youtube_playlist: ""
-amazon_music: ""
+amazon_music: "https://music.amazon.com/user-playlists/e4a99ed7-d318-4426-a885-d4da7f83710f"
 spotify: ""
 apple_music: ""
 
@@ -21,71 +25,101 @@ tracks:
     artist: "Steve Perry"
     album: "Street Talk"
     year: 1984
+    note: "That voice is the singer from Journey, out on his own. If you know your Journey tape, you already know him."
   - number: 2
-    title: "Isn’t It Time"
-    artist: "The Babys"
-    album: "Broken Heart"
-    year: 1977
-  - number: 3
-    title: "Livin’ Thing"
-    artist: "Electric Light Orchestra"
-    album: "A New World Record"
-    year: 1976
-  - number: 4
     title: "Keeping the Faith"
     artist: "Billy Joel"
     album: "An Innocent Man"
     year: 1983
-  - number: 5
+    note: "From the album Billy Joel made to sound like the music of his teenage years, the same era as your Drifters and Righteous Brothers tapes. One record from those years he loved is the next song."
+  - number: 3
     title: "Be My Baby"
     artist: "The Ronettes"
     album: "Presenting the Fabulous Ronettes Featuring Veronica"
     year: 1963
-  - number: 6
+    note: "The song that ties this mixtape together. Billy Joel (song 2) borrowed its famous drum beat for “Say Goodbye to Hollywood.” Brian Wilson of the Beach Boys (song 4) called it the greatest record ever produced. Eric Carmen names it in song 10. Its producer, Phil Spector, also made the Righteous Brothers’ “You’ve Lost That Lovin’ Feelin’.”"
+  - number: 4
     title: "Sail On, Sailor"
     artist: "The Beach Boys"
     album: "Holland"
     year: 1973
-  - number: 7
+    note: "A Beach Boys song that isn’t on either of your tapes, and it doesn’t sound like the surf songs. The lead singer is Blondie Chaplin, who was only in the band for a couple of years."
+  - number: 5
     title: "If It Isn’t Love"
     artist: "New Edition"
     album: "Heart Break"
     year: 1988
-  - number: 8
+    note: "Three of these singers, Bell, Bivins and DeVoe, went on to make “Poison” two years later. This is where they came from."
+  - number: 6
     title: "Still I Fly"
     artist: "Spencer Lee"
     album: "Planes: Fire & Rescue soundtrack"
     year: 2014
-  - number: 9
+    note: "From Planes: Fire & Rescue. It starts a run of three movie songs."
+  - number: 7
     title: "You’ve Got a Friend in Me"
     artist: "Randy Newman"
     album: "Toy Story soundtrack"
     year: 1995
-  - number: 10
+    note: "Woody and Buzz’s song. It has been part of every Toy Story movie."
+  - number: 8
     title: "Beyond the Sea"
     artist: "Robbie Williams"
     album: "Finding Nemo soundtrack"
     year: 2003
-  - number: 11
-    title: "Run That Race"
-    artist: "Dan Auerbach"
-    album: "Cars 3 soundtrack"
-    year: 2017
-  - number: 12
-    title: "You’ll Be in My Heart"
-    artist: "Phil Collins"
-    album: "Tarzan soundtrack"
-    year: 1999
-    father_song: true
-  - number: 13
-    title: "Beautiful Boy (Darling Boy)"
-    artist: "John Lennon"
-    album: "Double Fantasy"
-    year: 1980
-    father_song: true
-  - number: 14
-    title: "Forever Young"
-    artist: "Rod Stewart"
-    album: "Out of Order"
+    note: "Plays over the end credits of Finding Nemo, a movie about a dad who crosses an ocean for his son. The tune started out as a French song called “La Mer,” which means “The Sea.”"
+  - number: 9
+    title: "The Motown Song"
+    artist: "Rod Stewart with The Temptations"
+    album: "Vagabond Heart"
+    year: 1991
+    note: "A song about loving Motown records, with a real Motown group, the Temptations, singing along. The next song mentions a Motown hit too."
+  - number: 10
+    title: "Make Me Lose Control"
+    artist: "Eric Carmen"
+    album: "The Best of Eric Carmen"
     year: 1988
+    note: "Listen for the old songs he names: “Be My Baby” (song 3), the Supremes’ Motown hit “Back in My Arms Again,” and “Stand by Me” by Ben E. King, who used to sing lead for the Drifters."
+  - number: 11
+    title: "Daydream Believer"
+    artist: "The Monkees"
+    album: "The Birds, the Bees & the Monkees"
+    year: 1967
+    note: "The man who wrote it had spent a whole day daydreaming and went to bed thinking he’d wasted it. Then he wrote this, and it went to number one."
+  - number: 12
+    title: "The Power"
+    artist: "Snap!"
+    album: "World Power"
+    year: 1990
+    note: "From 1990, the same year as Bell Biv DeVoe’s “Poison.”"
+  - number: 13
+    title: "Never Surrender"
+    artist: "Corey Hart"
+    album: "Boy in the Box"
+    year: 1985
+    note: "It plays in the first episode of Stranger Things season 3. Remember that when you get to song 16."
+  - number: 14
+    title: "Endless Summer Nights"
+    artist: "Richard Marx"
+    album: "Richard Marx"
+    year: 1987
+    note: "Almost the same name as your Beach Boys tape, Endless Summer. He wrote it about a trip to Hawaii."
+  - number: 15
+    title: "Believe It or Not"
+    artist: "Joey Scarbury"
+    album: "America’s Greatest Hero"
+    year: 1981
+    note: "The theme from The Greatest American Hero, a TV show about a teacher who gets a super suit and loses the instructions. He can fly, but he can’t land. A good partner for “Still I Fly.”"
+  - number: 16
+    title: "Welcome Home (Sanitarium)"
+    artist: "Metallica"
+    album: "Master of Puppets"
+    year: 1986
+    note: "From Master of Puppets, the album whose title song Eddie plays in Stranger Things season 4. Like “One,” it starts quiet and builds until it’s huge."
+  - number: 17
+    title: "Love Without End, Amen"
+    artist: "George Strait"
+    album: "Livin’ It Up"
+    year: 1990
     father_song: true
+    note: "The songwriter, Aaron Barker, wrote it after a hard time with his own teenage son. It’s about how a father’s love doesn’t run out."
