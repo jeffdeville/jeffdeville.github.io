@@ -2,64 +2,70 @@
 For Arden
 December 25, 2026
 
-1. Smooth Criminal - Alien Ant Farm (ANThology, 2001)
-2. The Motown Song - Rod Stewart with The Temptations (Vagabond Heart, 1991)
-3. Kickstart My Heart - Mötley Crüe (Dr. Feelgood, 1989)
-4. Son of Man - Phil Collins (Tarzan soundtrack, 1999) * father song
-5. You’ll Be in My Heart - Phil Collins (Tarzan soundtrack, 1999) * father song
-6. Here I Go Again - Whitesnake (Whitesnake, 1987)
-7. Pour Some Sugar on Me - Def Leppard (Hysteria, 1987)
-8. Make Me Lose Control - Eric Carmen (The Best of Eric Carmen, 1988)
-9. The Power of Love - Huey Lewis and the News (Back to the Future soundtrack, 1985)
-10. Eye of the Tiger - Survivor (Eye of the Tiger, 1982)
-11. Go All the Way - Raspberries (Raspberries, 1972)
-12. Mr. Blue Sky - Electric Light Orchestra (Out of the Blue, 1977)
-13. Daydream Believer - The Monkees (The Birds, the Bees & the Monkees, 1967)
-14. U Can’t Touch This - MC Hammer (Please Hammer, Don’t Hurt ’Em, 1990)
-15. Crazy Train - Ozzy Osbourne (Blizzard of Ozz, 1980)
-16. Kiss - Prince (Parade, 1986)
-17. Endless Summer Nights - Richard Marx (Richard Marx, 1987)
-18. Thunderstruck - AC/DC (The Razors Edge, 1990)
-19. On Our Own - Bobby Brown (Ghostbusters II soundtrack, 1989)
-20. Footloose - Kenny Loggins (Footloose soundtrack, 1984)
-21. Danger Zone - Kenny Loggins (Top Gun soundtrack, 1986)
-22. Little Red Corvette - Prince (1999, 1982)
-23. You Give Love a Bad Name - Bon Jovi (Slippery When Wet, 1986)
-24. Summertime - DJ Jazzy Jeff & the Fresh Prince (Homebase, 1991)
-25. Two Worlds - Phil Collins (Tarzan soundtrack, 1999) * father song
-26. Love Without End, Amen - George Strait (Livin’ It Up, 1990) * father song
-27. Your Love - The Outfield (Play Deep, 1985)
-28. Every Rose Has Its Thorn - Poison (Open Up and Say… Ahh!, 1988)
-29. The Power - Snap! (World Power, 1990)
-30. Never Surrender - Corey Hart (Boy in the Box, 1985)
-31. Believe It or Not - Joey Scarbury (America’s Greatest Hero, 1981)
-32. Rock You Like a Hurricane - Scorpions (Love at First Sting, 1984)
-33. You Make My Dreams - Hall & Oates (Voices, 1980)
-34. Straight Up - Paula Abdul (Forever Your Girl, 1988)
-35. Hungry Like the Wolf - Duran Duran (Rio, 1982)
-36. I Love Rock ’n’ Roll - Joan Jett & the Blackhearts (I Love Rock ’n’ Roll, 1981)
-37. You Shook Me All Night Long - AC/DC (Back in Black, 1980)
-38. Holding Out for a Hero - Bonnie Tyler (Footloose soundtrack, 1984)
-39. Juke Box Hero - Foreigner (4, 1981)
-40. Back in Black - AC/DC (Back in Black, 1980)
-41. 1999 - Prince (1999, 1982)
-42. Let’s Go Crazy - Prince (Purple Rain, 1984)
-43. Hip to Be Square - Huey Lewis and the News (Fore!, 1986)
-44. I’m Still Standing - Elton John (Too Low for Zero, 1983)
-45. Unskinny Bop - Poison (Flesh & Blood, 1990)
-46. Wind of Change - Scorpions (Crazy World, 1990)
-47. Shadows of the Night - Pat Benatar (Get Nervous, 1982)
-48. Carry On Wayward Son - Kansas (Leftoverture, 1976)
-49. It’s My Life - Bon Jovi (Crush, 2000)
-50. Rio - Duran Duran (Rio, 1982)
-51. What a Feeling - Irene Cara (Flashdance soundtrack, 1983)
-52. Happy - Pharrell Williams (Despicable Me 2 soundtrack, 2013)
-53. Just the Way You Are - Bruno Mars (Doo-Wops & Hooligans, 2010)
-54. Save Your Tears - The Weeknd (After Hours, 2020)
-55. Overnight Sensation (Hit Record) - Raspberries (Starting Over, 1974)
-56. Hooked on a Feeling - Blue Swede (Pinewood Rally, 1973)
-57. Africa - Toto (Toto IV, 1982)
-58. Enter Sandman - Metallica (Metallica, 1991)
-59. The Boys of Summer - Don Henley (Building the Perfect Beast, 1984)
-60. Humble and Kind - Tim McGraw (Damn Country Music, 2015) * father song
-61. I Hope You Dance - Lee Ann Womack (I Hope You Dance, 2000) * father song
+1. Kickstart My Heart - Mötley Crüe (Dr. Feelgood, 1989)
+   Inspired by the 1987 overdose that nearly killed Nikki Sixx, Crüe’s bass player. Metallica liked the sound of this album so much that they hired its producer, Bob Rock, for the one with Enter Sandman (song 33).
+2. Son of Man - Phil Collins (Tarzan soundtrack, 1999) * father song
+   From Tarzan, where a boy grows up and has to work out what kind of man to be. Phil Collins sang the movie’s songs in French, German, Italian and Spanish too.
+3. Here I Go Again - Whitesnake (Whitesnake, 1987)
+   This is the second try. Whitesnake first released it in 1982, then recorded it again in 1987, and that version went to number one.
+4. Pour Some Sugar on Me - Def Leppard (Hysteria, 1987)
+   The last song written for the album. The drummer, Rick Allen, plays with one arm. He lost the other in a car crash while the band was making this album. The producer, Mutt Lange, also made Back in Black (song 22).
+5. Eye of the Tiger - Survivor (Eye of the Tiger, 1982)
+   Sylvester Stallone wanted a Queen song for Rocky III. Queen said no, so he asked Survivor for a new one, and this is it. Rocky is Philadelphia’s most famous boxer, which starts a Philly streak: see songs 11, 14 and 19.
+6. Mr. Blue Sky - Electric Light Orchestra (Out of the Blue, 1977)
+   Jeff Lynne was stuck in a Swiss chalet in gloomy weather. Then the sun came out, and he wrote this. Baby Groot dances to it at the start of Guardians of the Galaxy Vol. 2. The first Guardians movie has song 31.
+7. Daydream Believer - The Monkees (The Birds, the Bees & the Monkees, 1967)
+   The Monkees’ last number one, from 1967.
+8. Crazy Train - Ozzy Osbourne (Blizzard of Ozz, 1980)
+   From Ozzy’s first solo album, made after Black Sabbath fired him. Mötley Crüe (song 1) later opened for him on tour.
+9. Endless Summer Nights - Richard Marx (Richard Marx, 1987)
+   Written about a trip to Hawaii with Cynthia Rhodes, whom he later married. She’s hiding in two other bands’ stories here: she acted in Flashdance (song 30) and danced in the video for Toto’s Rosanna, from the same album as Africa (song 32).
+10. Little Red Corvette - Prince (1999, 1982)
+   One of the first videos by a Black artist that MTV played heavily, around the same time as Michael Jackson’s Billie Jean. Stevie Nicks hummed along to it on the radio and came up with her own hit, Stand Back.
+11. Summertime - DJ Jazzy Jeff & the Fresh Prince (Homebase, 1991)
+   A summer day in Philadelphia, by two guys from Philadelphia. It goes with the Philadelphia Union shirt on the cover. The Fresh Prince is Will Smith, and the DJ is a Jeff.
+12. Two Worlds - Phil Collins (Tarzan soundtrack, 1999) * father song
+   The song that opens Tarzan, about two families, one human and one gorilla. There’s another gorilla story at song 25.
+13. Love Without End, Amen - George Strait (Livin’ It Up, 1990) * father song
+   Aaron Barker wrote it after a fight with his own teenage son, who had crashed his first car. It was number one on the country chart for five weeks.
+14. Every Rose Has Its Thorn - Poison (Open Up and Say… Ahh!, 1988)
+   Poison’s only number one. Singer Bret Michaels says he wrote it in a laundromat. The band started in Mechanicsburg, Pennsylvania, and its guitarist has a familiar last name: C.C. DeVille. It’s a stage name, so no relation.
+15. The Power - Snap! (World Power, 1990)
+   Snap! was put together by two producers in Germany, the same country the Scorpions (song 18) come from.
+16. Never Surrender - Corey Hart (Boy in the Box, 1985)
+   Corey Hart said it came from his mother, who taught him never to quit on himself or his dreams. It went to number one in Canada, where he’s from.
+17. Believe It or Not - Joey Scarbury (America’s Greatest Hero, 1981)
+   The theme from The Greatest American Hero, a TV show about a teacher with a superhero suit and no instructions. George sings his own version on his answering machine in Seinfeld.
+18. Rock You Like a Hurricane - Scorpions (Love at First Sting, 1984)
+19. You Make My Dreams - Hall & Oates (Voices, 1980)
+   Daryl Hall and John Oates met at a ballroom in Philadelphia in 1967, when both were students at Temple University. That makes them neighbors of song 11.
+20. Hungry Like the Wolf - Duran Duran (Rio, 1982)
+   The video was filmed in Sri Lanka. The band took its name from a villain in the movie Barbarella, Dr. Durand Durand.
+21. I Love Rock ’n’ Roll - Joan Jett & the Blackhearts (I Love Rock ’n’ Roll, 1981)
+   It’s a cover. Joan Jett was a teenager on tour in England when she saw a band called the Arrows play it on TV.
+22. Back in Black - AC/DC (Back in Black, 1980)
+   A tribute to Bon Scott, AC/DC’s singer, who died in February 1980. The band found a new singer, Brian Johnson, and released this the same year. It shares a producer with song 4.
+23. 1999 - Prince (1999, 1982)
+   Prince’s album came out in October 1982, about a month before Michael Jackson’s Thriller. When the real 1999 arrived, it brought Tarzan (songs 2 and 12).
+24. Let’s Go Crazy - Prince (Purple Rain, 1984)
+   The song that opens Purple Rain, both the album and the movie. Your playlist has the long dance mix, more than seven minutes of it.
+25. I’m Still Standing - Elton John (Too Low for Zero, 1983)
+   Johnny the gorilla sings it in Sing. His dad wanted him in the family business instead, but seeing Johnny perform is what changes his mind. So it’s a father-and-son song in disguise.
+26. Unskinny Bop - Poison (Flesh & Blood, 1990)
+   What does it mean? Nothing. C.C. DeVille, the guitarist from song 14, says they were placeholder words that fit the music.
+27. Shadows of the Night - Pat Benatar (Get Nervous, 1982)
+   It won Pat Benatar a Grammy. The video is a World War II adventure with fighter planes.
+28. It’s My Life - Bon Jovi (Crush, 2000)
+   The Tommy and Gina in this song are the couple from Bon Jovi’s Livin’ on a Prayer, fourteen years later. The line about Frankie is Frank Sinatra, who sang My Way.
+29. Rio - Duran Duran (Rio, 1982)
+   From the same album as song 20. The famous video has the band on a yacht in Antigua.
+30. Flashdance… What a Feeling - Irene Cara (Flashdance soundtrack, 1983)
+   From Flashdance, and it won the Oscar for best song. Cynthia Rhodes from song 9 is in the movie.
+31. Hooked on a Feeling - Blue Swede (Pinewood Rally, 1973)
+   B.J. Thomas recorded it first, in 1968, without the “ooga chaka.” Jonathan King added that in 1971, and Blue Swede kept it. It’s in the first Guardians of the Galaxy, which makes it a pair with song 6.
+32. Africa - Toto (Toto IV, 1982)
+   Members of Toto played on Michael Jackson’s Thriller, which came out the same year. Jeff Porcaro, another Jeff, drums on Beat It, and Steve Porcaro co-wrote Human Nature.
+33. Enter Sandman - Metallica (Metallica, 1991)
+   Mötley Crüe helped make this happen. Metallica heard Dr. Feelgood, the album song 1 comes from, and hired the same producer.
+34. Humble and Kind - Tim McGraw (Damn Country Music, 2015) * father song
+   Lori McKenna wrote it for her husband and five kids, as a list of things she wanted to be sure she’d told them.

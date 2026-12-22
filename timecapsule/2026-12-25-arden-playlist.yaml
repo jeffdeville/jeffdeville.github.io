@@ -5,6 +5,10 @@ title: "Mixtape for Arden"
 recipient: "Arden"
 date: 2026-12-25
 
+# The album cover: a picture in this mixtape's folder, and what it shows, in words.
+cover: "cover.jpg"
+cover_alt: "Dad and two boys sitting against the rock wall of a cave. Both boys are wearing mirrored aviator sunglasses."
+
 # The note from Dad. To write several lines, replace the "" with a | and put the
 # lines underneath, each starting with two spaces.
 note: ""
@@ -17,313 +21,209 @@ apple_music: ""
 
 tracks:
   - number: 1
-    title: "Smooth Criminal"
-    artist: "Alien Ant Farm"
-    album: "ANThology"
-    year: 2001
-  - number: 2
-    title: "The Motown Song"
-    artist: "Rod Stewart with The Temptations"
-    album: "Vagabond Heart"
-    year: 1991
-  - number: 3
     title: "Kickstart My Heart"
     artist: "Mötley Crüe"
     album: "Dr. Feelgood"
     year: 1989
-  - number: 4
+    note: "Inspired by the 1987 overdose that nearly killed Nikki Sixx, Crüe’s bass player. Metallica liked the sound of this album so much that they hired its producer, Bob Rock, for the one with Enter Sandman (song 33)."
+  - number: 2
     title: "Son of Man"
     artist: "Phil Collins"
     album: "Tarzan soundtrack"
     year: 1999
     father_song: true
-  - number: 5
-    title: "You’ll Be in My Heart"
-    artist: "Phil Collins"
-    album: "Tarzan soundtrack"
-    year: 1999
-    father_song: true
-  - number: 6
+    note: "From Tarzan, where a boy grows up and has to work out what kind of man to be. Phil Collins sang the movie’s songs in French, German, Italian and Spanish too."
+  - number: 3
     title: "Here I Go Again"
     artist: "Whitesnake"
     album: "Whitesnake"
     year: 1987
-  - number: 7
+    note: "This is the second try. Whitesnake first released it in 1982, then recorded it again in 1987, and that version went to number one."
+  - number: 4
     title: "Pour Some Sugar on Me"
     artist: "Def Leppard"
     album: "Hysteria"
     year: 1987
-  - number: 8
-    title: "Make Me Lose Control"
-    artist: "Eric Carmen"
-    album: "The Best of Eric Carmen"
-    year: 1988
-  - number: 9
-    title: "The Power of Love"
-    artist: "Huey Lewis and the News"
-    album: "Back to the Future soundtrack"
-    year: 1985
-  - number: 10
+    note: "The last song written for the album. The drummer, Rick Allen, plays with one arm. He lost the other in a car crash while the band was making this album. The producer, Mutt Lange, also made Back in Black (song 22)."
+  - number: 5
     title: "Eye of the Tiger"
     artist: "Survivor"
     album: "Eye of the Tiger"
     year: 1982
-  - number: 11
-    title: "Go All the Way"
-    artist: "Raspberries"
-    album: "Raspberries"
-    year: 1972
-  - number: 12
+    note: "Sylvester Stallone wanted a Queen song for Rocky III. Queen said no, so he asked Survivor for a new one, and this is it. Rocky is Philadelphia’s most famous boxer, which starts a Philly streak: see songs 11, 14 and 19."
+  - number: 6
     title: "Mr. Blue Sky"
     artist: "Electric Light Orchestra"
     album: "Out of the Blue"
     year: 1977
-  - number: 13
+    note: "Jeff Lynne was stuck in a Swiss chalet in gloomy weather. Then the sun came out, and he wrote this. Baby Groot dances to it at the start of Guardians of the Galaxy Vol. 2. The first Guardians movie has song 31."
+  - number: 7
     title: "Daydream Believer"
     artist: "The Monkees"
     album: "The Birds, the Bees & the Monkees"
     year: 1967
-  - number: 14
-    title: "U Can’t Touch This"
-    artist: "MC Hammer"
-    album: "Please Hammer, Don’t Hurt ’Em"
-    year: 1990
-  - number: 15
+    note: "The Monkees’ last number one, from 1967."
+  - number: 8
     title: "Crazy Train"
     artist: "Ozzy Osbourne"
     album: "Blizzard of Ozz"
     year: 1980
-  - number: 16
-    title: "Kiss"
-    artist: "Prince"
-    album: "Parade"
-    year: 1986
-  - number: 17
+    note: "From Ozzy’s first solo album, made after Black Sabbath fired him. Mötley Crüe (song 1) later opened for him on tour."
+  - number: 9
     title: "Endless Summer Nights"
     artist: "Richard Marx"
     album: "Richard Marx"
     year: 1987
-  - number: 18
-    title: "Thunderstruck"
-    artist: "AC/DC"
-    album: "The Razors Edge"
-    year: 1990
-  - number: 19
-    title: "On Our Own"
-    artist: "Bobby Brown"
-    album: "Ghostbusters II soundtrack"
-    year: 1989
-  - number: 20
-    title: "Footloose"
-    artist: "Kenny Loggins"
-    album: "Footloose soundtrack"
-    year: 1984
-  - number: 21
-    title: "Danger Zone"
-    artist: "Kenny Loggins"
-    album: "Top Gun soundtrack"
-    year: 1986
-  - number: 22
+    note: "Written about a trip to Hawaii with Cynthia Rhodes, whom he later married. She’s hiding in two other bands’ stories here: she acted in Flashdance (song 30) and danced in the video for Toto’s Rosanna, from the same album as Africa (song 32)."
+  - number: 10
     title: "Little Red Corvette"
     artist: "Prince"
     album: "1999"
     year: 1982
-  - number: 23
-    title: "You Give Love a Bad Name"
-    artist: "Bon Jovi"
-    album: "Slippery When Wet"
-    year: 1986
-  - number: 24
+    note: "One of the first videos by a Black artist that MTV played heavily, around the same time as Michael Jackson’s Billie Jean. Stevie Nicks hummed along to it on the radio and came up with her own hit, Stand Back."
+  - number: 11
     title: "Summertime"
     artist: "DJ Jazzy Jeff & the Fresh Prince"
     album: "Homebase"
     year: 1991
-  - number: 25
+    note: "A summer day in Philadelphia, by two guys from Philadelphia. It goes with the Philadelphia Union shirt on the cover. The Fresh Prince is Will Smith, and the DJ is a Jeff."
+  - number: 12
     title: "Two Worlds"
     artist: "Phil Collins"
     album: "Tarzan soundtrack"
     year: 1999
     father_song: true
-  - number: 26
+    note: "The song that opens Tarzan, about two families, one human and one gorilla. There’s another gorilla story at song 25."
+  - number: 13
     title: "Love Without End, Amen"
     artist: "George Strait"
     album: "Livin’ It Up"
     year: 1990
     father_song: true
-  - number: 27
-    title: "Your Love"
-    artist: "The Outfield"
-    album: "Play Deep"
-    year: 1985
-  - number: 28
+    note: "Aaron Barker wrote it after a fight with his own teenage son, who had crashed his first car. It was number one on the country chart for five weeks."
+  - number: 14
     title: "Every Rose Has Its Thorn"
     artist: "Poison"
     album: "Open Up and Say… Ahh!"
     year: 1988
-  - number: 29
+    note: "Poison’s only number one. Singer Bret Michaels says he wrote it in a laundromat. The band started in Mechanicsburg, Pennsylvania, and its guitarist has a familiar last name: C.C. DeVille. It’s a stage name, so no relation."
+  - number: 15
     title: "The Power"
     artist: "Snap!"
     album: "World Power"
     year: 1990
-  - number: 30
+    note: "Snap! was put together by two producers in Germany, the same country the Scorpions (song 18) come from."
+  - number: 16
     title: "Never Surrender"
     artist: "Corey Hart"
     album: "Boy in the Box"
     year: 1985
-  - number: 31
+    note: "Corey Hart said it came from his mother, who taught him never to quit on himself or his dreams. It went to number one in Canada, where he’s from."
+  - number: 17
     title: "Believe It or Not"
     artist: "Joey Scarbury"
     album: "America’s Greatest Hero"
     year: 1981
-  - number: 32
+    note: "The theme from The Greatest American Hero, a TV show about a teacher with a superhero suit and no instructions. George sings his own version on his answering machine in Seinfeld."
+  - number: 18
     title: "Rock You Like a Hurricane"
     artist: "Scorpions"
     album: "Love at First Sting"
     year: 1984
-  - number: 33
+  - number: 19
     title: "You Make My Dreams"
     artist: "Hall & Oates"
     album: "Voices"
     year: 1980
-  - number: 34
-    title: "Straight Up"
-    artist: "Paula Abdul"
-    album: "Forever Your Girl"
-    year: 1988
-  - number: 35
+    note: "Daryl Hall and John Oates met at a ballroom in Philadelphia in 1967, when both were students at Temple University. That makes them neighbors of song 11."
+  - number: 20
     title: "Hungry Like the Wolf"
     artist: "Duran Duran"
     album: "Rio"
     year: 1982
-  - number: 36
+    note: "The video was filmed in Sri Lanka. The band took its name from a villain in the movie Barbarella, Dr. Durand Durand."
+  - number: 21
     title: "I Love Rock ’n’ Roll"
     artist: "Joan Jett & the Blackhearts"
     album: "I Love Rock ’n’ Roll"
     year: 1981
-  - number: 37
-    title: "You Shook Me All Night Long"
-    artist: "AC/DC"
-    album: "Back in Black"
-    year: 1980
-  - number: 38
-    title: "Holding Out for a Hero"
-    artist: "Bonnie Tyler"
-    album: "Footloose soundtrack"
-    year: 1984
-  - number: 39
-    title: "Juke Box Hero"
-    artist: "Foreigner"
-    album: "4"
-    year: 1981
-  - number: 40
+    note: "It’s a cover. Joan Jett was a teenager on tour in England when she saw a band called the Arrows play it on TV."
+  - number: 22
     title: "Back in Black"
     artist: "AC/DC"
     album: "Back in Black"
     year: 1980
-  - number: 41
+    note: "A tribute to Bon Scott, AC/DC’s singer, who died in February 1980. The band found a new singer, Brian Johnson, and released this the same year. It shares a producer with song 4."
+  - number: 23
     title: "1999"
     artist: "Prince"
     album: "1999"
     year: 1982
-  - number: 42
+    note: "Prince’s album came out in October 1982, about a month before Michael Jackson’s Thriller. When the real 1999 arrived, it brought Tarzan (songs 2 and 12)."
+  - number: 24
     title: "Let’s Go Crazy"
     artist: "Prince"
     album: "Purple Rain"
     year: 1984
-  - number: 43
-    title: "Hip to Be Square"
-    artist: "Huey Lewis and the News"
-    album: "Fore!"
-    year: 1986
-  - number: 44
+    note: "The song that opens Purple Rain, both the album and the movie. Your playlist has the long dance mix, more than seven minutes of it."
+  - number: 25
     title: "I’m Still Standing"
     artist: "Elton John"
     album: "Too Low for Zero"
     year: 1983
-  - number: 45
+    note: "Johnny the gorilla sings it in Sing. His dad wanted him in the family business instead, but seeing Johnny perform is what changes his mind. So it’s a father-and-son song in disguise."
+  - number: 26
     title: "Unskinny Bop"
     artist: "Poison"
     album: "Flesh & Blood"
     year: 1990
-  - number: 46
-    title: "Wind of Change"
-    artist: "Scorpions"
-    album: "Crazy World"
-    year: 1990
-  - number: 47
+    note: "What does it mean? Nothing. C.C. DeVille, the guitarist from song 14, says they were placeholder words that fit the music."
+  - number: 27
     title: "Shadows of the Night"
     artist: "Pat Benatar"
     album: "Get Nervous"
     year: 1982
-  - number: 48
-    title: "Carry On Wayward Son"
-    artist: "Kansas"
-    album: "Leftoverture"
-    year: 1976
-  - number: 49
+    note: "It won Pat Benatar a Grammy. The video is a World War II adventure with fighter planes."
+  - number: 28
     title: "It’s My Life"
     artist: "Bon Jovi"
     album: "Crush"
     year: 2000
-  - number: 50
+    note: "The Tommy and Gina in this song are the couple from Bon Jovi’s Livin’ on a Prayer, fourteen years later. The line about Frankie is Frank Sinatra, who sang My Way."
+  - number: 29
     title: "Rio"
     artist: "Duran Duran"
     album: "Rio"
     year: 1982
-  - number: 51
-    title: "What a Feeling"
+    note: "From the same album as song 20. The famous video has the band on a yacht in Antigua."
+  - number: 30
+    title: "Flashdance… What a Feeling"
     artist: "Irene Cara"
     album: "Flashdance soundtrack"
     year: 1983
-  - number: 52
-    title: "Happy"
-    artist: "Pharrell Williams"
-    album: "Despicable Me 2 soundtrack"
-    year: 2013
-  - number: 53
-    title: "Just the Way You Are"
-    artist: "Bruno Mars"
-    album: "Doo-Wops & Hooligans"
-    year: 2010
-  - number: 54
-    title: "Save Your Tears"
-    artist: "The Weeknd"
-    album: "After Hours"
-    year: 2020
-  - number: 55
-    title: "Overnight Sensation (Hit Record)"
-    artist: "Raspberries"
-    album: "Starting Over"
-    year: 1974
-  - number: 56
+    note: "From Flashdance, and it won the Oscar for best song. Cynthia Rhodes from song 9 is in the movie."
+  - number: 31
     title: "Hooked on a Feeling"
     artist: "Blue Swede"
     album: "Pinewood Rally"
     year: 1973
-  - number: 57
+    note: "B.J. Thomas recorded it first, in 1968, without the “ooga chaka.” Jonathan King added that in 1971, and Blue Swede kept it. It’s in the first Guardians of the Galaxy, which makes it a pair with song 6."
+  - number: 32
     title: "Africa"
     artist: "Toto"
     album: "Toto IV"
     year: 1982
-  - number: 58
+    note: "Members of Toto played on Michael Jackson’s Thriller, which came out the same year. Jeff Porcaro, another Jeff, drums on Beat It, and Steve Porcaro co-wrote Human Nature."
+  - number: 33
     title: "Enter Sandman"
     artist: "Metallica"
     album: "Metallica"
     year: 1991
-  - number: 59
-    title: "The Boys of Summer"
-    artist: "Don Henley"
-    album: "Building the Perfect Beast"
-    year: 1984
-  - number: 60
+    note: "Mötley Crüe helped make this happen. Metallica heard Dr. Feelgood, the album song 1 comes from, and hired the same producer."
+  - number: 34
     title: "Humble and Kind"
     artist: "Tim McGraw"
     album: "Damn Country Music"
     year: 2015
     father_song: true
-  - number: 61
-    title: "I Hope You Dance"
-    artist: "Lee Ann Womack"
-    album: "I Hope You Dance"
-    year: 2000
-    father_song: true
+    note: "Lori McKenna wrote it for her husband and five kids, as a list of things she wanted to be sure she’d told them."

@@ -48,6 +48,8 @@ You don't need to be a programmer to keep these going. This page covers everythi
    - Playlist links go between the quotes, such as `youtube_playlist: "https://..."`.
      A button shows up only when its link is filled in, so a dead link can be
      replaced, or emptied to remove the button.
+   - `cover` names a picture in the mixtape's own folder, such as `cover.jpg`, and
+     `cover_alt` describes it in words. The page shows it like an album cover.
    - A longer note from Dad looks like this:
 
      ```yaml

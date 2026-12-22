@@ -25,7 +25,7 @@ PLAYERS = [
     ("spotify", "Play on Spotify", "Needs a Spotify account"),
     ("apple_music", "Play on Apple Music", "Needs an Apple Music account"),
 ]
-CAPSULE_FIELDS = ["title", "recipient", "date", "note"] + [p[0] for p in PLAYERS] + ["tracks"]
+CAPSULE_FIELDS = ["title", "recipient", "date", "cover", "cover_alt", "note"] + [p[0] for p in PLAYERS] + ["tracks"]
 TRACK_FIELDS = ["number", "title", "artist", "album", "year", "father_song", "note"]
 
 
@@ -123,6 +123,13 @@ def load(path):
         link = capsule.get(field, "")
         if link and not re.fullmatch(r"https://[^\s\"<>]+", str(link)):
             raise Problem("%s: %s must be a full link starting with https://" % (path.name, field))
+    if capsule.get("cover"):
+        if not re.fullmatch(r"[a-z0-9-]+\.(jpg|png|webp)", str(capsule["cover"])):
+            raise Problem(path.name + ": cover must be a plain picture file name, like cover.jpg")
+        if not (HERE / slug / capsule["cover"]).is_file():
+            raise Problem("%s: put the cover picture at %s/%s" % (path.name, slug, capsule["cover"]))
+        if not capsule.get("cover_alt"):
+            raise Problem(path.name + ": cover_alt should describe the cover picture in words")
     if not capsule.get("tracks"):
         raise Problem(path.name + ": there are no songs under   tracks:")
     for expected, track in enumerate(capsule["tracks"], 1):
@@ -151,6 +158,12 @@ h1{margin:0;font-size:36px;line-height:1.12}
 h2{margin:44px 0 4px;font-size:24px}
 p{margin:0 0 14px}
 .for{margin:10px 0 0;color:#5d4c3b}
+.cover{background:#292116;color:#fdf6e6;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(43,33,24,.45)}
+.cover h1{padding:22px 18px 0;font-size:clamp(33px,9.4vw,60px);line-height:1.05;text-align:center}
+.cover .for{margin:8px 0 14px;color:#eccf9a;text-align:center}
+.cover .photo{position:relative}
+.cover .photo:before{content:"";position:absolute;top:0;left:0;right:0;height:20%;background:linear-gradient(#292116,rgba(41,33,22,0))}
+.cover img{display:block;width:100%;height:auto}
 .note{margin:24px 0 0;padding:2px 0 2px 18px;border-left:4px solid #e0982b;font-size:20px}
 .note p:last-child{margin:0}
 .play{margin-top:28px}
@@ -165,6 +178,7 @@ li a:hover b,li a:focus b,.text a{text-decoration:underline}
 .n{position:absolute;left:0;top:11px;width:32px;text-align:right;color:#6b5844}
 li b{font-size:19px}
 li small{display:block;color:#5d4c3b;font-size:16px}
+li .tie{margin:7px 0 3px;padding-left:12px;border-left:3px solid #e0982b;color:#2b2118;font-size:17px}
 .dad{color:#a3290e;font-size:15px;white-space:nowrap}
 .text{margin-top:20px}
 .text a{display:inline-block;padding:12px 0;color:#8f240c}
@@ -192,9 +206,16 @@ def html_page(c):
         '<meta name="robots" content="noindex, nofollow">',
         "<title>%s</title>" % escape(c["title"]), "<style>%s</style>" % CSS,
         "</head>", "<body>", '<div class="tape"></div>', "<main>",
-        "<h1>%s</h1>" % escape(c["title"]),
-        '<p class="for">For %s<br>%s</p>' % (escape(c["recipient"]), long_date(c["day"])),
     ]
+    if c.get("cover"):
+        # The picture is laid out like an album cover, with the title across the top.
+        out += ['<div class="cover">', "<h1>%s</h1>" % escape(c["title"]),
+                '<p class="for">%s</p>' % long_date(c["day"]),
+                '<div class="photo"><img src="/timecapsule/%s/%s" alt="%s"></div>'
+                % (c["slug"], c["cover"], escape(c["cover_alt"])), "</div>"]
+    else:
+        out += ["<h1>%s</h1>" % escape(c["title"]),
+                '<p class="for">For %s<br>%s</p>' % (escape(c["recipient"]), long_date(c["day"]))]
     if c.get("note"):
         paragraphs = re.split(r"\n\s*\n", c["note"])
         out.append('<div class="note">%s</div>' % "".join(
@@ -215,7 +236,7 @@ def html_page(c):
             ' <span class="dad">&#9733; Father song</span>' if t.get("father_song") else "",
             escape(t["artist"]),
             "<small>%s</small>" % escape(album_line(t)) if album_line(t) else "",
-            "<small>%s</small>" % escape(t["note"]) if t.get("note") else ""))
+            '<small class="tie">%s</small>' % escape(t["note"]) if t.get("note") else ""))
     # The link names the capsule folder, so it works with or without the final slash.
     out += ["</ol>",
             '<p class="text"><a href="/timecapsule/%s/tracklist.txt">Plain text copy of this list</a></p>' % c["slug"],
