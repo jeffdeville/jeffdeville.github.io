@@ -162,6 +162,5 @@ then rebuild and publish. Once a name is on a chip or in print, never rename or 
 ## Backups
 
 After each change goes live, GitHub automatically saves a zip of this folder under
-[Releases](https://github.com/jeffdeville/jeffdeville.github.io/releases) and asks the
-Internet Archive (web.archive.org) to keep a copy of each page. Look there if everything
-else is gone. Keeping a copy of the folder on a family computer is a good idea too.
+[Releases](https://github.com/jeffdeville/jeffdeville.github.io/releases). Look there if
+the pages are ever lost. Keeping a copy of the folder on a family computer is a good idea too.

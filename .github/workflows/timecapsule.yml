@@ -1,5 +1,5 @@
 # After the site deploys, back up timecapsule/ if it changed: save a zip as a GitHub
-# release and ask the Internet Archive to keep a copy of each page. Never edits pages.
+# release. Never edits pages.
 name: Back up time capsules
 
 on:
@@ -26,7 +26,7 @@ jobs:
       - name: Check the pages match the songs files
         run: python3 timecapsule/build.py --check
 
-      - name: Save a zip and archive the pages, once per version
+      - name: Save a zip, once per version
         run: |
           tag="timecapsule-$(git rev-parse HEAD:timecapsule | cut -c1-12)"
           if gh release view "$tag" >/dev/null 2>&1; then
@@ -37,12 +37,3 @@ jobs:
           gh release create "$tag" "$tag.zip" --target "$SHA" \
             --title "Time capsule backup $(date -u +%Y-%m-%d)" \
             --notes "Automatic copy of the timecapsule folder. See timecapsule/README.md."
-          for page in timecapsule/*/index.html; do
-            url="https://jeffdeville.com/${page%index.html}"
-            for target in "$url" "${url}tracklist.txt"; do
-              curl -sS -L --max-time 120 -o /dev/null -w "%{http_code} $target\n" \
-                "https://web.archive.org/save/$target" \
-                || echo "::warning::The Internet Archive did not take $target"
-              sleep 10
-            done
-          done

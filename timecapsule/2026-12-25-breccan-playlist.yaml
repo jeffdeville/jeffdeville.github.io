@@ -14,7 +14,7 @@ cover_alt: "Three people sitting together in a rocky cave, two of them in mirror
 note: ""
 
 # Links to the playlists, in quotes. A button appears only when its link is filled in.
-youtube_playlist: ""
+youtube_playlist: "https://music.youtube.com/playlist?list=PLQkUgTqwoSFY"
 amazon_music: "https://music.amazon.com/user-playlists/e4a99ed7-d318-4426-a885-d4da7f83710f"
 spotify: ""
 apple_music: ""
@@ -123,3 +123,8 @@ tracks:
     year: 1990
     father_song: true
     note: "The songwriter, Aaron Barker, wrote it after a hard time with his own teenage son. It’s about how a father’s love doesn’t run out."
+  - number: 18
+    title: "Just What I Needed"
+    artist: "The Cars"
+    album: "The Cars"
+    year: 1978
